@@ -3,7 +3,7 @@ Rule: every new Short / long video = one common workout PROBLEM + a simple, visu
 No push-up topics. Prefer muscle/size angles first (arms, calves, glutes), they fit the viral-4 formula. Mark a line [done YYYY-MM-DD] when used.
 
 1. [RISKY: 'Squat Mistake' short got 153] Your Squats Hurt Your Knees? Fix This One Thing
-2. Why Your Plank Is Useless (And the 10-Second Fix)
+2. [done 2026-11-29, short14] Why Your Plank Is Useless (And the 10-Second Fix)
 3. Stop Rounding Your Back: The Easy Deadlift Fix
 4. Lunges Wobbly? Do This to Stay Balanced
 5. [new angle needed: arms/forearms/thick-arm shorts already out] Why Your Arms Aren't Growing (3 Simple Fixes)
