@@ -13,7 +13,7 @@ No push-up topics. Prefer muscle/size angles first (arms, calves, glutes), they 
 9. Why Your Shoulders Click During Workouts (And How to Stop It)
 10. [done 2026-11-27, short12] Doing Calf Raises Wrong? Why Your Calves Won't Grow
 11. Rest Too Short or Too Long? The Simple Rule for Rest Time
-12. How Many Reps Should You Do? (Strength vs Size, Simply Explained)
+12. [done 2026-12-01, short15] How Many Reps Should You Do? (Strength vs Size, Simply Explained)
 13. Training Hard but No Results? You're Missing This One Rule
 14. Should You Feel Sore After Every Workout? (The Truth)
 15. Dips Hurting Your Shoulders? The Safe Way to Do Them
