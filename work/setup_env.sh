@@ -11,6 +11,7 @@ python3 -m pip install -q pillow numpy scipy opencv-python-headless pocketsphinx
 [ -d ~/reel-engine-tool/node_modules ] || (cd ~/reel-engine-tool && npm install --silent)
 # our additions to the library: aligned push-up pair, props, synthesized SFX
 cp -n "$W"/character/pairs/*.png "$W"/character/props/*.png ~/reel-engine-tool/public/library/hero/ 2>/dev/null || true
+cp -n "$W"/tool-patches/sfx/* ~/reel-engine-tool/public/library/sfx/ 2>/dev/null || true
 cp -n "$W"/sfx/*.wav ~/reel-engine-tool/public/library/sfx/ 2>/dev/null || true
 # Codex CLI for images (log in once: codex login --device-auth, the owner enters the code)
 command -v codex >/dev/null || npm install -g @openai/codex
