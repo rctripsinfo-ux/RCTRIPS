@@ -159,3 +159,11 @@ Flops (50-965): Walk After You Eat · Tendon Pain · Testosterone Habits · 40 P
 - Views dropped. From now on, every Short and every long video uses a "Workouts Made Simple" topic.
 - Each topic is one common workout problem plus a simple, visual fix: a form correction, a mistake, or a beginner question.
 - Pick the next unused topic from `work/content/topics_workouts_made_simple.md` and mark it as done.
+
+## FIRST 3-5 SECONDS (owner, 2 Dec 2026)
+- The opening line states something the viewer ALREADY knows or has felt, so he nods "yes, that's me / that's true". It builds trust that we talk sense. Then the twist comes.
+  - Good: "You hold a plank for two minutes and still feel it in your lower back." (known pain) -> "That's because..."
+  - Bad: an abstract question ("Ten reps? Twenty? Fifty?") or a claim the viewer can't check yet.
+- Frame 1 shows that exact exercise or pain, big, already moving. No talking-gesture pose and no title card first.
+- The topic must be clear by 3 s. Never open with a medically scary or doubtful claim.
+- Thumbnail and the first 3 s are the two most important parts of a Short. Spend the most effort there.

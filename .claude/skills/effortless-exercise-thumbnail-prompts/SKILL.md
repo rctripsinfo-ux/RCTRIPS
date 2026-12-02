@@ -229,3 +229,19 @@ Approved: `work/short10/thumb/cw_a.png` (push-up 10 vs 40). Captain-Workout spli
   - The real exercise is visible.
   - Shorts go back to the white-background problem/fix style, the brand colours stay as accents.
   - Test it next to the old 1K+ covers.
+
+## THUMBNAIL DECIDES THE VIEWS (owner, 2 Dec 2026)
+Results:
+- Plank short ("USELESS PLANK?", ~2K views, best of the new shorts).
+- Reps short ("HOW MANY REPS?", under 500).
+Why the plank cover won:
+1. ONE famous exercise, drawn BIG, in the exact pose people do at home. The viewer recognises himself in one glance.
+2. The SAME exercise shown wrong (red half) vs right (green half). The mistake is visible in the body shape: hips sagging.
+3. A 2-word verdict that stings: "USELESS PLANK?". Plus 2 label boxes that contrast numbers people know ("2 MIN" vs "10 SEC").
+Why the reps cover lost:
+- An abstract idea ("how many reps"), so there is no visible mistake.
+- Small figures, and props (tiny pink dumbbells) instead of a body-shape error.
+Rule for every cover:
+- Before writing the prompt, answer: "Which common exercise or body part, and what visible mistake?"
+- If there is no visible mistake, change the angle until there is one (e.g. "Your curls are too fast", not "how many reps").
+- Make 2-3 variants and pick the one with the clearest wrong-vs-right body shape.
