@@ -587,6 +587,8 @@ class Renderer:
         tm = bool(s.get("_textmode"))  # text mode: the picture is blurred, labels may cross the body but never a face
         occ, face = self.occupancy(getattr(self, "_pre", c), s); bw, bh = e["_im"].width / 8, e["_im"].height / 8; best = None
         cy = self.P.get("cap_y", 0.8)
+        ins = [(i["x"] * W / 8 - i.get("r", 0.12) * W / 8 * 1.3, i["y"] * H / 8 - i.get("r", 0.12) * W / 8 * 1.3, i["x"] * W / 8 + i.get("r", 0.12) * W / 8 * 1.3, i["y"] * H / 8 + i.get("r", 0.12) * W / 8 * 1.3)
+               for i in s.get("insets", [])]  # circle badges (+ tick/X mark) of this scene: labels keep out (owner 4 Dec: no overlaps)
         for yy in np.arange(0.06, 0.93, 0.02):
             for xx in (e["x"], 0.5, 0.3, 0.7, 0.22, 0.78):
                 x0, y0 = xx * W / 8 - bw / 2, yy * H / 8 - bh / 2
@@ -595,6 +597,7 @@ class Renderer:
                 sl = (slice(int(y0), int(y0 + bh) + 1), slice(int(x0), int(x0 + bw) + 1))
                 o, fo = occ[sl].mean(), face[sl].mean()
                 lo = sum(max(0, min(x0 + bw, bx1) - max(x0, bx0)) * max(0, min(y0 + bh, by1) - max(y0, by0)) for bx0, by0, bx1, by1 in self._lab_boxes) / (bw * bh)
+                lo += sum(max(0, min(x0 + bw, bx1) - max(x0, bx0)) * max(0, min(y0 + bh, by1) - max(y0, by0)) for bx0, by0, bx1, by1 in ins) / (bw * bh)
                 cost = (0 if tm else o * 100) + fo * 2000 + lo * 500 + abs(yy - e["y"]) * 25 + abs(xx - e["x"]) * 10
                 if best is None or cost < best[0]: best = (cost, xx, yy, x0, y0, o, fo)
         _, xx, yy, x0, y0, o, fo = best; self._lab_boxes.append((x0, y0, x0 + bw, y0 + bh))

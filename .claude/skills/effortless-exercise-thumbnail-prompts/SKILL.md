@@ -245,3 +245,18 @@ Rule for every cover:
 - Before writing the prompt, answer: "Which common exercise or body part, and what visible mistake?"
 - If there is no visible mistake, change the angle until there is one (e.g. "Your curls are too fast", not "how many reps").
 - Make 2-3 variants and pick the one with the clearest wrong-vs-right body shape.
+
+## SHORTS COVER, PRO VERSION (owner, 4 Dec 2026: "this type works, make it more professional")
+Keep the formula:
+- Red top / teal bottom torn split.
+- The same exercise wrong vs right, with the visible mistake glowing red.
+- Two white label boxes with a red X and a green check.
+- A 2-3 word question on the tear.
+
+Refine it:
+- Same H scale and the same camera angle in both halves, H large (about 70% of each half's width), centred.
+- Clean studio lighting, one soft drop shadow under H and under the label boxes.
+- No stray props, no double chairs. The floor is a subtle line.
+- Label boxes the same size, aligned on one vertical line, with thin black outlines and a bold sans font.
+- Headline: one line, the same width as the image minus margins. White with a thick black outline and a slight 3D shadow.
+- Generate 2 variants, then pick the one where the mistake reads in under 1 second.

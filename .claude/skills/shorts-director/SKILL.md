@@ -167,3 +167,8 @@ Flops (50-965): Walk After You Eat · Tendon Pain · Testosterone Habits · 40 P
 - Frame 1 shows that exact exercise or pain, big, already moving. No talking-gesture pose and no title card first.
 - The topic must be clear by 3 s. Never open with a medically scary or doubtful claim.
 - Thumbnail and the first 3 s are the two most important parts of a Short. Spend the most effort there.
+
+## SELF-REVIEW LOOP (owner, 4 Dec 2026, mandatory)
+- Before planning, read `work/LESSONS.md`.
+- Before sending, run its checklist: label_qa clean, contact sheet, form check, hook check, audio check.
+- After every video, append the new mistakes you found (and the fix) to `work/LESSONS.md` and commit it.
