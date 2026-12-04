@@ -31,3 +31,7 @@
 - 18: the first lunge "top" and "knee cave" poses did not show the point clearly (feet flat; knee not visibly inward).
   - Fix: name the exact joint direction in the prompt ("knee points toward the middle of the body, well inside the big toe") and regenerate before using.
 - 18: a fixed label (`fixed=True`) sat on the gesture pose's face. Never use `fixed=True` on a scene with a big talking pose; let place() choose.
+- 18 cover (owner: "not good"): the halves used different camera angles, the top did not even read as a lunge (it looked like falling or running), and the labels were abstract words ("TIGHTROPE/TRAIN TRACKS").
+  - Fix: use the winning plank cover (`short14/thumb/pt_b.png`) as the layout reference.
+  - Use the SAME pose and angle in both halves, and the view where the mistake reads best. For lunges that is the SIDE view (lean vs upright). Front-view lunges look small and unclear.
+  - Use plain labels.
