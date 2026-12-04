@@ -266,3 +266,10 @@ Refine it:
 2. Cut both out with `tools/cutout_white.py` (NOCROP=1).
 3. Run `tools/split_cover.py wrong_c.png right_c.png "WRONG WORD" "RIGHT WORD" "HEADLINE?" out.png --labtop=l:300 --labbot=r:1130`. Move the label boxes (l/c/r : y) so they do not cover a face.
 4. Check that H is big and has the same scale in both halves, and that no label covers a face.
+
+## SHORTS COVER DEFAULT METHOD (owner, 4 Dec 2026, after 3 rejected tries)
+1. Make the two side-view pose images from one base. WRONG pose: the mistake glows red. RIGHT pose: the target muscle glows red.
+2. Run ONE Codex job with refs `short14/thumb/pt_b.png` (the winning plank cover = template), wrong.png and right.png. Prompt: "Edit the FIRST image and keep its EXACT layout, colours, torn edge, label boxes, font, sizes and positions. Replace the two plank figures with <exercise> figures, the SECOND image for the top, the THIRD for the bottom. Each figure as BIG as the plank figures, filling almost the full width of its half, same scale in both halves."
+3. Labels say the stake, not jargon. Examples: "BACK PAIN" vs "BIG LEGS", "2 MIN" vs "10 SEC". The headline is "<EXERCISE> WRONG?" or "USELESS <EXERCISE>?".
+4. Make 2 variants (label wording) and send both.
+Note: this replaces the "composed by code" note above, which is now a fallback only.

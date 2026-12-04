@@ -38,3 +38,7 @@
 - 18 cover v2 (owner: "character dikh hi nahi raha"): Codex drew H tiny inside the split layout.
   - Fix: covers are now COMPOSED BY CODE with `tools/split_cover.py top_cut.png bottom_cut.png "WRONG" "RIGHT" "HEADLINE?" out.png --labtop=l:300 --labbot=r:1130`.
   - Codex only makes the two cut-out poses (same base, side view). The script uses ONE scale for both halves, as big as fits, plus a shadow, the torn edge, the headline and the label boxes.
+- 18 cover v3 (owner: still bad): the code-composed cover was big but looked flat and empty (a dead red area, no polish).
+  - What WORKED: a Codex EDIT of the winning plank cover (`short14/thumb/pt_b.png`) as the template, plus the two side-view pose images as refs.
+  - Prompt: "keep its EXACT layout... replace the figures with <exercise>... each figure as BIG as the plank figures were, filling almost the full width".
+  - The result is big, polished and on-brand. Use this as the DEFAULT cover method. split_cover.py is only a fallback.
