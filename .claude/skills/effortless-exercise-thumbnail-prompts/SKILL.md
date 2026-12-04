@@ -260,3 +260,9 @@ Refine it:
 - Label boxes the same size, aligned on one vertical line, with thin black outlines and a bold sans font.
 - Headline: one line, the same width as the image minus margins. White with a thick black outline and a slight 3D shadow.
 - Generate 2 variants, then pick the one where the mistake reads in under 1 second.
+
+## SHORTS COVER = COMPOSED BY CODE (owner, 4 Dec 2026: H was too small in Codex layouts)
+1. Codex makes two cut-out poses on white from ONE base: the wrong pose (mistake glowing red) and the right pose (target muscle red). Use a clear side view.
+2. Cut both out with `tools/cutout_white.py` (NOCROP=1).
+3. Run `tools/split_cover.py wrong_c.png right_c.png "WRONG WORD" "RIGHT WORD" "HEADLINE?" out.png --labtop=l:300 --labbot=r:1130`. Move the label boxes (l/c/r : y) so they do not cover a face.
+4. Check that H is big and has the same scale in both halves, and that no label covers a face.

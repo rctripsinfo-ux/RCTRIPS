@@ -35,3 +35,6 @@
   - Fix: use the winning plank cover (`short14/thumb/pt_b.png`) as the layout reference.
   - Use the SAME pose and angle in both halves, and the view where the mistake reads best. For lunges that is the SIDE view (lean vs upright). Front-view lunges look small and unclear.
   - Use plain labels.
+- 18 cover v2 (owner: "character dikh hi nahi raha"): Codex drew H tiny inside the split layout.
+  - Fix: covers are now COMPOSED BY CODE with `tools/split_cover.py top_cut.png bottom_cut.png "WRONG" "RIGHT" "HEADLINE?" out.png --labtop=l:300 --labbot=r:1130`.
+  - Codex only makes the two cut-out poses (same base, side view). The script uses ONE scale for both halves, as big as fits, plus a shadow, the torn edge, the headline and the label boxes.
