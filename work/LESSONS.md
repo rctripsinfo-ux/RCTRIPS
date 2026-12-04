@@ -42,3 +42,4 @@
   - What WORKED: a Codex EDIT of the winning plank cover (`short14/thumb/pt_b.png`) as the template, plus the two side-view pose images as refs.
   - Prompt: "keep its EXACT layout... replace the figures with <exercise>... each figure as BIG as the plank figures were, filling almost the full width".
   - The result is big, polished and on-brand. Use this as the DEFAULT cover method. split_cover.py is only a fallback.
+- 18: owner picked "USELESS LUNGES?" + LEANING/UPRIGHT over "LUNGES WRONG?" + BACK PAIN/BIG LEGS. The "USELESS <EXERCISE>?" headline wins again (plank too).
