@@ -5,7 +5,7 @@ No push-up topics. Prefer muscle/size angles first (arms, calves, glutes), they 
 1. [RISKY: 'Squat Mistake' short got 153] Your Squats Hurt Your Knees? Fix This One Thing
 2. [done 2026-11-29, short14] Why Your Plank Is Useless (And the 10-Second Fix)
 3. Stop Rounding Your Back: The Easy Deadlift Fix
-4. Lunges Wobbly? Do This to Stay Balanced
+4. [done 2026-12-04, short18] Lunges Wobbly? Do This to Stay Balanced
 5. [new angle needed: arms/forearms/thick-arm shorts already out] Why Your Arms Aren't Growing (3 Simple Fixes)
 6. [done 2026-12-02, short16] You're Doing Crunches Wrong: Here's Why Your Neck Hurts
 7. [done 2026-11-28, short13] Glute Bridges Not Working Your Glutes? Move Your Feet Here

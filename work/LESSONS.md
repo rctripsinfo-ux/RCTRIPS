@@ -26,3 +26,8 @@
 - Anchors: keys/shiver anchors starting with "E" are read as "end". Never anchor on words like "Exactly."; use seconds.
 - SFX names: only use names that exist (es_* pack, or tool-patches/sfx). "error"/"tick" crashed the render; use "es_error"/"es_tick".
 - New container: run setup_env.sh (it copies tool-patches/sfx), then check `codex login status` BEFORE starting image jobs.
+- 18 (lunges): captions (cap_y .8) ran over H's legs and feet in full-body poses.
+  - Fix: full-body exercise shorts use `cap_y=0.88` and figure `y=0.53, w=0.9`.
+- 18: the first lunge "top" and "knee cave" poses did not show the point clearly (feet flat; knee not visibly inward).
+  - Fix: name the exact joint direction in the prompt ("knee points toward the middle of the body, well inside the big toe") and regenerate before using.
+- 18: a fixed label (`fixed=True`) sat on the gesture pose's face. Never use `fixed=True` on a scene with a big talking pose; let place() choose.
