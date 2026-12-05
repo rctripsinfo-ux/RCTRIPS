@@ -18,3 +18,7 @@ Skills from addyosmani/agent-skills (commit 39b723c, MIT) are vendored in `.clau
 - Other commands: `/constraints`, `/code-simplify`, `/webperf`.
 - Subagents: `code-reviewer`, `security-auditor`, `test-engineer`, `web-performance-auditor`.
 - Shared checklists: `.claude/references/`.
+
+## Video analysis (rea-video)
+
+The `rea-video` skill (JuneYaooo/rea-video, Apache-2.0) is vendored in `.claude/skills/rea-video`. Install its CLI each session: `git clone --depth 1 https://github.com/JuneYaooo/rea-video /tmp/rv && bash /tmp/rv/scripts/install_skill.sh`. Style-matched reel renderer: `video-style-reels/`.
