@@ -43,3 +43,5 @@
   - Prompt: "keep its EXACT layout... replace the figures with <exercise>... each figure as BIG as the plank figures were, filling almost the full width".
   - The result is big, polished and on-brand. Use this as the DEFAULT cover method. split_cover.py is only a fallback.
 - 18: owner picked "USELESS LUNGES?" + LEANING/UPRIGHT over "LUNGES WRONG?" + BACK PAIN/BIG LEGS. The "USELESS <EXERCISE>?" headline wins again (plank too).
+- 19 (mountain climbers): horizontal poses (plank / climber / bridge) at w=1.0 still leave a lot of white above and below. Accept it for floor exercises, but keep labels near the figure (y .2), not at the very top.
+- 19: when a label is replaced with `until=`, the new label briefly appears one row above while the old one fades out. That reads fine (no overlap), so keep it.

@@ -18,7 +18,7 @@ No push-up topics. Prefer muscle/size angles first (arms, calves, glutes), they 
 14. Should You Feel Sore After Every Workout? (The Truth)
 15. [done 2026-12-03, short17] Dips Hurting Your Shoulders? The Safe Way to Do Them
 16. [DONE already: 'Abs Workout Hurts Your Back' + 'Leg Raises' shorts] Why Your Lower Back Hurts After Ab Workouts
-17. Mountain Climbers Done Right: Stop Bouncing Your Hips
+17. [done 2026-12-05, short19] Mountain Climbers Done Right: Stop Bouncing Your Hips
 18. Your Wall Sit Is Too Easy: The 2-Second Fix
 19. How Slow Should You Lift? Tempo Made Simple
 20. Hamstrings Always Tight? The 3 Moves That Actually Help
