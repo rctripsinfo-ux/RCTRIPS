@@ -28,7 +28,8 @@ STYLE = {
     "blue_bot": (38, 118, 228),         # royal blue
     "blue_alpha": 0.90,                 # slightly see-through
     "small_color": (255, 255, 255),
-    "small_alpha": 0.92,
+    "small_alpha": 0.95,
+    "text_shadow": 0.0,                 # set >0 for dark soft shadow behind text
     "bg_top": (236, 248, 253), "bg_bot": (206, 222, 230),   # white scene
     "card_radius": 0.12,                # fraction of card width
     "ui_blue": (52, 120, 232), "ui_green": (52, 199, 120), "ui_grey": (226, 231, 236),
@@ -86,7 +87,7 @@ def text_sprite(text, size, kind="big", tracking=None):
 
 @lru_cache(maxsize=128)
 def _text_sprite(text, size, kind, tracking):
-    f = font(STYLE["font_big" if kind == "big" else "font_small"], size)
+    f = font(STYLE["font_big" if kind.startswith("big") else "font_small"], size)
     pad = int(size * .35)
     widths = [f.getlength(c) for c in text]
     track = tracking * size
@@ -100,7 +101,7 @@ def _text_sprite(text, size, kind, tracking):
         d.text((x, pad), c, font=f, fill=255)
         x += cw + track
     m = np.array(mask).astype(np.float32) / 255
-    if kind == "big":
+    if kind.startswith("big"):
         ys, = np.nonzero(m.max(1) > .1)
         y0, y1 = (ys.min(), ys.max()) if len(ys) else (0, h)
         g = np.clip((np.arange(h) - y0) / max(1, y1 - y0), 0, 1)[:, None, None]
@@ -111,8 +112,16 @@ def _text_sprite(text, size, kind, tracking):
         rgb = np.clip(rgb + hi, 0, 255)
         a = m * STYLE["blue_alpha"]
     else:
-        rgb = np.broadcast_to(np.array(STYLE["small_color"], np.float32), (h, w, 3)).copy()
+        col = STYLE.get("small_dark", (44, 56, 70)) if kind == "small_dark" else STYLE["small_color"]
+        rgb = np.broadcast_to(np.array(col, np.float32), (h, w, 3)).copy()
         a = m * STYLE["small_alpha"]
+    sh_a = 0 if kind in ("big_clean", "small_dark") else STYLE.get("text_shadow", 0)
+    if sh_a:
+        off = int(size * .03)
+        sh = cv2.GaussianBlur(np.roll(m, off, 0), (0, 0), max(1.0, size * .045)) * sh_a
+        oa = a + sh * (1 - a)
+        rgb = rgb * (a / np.maximum(oa, 1e-6))[..., None]
+        a = oa
     out = np.dstack([rgb, a * 255]).astype(np.uint8)
     return out
 
@@ -311,16 +320,38 @@ def word_state(ev, t, W, H):
     scale *= 1 + drift * clamp((t - t0) / max(.1, t1 - t0))
     if v > 0:  # exit: blur + fly up + fade
         ev_ = ease_out(v); blur += ev_ * 14; op *= 1 - ev_; cy -= ev_ * H * .03; scale *= 1 + .1 * ev_
-    spr = transform_sprite(text_sprite(ev["text"], size, "big"), scale, blur, mb, 0, tilt)
+    max_w = ev.get("max_w", 0) * W
+    bk = ev.get("big_kind", "big")
+    base = text_sprite(ev["text"], size, bk)
+    pad = int(size * .35)
+    if max_w and base.shape[1] - 2 * pad > max_w:          # auto-fit inside safe margins
+        size *= max_w / (base.shape[1] - 2 * pad)
+        bk = ev.get("big_kind", "big")
+    base = text_sprite(ev["text"], size, bk); pad = int(size * .35)
+    if ev.get("baseline"):                                 # cy = text baseline, not box centre
+        asc, desc = font(STYLE["font_big"], size).getmetrics()
+        cy -= (asc - desc) / 2 * scale
+    spr = transform_sprite(base, scale, blur, mb, 0, tilt)
     out = [(spr, cx, cy, op)]
     if ev.get("small"):
-        ss = text_sprite(ev["small"], size * ev.get("small_ratio", .22), "small")
+        sk = ev.get("small_kind", "small")
+        ss = text_sprite(ev["small"], size * ev.get("small_ratio", .22), sk)
+        if max_w and ss.shape[1] > max_w:
+            ss = text_sprite(ev["small"], size * ev.get("small_ratio", .22) * max_w / ss.shape[1], sk)
         st0 = ev.get("small_t0", t0)
         su = ease_out((t - st0) / .2)
         if su > 0:
-            big_w = text_sprite(ev["text"], size, "big").shape[1] * scale
-            sx = cx - big_w / 2 + ss.shape[1] / 2 + size * .12 if ev.get("small_align", "left") == "left" else cx
-            sy = cy - size * .62 + (1 - su) * 8
+            big_w = (base.shape[1] - 2 * pad) * scale
+            if ev.get("small_align", "left") == "left":
+                sx = cx - big_w / 2 + (ss.shape[1] - 2 * int(size * ev.get("small_ratio", .22) * .35)) / 2
+            else:
+                sx = cx
+            if ev.get("baseline"):
+                asc, desc = font(STYLE["font_big"], size).getmetrics()
+                top = cy - size * .05 * scale - (asc * .62) * scale   # approx x-height top of big word
+                sy = top - ss.shape[0] * .32 + (1 - su) * 8
+            else:
+                sy = cy - size * .62 + (1 - su) * 8
             out.append((transform_sprite(ss, 1, (1 - su) * 6), sx, sy, op * su))
     return out
 
@@ -430,20 +461,22 @@ def white_scene(ev, t, W, H, imgs):
     frame = np.broadcast_to(bg, (H, W, 3)).astype(np.uint8).copy()
     lt = t - ev["t0"]
     push = 1 + .05 * (lt / max(.1, ev["t1"] - ev["t0"]))
-    img = imgs[ev.get("image", 0) % len(imgs)]
+    img = imgs[ev["image"] % len(imgs)] if ev.get("image") is not None else None
     # card zooms out of a blur
     u = ease_out(lt / .3)
-    card = rounded_card(img, W * ev.get("card_w", .62), .1)
+    card = rounded_card(img, W * ev.get("card_w", .62), .1) if img is not None else None
     cx, cy = W * .5, H * ev.get("card_y", .52)
     word = ev.get("word")
     if word:  # big word behind the card's top edge, slides in from the right
         we = word_state({"text": word, "t0": ev["t0"] + ev.get("word_delay", .05), "t1": ev["t1"],
                          "x": .5, "y": ev.get("word_y", .36), "size": ev.get("word_size", .25),
-                         "anim": ev.get("word_anim", "slide_right"), "drift": 0}, t, W, H)
+                         "anim": ev.get("word_anim", "slide_right"), "drift": 0, "max_w": .86,
+                         "small": ev.get("small"), "small_align": "center", "small_kind": "small_dark", "big_kind": "big_clean", "small_ratio": ev.get("small_ratio", .22),
+                         "baseline": True}, t, W, H)
         for spr, x, y, op in we:
             place(frame, transform_sprite(spr, push), x, y, op)
-    spr = transform_sprite(card, (1.25 - .25 * u) * push, (1 - u) * 16, (0, 0), 0, ((1 - u) * 10, (1 - u) * -12))
-    place(frame, spr, cx, cy, clamp(lt / .08))
+    spr = None if card is None else transform_sprite(card, (1.25 - .25 * u) * push, (1 - u) * 16, (0, 0), 0, ((1 - u) * 10, (1 - u) * -12))
+    if spr is not None: place(frame, spr, cx, cy, clamp(lt / .08))
     if ev.get("ui_label"):
         a, b = ev["ui_t0"], ev["ui_t1"]
         if t >= a - .05:
@@ -503,7 +536,7 @@ def render(plan, out_path, preview=None, base=None):
             for j in range(max(0, idx - 3), idx):
                 matte(frames[j], int(j * 1000 / fps))
         src = grade(frames[idx], plan.get("grade"))
-        m = matte(frames[idx], int(idx * 1000 / fps))
+        m = matte(frames[idx], int(idx * 1000 / fps)) if plan.get("segment", True) else np.zeros(frames[idx].shape[:2], np.float32)
         s, cx, cy = keyed(cam, t)
         bg = zoom_frame(src, s, cx, cy)
         mm = zoom_frame(m, s, cx, cy)
@@ -622,4 +655,5 @@ if __name__ == "__main__":
     ap.add_argument("--preview", type=float, help="render one frame at this time to a PNG")
     a = ap.parse_args()
     plan = json.load(open(a.plan)); plan["_path"] = a.plan
+    STYLE.update({k: tuple(v) if isinstance(v, list) else v for k, v in plan.get("style", {}).items()})
     render(plan, a.out, a.preview)
