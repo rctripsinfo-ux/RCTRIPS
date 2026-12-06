@@ -172,3 +172,18 @@ Flops (50-965): Walk After You Eat · Tendon Pain · Testosterone Habits · 40 P
 - Before planning, read `work/LESSONS.md`.
 - Before sending, run its checklist: label_qa clean, contact sheet, form check, hook check, audio check.
 - After every video, append the new mistakes you found (and the fix) to `work/LESSONS.md` and commit it.
+
+## BREAKING THE 1-2K CEILING (owner goal 6 Dec 2026: no video under 10K)
+Why we stall:
+- YouTube tests each Short on a small pool, then pushes it wider ONLY if swipe-away is low and it gets watched to the end or replayed.
+- Ours: stayed 36-69% (viral Shorts: 75-90%), viewed 40-60% of a 44 s video (viral: 90-130% thanks to loops). So the test pool stops at 1-2K.
+New format rules (test them, then keep what moves the numbers):
+1. LENGTH 20-28 s.
+   - Cut the Mini-H filler and keep only the hook, 1-2 mistakes, the fix, and a one-line CTA.
+   - Our 24-29 s shorts reached 65-113% viewed.
+2. FRAME 1 = the mistake in motion, plus a BIG on-screen text hook (the same words as the cover headline, e.g. "USELESS PLANK?").
+   - No card, no slow zoom-in. A visual change every 1-1.5 s.
+3. LOOP ending: the last line flows back into the first ("...and that's why your 2-minute plank" -> "You can hold a plank for 2 minutes?"), so replays count.
+4. HOOK = viewer's own habit + number + "that's the problem" (plank 69% stayed).
+5. One idea per Short. Exercise-mistake topics with a number on the cover.
+6. Track per Short: stayed %, avg % viewed. Targets: stayed >= 75%, viewed >= 90%. Log them in work/LESSONS.md.

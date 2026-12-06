@@ -51,3 +51,4 @@
   - Target length 30-35 s: our 44 s shorts lose half the viewers.
 - COVERS 6 Dec (owner: "the whole game is the thumbnail + the first 3 seconds"): see the scorecard in the thumbnail skill.
   - Contrast always. Numbers in the label boxes beat words (top 3 covers all use numbers). No single-figure covers.
+- GOAL 6 Dec: 10K+ per Short. Plan: 20-28 s, loop ending, frame-1 text hook, cut filler. Targets: stayed >= 75%, viewed >= 90%.
