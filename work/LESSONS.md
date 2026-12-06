@@ -52,3 +52,8 @@
 - COVERS 6 Dec (owner: "the whole game is the thumbnail + the first 3 seconds"): see the scorecard in the thumbnail skill.
   - Contrast always. Numbers in the label boxes beat words (top 3 covers all use numbers). No single-figure covers.
 - GOAL 6 Dec: 10K+ per Short. Plan: 20-28 s, loop ending, frame-1 text hook, cut filler. Targets: stayed >= 75%, viewed >= 90%.
+- ANIMATION (owner, 6 Dec 2026):
+  - REJECTED: cut-out puppet rig (separate head, arms and legs on joints). The joints showed, the neck stuck out, the limbs looked broken. Never do this.
+  - APPROVED: SPRITE-SHEET animation. Codex draws 6-8 frames of ONE action in ONE image (same character, same scale, feet on one baseline). `work/rig/sprite_demo.py` splits the frames, aligns them on the feet and plays them at about 10 fps.
+  - NO cross-fade blending between frames: it makes ghost doubles. Use hard frame switches.
+  - Use 12-16 frames for smoother actions.

@@ -187,3 +187,10 @@ New format rules (test them, then keep what moves the numbers):
 4. HOOK = viewer's own habit + number + "that's the problem" (plank 69% stayed).
 5. One idea per Short. Exercise-mistake topics with a number on the cover.
 6. Track per Short: stayed %, avg % viewed. Targets: stayed >= 75%, viewed >= 90%. Log them in work/LESSONS.md.
+
+## CHARACTER ANIMATION = SPRITE SHEETS (owner approved, 6 Dec 2026)
+1. For every action (walk, run, squat, point, flex, jump, talk, fall, workers hammering or carrying), get ONE Codex image of 6-16 frames in a single row.
+   - Prompt: "2D ANIMATION SPRITE SHEET... frames left to right in ONE row, SAME size and scale, feet on the same baseline, white gaps".
+   - Pass the H reference image.
+2. Split, align on the feet, and play with hard frame switches at 10-12 fps (`work/rig/sprite_demo.py`).
+3. Never use cut-out limb rigs. Never cross-fade between frames.
