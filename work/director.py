@@ -770,6 +770,23 @@ class Renderer:
         ch = next((c_ for c_ in self._chunks if ws[c_[0]]["start"] - 0.02 <= t < (ws[c_[-1]]["end"] + 0.35)), None)
         if not ch: return None
         shown = [ws[k]["text"] for k in ch if ws[k]["start"] - 0.02 <= t]
+        side = self.tl.sc[j].get("cap_side")  # owner 6 Dec: captions beside the character, words stacked, newest word in colour
+        if side:
+            ks = [k for k in ch if ws[k]["start"] - 0.02 <= t]
+            if not ks: return None
+            fnt = self.P.get("cap_font", f"{HERE}/fonts/rubik-800.woff2"); sz = self.P.get("side_size", 120)
+            ink, acc = tuple(self.P.get("side_ink", (28, 32, 40))), tuple(self.P.get("side_accent", (15, 139, 133)))
+            ims = []
+            for n, k in enumerate(ks):
+                im = text_img(norm_cap(ws[k]["text"]).upper(), fnt, sz, acc if n == len(ks) - 1 else ink, stroke=0, shadow=False)
+                p_ = (t - ws[k]["start"]) / 0.15
+                if p_ < 1: f_ = max(0.05, 0.6 + 0.4 * back(max(0, p_), 2.0)); im = im.resize((max(1, int(im.width * f_)), max(1, int(im.height * f_))))
+                ims.append(im)
+            lh = int(sz * 1.05); tw = max(i.width for i in ims); out = Image.new("RGBA", (tw + 20, lh * len(ims) + 30), (0, 0, 0, 0))
+            for n, im in enumerate(ims):
+                x = 10 if side[0] < 0.5 else tw + 10 - im.width   # left column: left-aligned, right column: right-aligned
+                out.alpha_composite(im, (x, 10 + n * lh + (lh - im.height) // 2))
+            return out, side[1], 1.0, side[0]
         if self.P.get("cap_swipe"):  # house style: key word gets an orange marker swipe; Mini-H lines in sticky yellow
             ks = [k for k in ch if ws[k]["start"] - 0.02 <= t]
             if not ks: return None
@@ -845,7 +862,7 @@ class Renderer:
             y = cap[1]
             if self.mark_y and any(abs(y * H - my) < r + 110 for my, r in self.mark_y):  # never on the highlight
                 y = next((cy for cy in (0.84, 0.2) if not any(abs(cy * H - my) < r + 110 for my, r in self.mark_y)), 0.84)
-            paste_center(c, cap[0], W / 2, H * y, cap[2])
+            paste_center(c, cap[0], W * (cap[3] if len(cap) > 3 else 0.5), H * y, cap[2])
         for ft in self.flashes:
             if 0 <= t - ft < 0.15: c = Image.blend(c, Image.new("RGBA", (W, H), (255, 255, 255, 255)), 0.75 * (1 - (t - ft) / 0.15))
         return c.convert("RGB")

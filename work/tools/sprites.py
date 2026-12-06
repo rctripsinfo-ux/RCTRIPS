@@ -19,9 +19,14 @@ def split(path, n, height=900):
     fr = []
     for i in big:
         ys, xs = sl[i]; crop = np.array(im.crop((xs.start, ys.start, xs.stop, ys.stop)).convert("RGBA"))
-        white = crop[..., :3].min(-1) > 238; wl, _ = ndimage.label(white)
+        mn = crop[..., :3].min(-1).astype(float)
+        white = mn > 200; wl, _ = ndimage.label(white)  # 200 (not 238): also eats the light-grey anti-alias fringe ("lines" owner saw)
         edge = set(np.unique(np.r_[wl[0], wl[-1], wl[:, 0], wl[:, -1]])) - {0}
-        crop[..., 3] = np.where((lab[ys, xs] == i + 1) & ~np.isin(wl, list(edge)), 255, 0); fr.append(Image.fromarray(crop))
+        cnt = np.bincount(wl.ravel()); big_hole = np.isin(wl, [j for j in range(1, len(cnt)) if cnt[j] > 1500 and j not in edge])
+        keep = (lab[ys, xs] == i + 1) & ~np.isin(wl, list(edge)) & ~big_hole   # white gaps between limbs go too
+        keep = ndimage.binary_erosion(keep, iterations=1)
+        al = ndimage.gaussian_filter(keep.astype(float), 0.7)                    # soft, clean edge instead of jaggies
+        crop[..., 3] = (np.clip(al * 1.6 - 0.3, 0, 1) * 255).astype(np.uint8); fr.append(Image.fromarray(crop))
     s = height / max(f.height for f in fr); fr = [f.resize((max(1, int(f.width * s)), max(1, int(f.height * s))), Image.LANCZOS) for f in fr]
     W, H = max(f.width for f in fr), max(f.height for f in fr); out = []
     for f in fr:

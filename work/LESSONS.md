@@ -70,3 +70,7 @@
 - NO "inside the muscle" red worlds / tiny worker crews / busy AI scenes: looks messy and AI-generated.
 - Clean simple background, character big and readable, one clear action per sentence.
 - Background is mostly PLAIN WHITE: H works, shows and explains things on white. A simple scene background only occasionally, not everywhere (owner 6 Dec).
+- Demo v1 rejected (6 Dec): plain white + lone character = boring; captions only at bottom = boring; grey jagged fringe lines around sprites = unfinished.
+  Fixes: tools/sprites.py matte now eats the fringe (white<200 edge-connected), removes white gaps >1500 px, 1 px erode + soft feather.
+  director.py: per-scene cap_side=(x, y) -> words stacked beside the character, newest word teal. Add animated PROPS (Codex sprite sheets)
+  + soft colour circle + floor shadow with the character every scene.
