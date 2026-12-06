@@ -770,23 +770,11 @@ class Renderer:
         ch = next((c_ for c_ in self._chunks if ws[c_[0]]["start"] - 0.02 <= t < (ws[c_[-1]]["end"] + 0.35)), None)
         if not ch: return None
         shown = [ws[k]["text"] for k in ch if ws[k]["start"] - 0.02 <= t]
-        side = self.tl.sc[j].get("cap_side")  # owner 6 Dec: captions beside the character, words stacked, newest word in colour
+        side = self.tl.sc[j].get("cap_side")  # owner 6 Dec: captions beside the character; cap_style varies per scene (human feel)
         if side:
             ks = [k for k in ch if ws[k]["start"] - 0.02 <= t]
             if not ks: return None
-            fnt = self.P.get("cap_font", f"{HERE}/fonts/rubik-800.woff2"); sz = self.P.get("side_size", 120)
-            ink, acc = tuple(self.P.get("side_ink", (28, 32, 40))), tuple(self.P.get("side_accent", (15, 139, 133)))
-            ims = []
-            for n, k in enumerate(ks):
-                im = text_img(norm_cap(ws[k]["text"]).upper(), fnt, sz, acc if n == len(ks) - 1 else ink, stroke=0, shadow=False)
-                p_ = (t - ws[k]["start"]) / 0.15
-                if p_ < 1: f_ = max(0.05, 0.6 + 0.4 * back(max(0, p_), 2.0)); im = im.resize((max(1, int(im.width * f_)), max(1, int(im.height * f_))))
-                ims.append(im)
-            lh = int(sz * 1.05); tw = max(i.width for i in ims); out = Image.new("RGBA", (tw + 20, lh * len(ims) + 30), (0, 0, 0, 0))
-            for n, im in enumerate(ims):
-                x = 10 if side[0] < 0.5 else tw + 10 - im.width   # left column: left-aligned, right column: right-aligned
-                out.alpha_composite(im, (x, 10 + n * lh + (lh - im.height) // 2))
-            return out, side[1], 1.0, side[0]
+            return self.cap_styled(t, ks, side, self.tl.sc[j].get("cap_style", {}))
         if self.P.get("cap_swipe"):  # house style: key word gets an orange marker swipe; Mini-H lines in sticky yellow
             ks = [k for k in ch if ws[k]["start"] - 0.02 <= t]
             if not ks: return None
@@ -808,6 +796,56 @@ class Renderer:
             col = tuple(self.P["cap_mini"]) if self.P.get("cap_mini") and ws[ch[0]].get("spk") == "M" else (255, 255, 255)
             self.cap_cache[key] = text_img(txt, f"{HERE}/fonts/rubik-800.woff2", self.P.get("cap_size", 62), col, stroke=self.P.get("cap_stroke", 7), stroke_fill=(25, 28, 32), shadow=False, maxw=W * 0.8)
         return self.cap_cache[key], self.P.get("cap_y", 0.78), 1.0
+
+    def cap_styled(self, t, ks, side, st):
+        """styles: stack (words stacked, newest teal) | marker (handwritten, tilted) | bubble (speech bubble, tail to st['tail'])
+        | note (sticky note) | top (one line) | tape (masking-tape strip) | chalk (white handwriting, for dark sets)"""
+        ws = self.tl.words; kind = st.get("kind", "stack")
+        ink, acc = tuple(st.get("ink", self.P.get("side_ink", (28, 32, 40)))), tuple(st.get("accent", self.P.get("side_accent", (15, 139, 133))))
+        fnt = {"stack": self.P.get("cap_font"), "top": self.P.get("cap_font")}.get(kind, f"{HERE}/fonts/permanentmarker.ttf")
+        if kind == "chalk": fnt, ink, acc = f"{HERE}/fonts/caveatbrush.ttf", (250, 250, 245), tuple(st.get("accent", (255, 214, 79)))
+        sz = st.get("size", {"stack": self.P.get("side_size", 118), "top": 96, "chalk": 120}.get(kind, 84))
+        up = kind in ("stack", "top", "tape")
+        def word(k, n):
+            tx = norm_cap(ws[k]["text"]); tx = tx.upper() if up else tx
+            im = text_img(tx, fnt, sz, acc if (n == len(ks) - 1 and kind != "bubble") else ink, stroke=0, shadow=False)
+            p_ = (t - ws[k]["start"]) / 0.15
+            if p_ < 1: f_ = max(0.05, 0.6 + 0.4 * back(max(0, p_), 2.0)); im = im.resize((max(1, int(im.width * f_)), max(1, int(im.height * f_))))
+            return im
+        ims = [word(k, n) for n, k in enumerate(ks)]; gap = int(sz * 0.28); lh = int(sz * 1.12)
+        if kind == "stack":
+            tw = max(i.width for i in ims); out = Image.new("RGBA", (tw + 20, lh * len(ims) + 30), (0, 0, 0, 0))
+            for n, im in enumerate(ims): out.alpha_composite(im, (10 if side[0] < 0.5 else tw + 10 - im.width, 10 + n * lh + (lh - im.height) // 2))
+            return out, side[1], 1.0, side[0]
+        # line layout (wrap at maxw)
+        maxw = W * st.get("maxw", 0.34); lines, cur, cw = [], [], 0
+        for im in ims:
+            if cur and cw + gap + im.width > maxw: lines.append(cur); cur, cw = [], 0
+            cur.append(im); cw += im.width + (gap if cw else 0)
+        lines.append(cur); tw = max(sum(i.width for i in l) + gap * (len(l) - 1) for l in lines); th = lh * len(lines)
+        pad = int(sz * 0.55); out = Image.new("RGBA", (tw + pad * 2 + 60, th + pad * 2 + 60), (0, 0, 0, 0)); d = ImageDraw.Draw(out)
+        bx0, by0, bx1, by1 = 30, 30, 30 + tw + pad * 2, 30 + th + pad * 2
+        if kind == "note":
+            sh = Image.new("RGBA", out.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rectangle([bx0 + 8, by0 + 12, bx1 + 8, by1 + 12], fill=(0, 0, 0, 60)); out.alpha_composite(sh.filter(ImageFilter.GaussianBlur(8)))
+            d.rectangle([bx0, by0, bx1, by1], fill=tuple(st.get("paper", (255, 226, 110))) + (255,))
+        elif kind == "tape":
+            d.polygon([(bx0, by0 + 6), (bx1, by0), (bx1 - 4, by1), (bx0 + 3, by1 - 5)], fill=(236, 222, 190, 235))
+        elif kind == "bubble":
+            out = Image.new("RGBA", (out.width, out.height + 90), (0, 0, 0, 0)); d = ImageDraw.Draw(out)
+            tl = st.get("tail", "l"); tx = bx0 + (bx1 - bx0) * (0.22 if tl == "l" else 0.78); tip = (tx - 60 if tl == "l" else tx + 60, by1 + 80)
+            d.rounded_rectangle([bx0, by0, bx1, by1], min(int(th * 0.5) + pad, 90), fill=(255, 255, 255, 255), outline=(28, 32, 40, 255), width=7)
+            d.polygon([(tx - 30, by1 - 4), (tx + 30, by1 - 4), tip], fill=(255, 255, 255, 255))
+            d.line([(tx - 30, by1 - 1), tip, (tx + 30, by1 - 1)], fill=(28, 32, 40, 255), width=7, joint="curve")
+        y = by0 + pad
+        for l in lines:
+            x = bx0 + pad + ((tw - (sum(i.width for i in l) + gap * (len(l) - 1))) // 2 if kind in ("bubble", "note", "top", "tape") else 0)
+            for im in l: out.alpha_composite(im, (x, y + (lh - im.height) // 2)); x += im.width + gap
+            y += lh
+        if kind == "marker" and st.get("underline", True):  # hand-drawn underline under the last word
+            d.line([(bx0 + pad, y + 2), (bx0 + pad + tw * 0.6, y - 4)], fill=acc + (255,), width=9)
+        rot = st.get("rot", {"marker": -4, "note": 3, "tape": -2, "chalk": -2}.get(kind, 0))
+        if rot: out = out.rotate(rot, resample=Image.BICUBIC, expand=True)
+        return out, side[1], 1.0, side[0]
 
     def caption(self, t, j):
         if self.P.get("cap_mode") == "none": return None  # long-form: no burned captions (upload SRT instead)
