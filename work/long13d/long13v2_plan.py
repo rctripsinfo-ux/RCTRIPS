@@ -44,7 +44,7 @@ SC = [
      C("stack", 0.22, 0.45), tr="squash"),
  SC_("They grow on days like today.", CAM(), [("grow", "es_rise", .3), ("today.", "es_ding", .3)], CH("stretch", 0.36, [0, 1, 2, 2, 2, 3, 4, 4, 4, 4, 4], y=0.47, h=0.82) + [PR("plant", 0.6, 0.73, 0.3, [0, 1, 2, 3, 4, 5, 5, 5, 5, 5], fps=3)],
      C("note", 0.84, 0.36)),
- SC_("So let's go inside your muscle and watch it happen, hour by hour.", CAM(1.0, 1.25, (.5, .5), (.8, .5)), [("inside", "es_rise", .3), ("hour", "es_whoosh2", .3)],
+ SC_("So let's go inside your muscle and watch it happen, hour by hour.", CAM(1.0, 1.06), [("inside", "es_rise", .3), ("hour", "es_whoosh2", .3)],
      CH("come", 0.2, [0, 1, 2, 1, 2, 1, 2, 1, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]) + [PR("armdoor", 0.82, 0.5, 0.78, [0, 0, 0, 1, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3], fps=3)],
      C("top", 0.5, 0.1)),
  # ===== DAMAGE =====
@@ -148,9 +148,9 @@ SC = [
      C("stack", 0.2, 0.3, size=72)),
  SC_("Coaches call it supercompensation.", CAM(), [("supercompensation.", "es_ding", .3)], CH("talk", 0.28, LOOP([0, 1, 2, 3, 4, 5], 18), fps=6, h=0.66, y=0.55), C("note", 0.7, 0.4, size=74, maxw=0.45)),
  SC_("Train, rest, come back stronger.", dict(CAM(), set=SKY), [("Train,", "es_thud", .3), ("rest,", "es_chime", .3), ("stronger.", "pec_bounce", .3)],
-     [SPR("heavy", fps=4, x=0.18, y=0.56, h=0.5, seq=[1, 2, 3], until="rest,"), SPR("sleep", fps=3, x=0.5, y=0.62, h=0.34, seq=[0, 1, 2, 3], at="rest,", enter=("pop", 0.25)),
-      SPR("flexbig", fps=4, x=0.82, y=0.54, h=0.6, seq=[0, 1, 2, 3, 4, 5], at="stronger.", enter=("pop", 0.25))],
-     C("top", 0.5, 0.1), scribbles=[DO("arrow", "rest,", 0.28, 0.6, x1=0.38, y1=0.6), DO("arrow", "stronger.", 0.62, 0.6, x1=0.72, y1=0.6)]),
+     [SPR("heavy", fps=4, x=0.13, y=0.56, h=0.5, seq=[1, 2, 3], until="rest,"), SPR("sleep", fps=3, x=0.5, y=0.64, h=0.26, seq=[0, 1, 2, 3], at="rest,", enter=("pop", 0.25)),
+      SPR("flexbig", fps=4, x=0.87, y=0.54, h=0.6, seq=[0, 1, 2, 3, 4, 5], at="stronger.", enter=("pop", 0.25))],
+     C("top", 0.5, 0.1), scribbles=[DO("arrow", "rest,", 0.23, 0.62, x1=0.3, y1=0.62), DO("arrow", "stronger.", 0.7, 0.62, x1=0.77, y1=0.62)]),
  SC_("That extra floor is your progress.", CAM(1.0, 1.15, (.5, .4)), [("progress.", "es_cheer", .25)], [PR("building", 0.4, 0.5, 0.82, [4])] + CH("flexbig", 0.78, [2, 3, 4, 4, 5, 5], fps=3, h=0.6, y=0.58, deco=None),
      C("marker", 0.78, 0.14), scribbles=[DO("circle", "extra", 0.4, 0.22, rx=0.1, ry=0.07)]),
  # ===== KABIR =====

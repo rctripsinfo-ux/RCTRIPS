@@ -74,3 +74,8 @@
   Fixes: tools/sprites.py matte now eats the fringe (white<200 edge-connected), removes white gaps >1500 px, 1 px erode + soft feather.
   director.py: per-scene cap_side=(x, y) -> words stacked beside the character, newest word teal. Add animated PROPS (Codex sprite sheets)
   + soft colour circle + floor shadow with the character every scene.
+- long13 v2 (6 Dec night): every scene different = rotate caption style (stack/marker/bubble/note/top/tape/chalk) + place + set colour
+  (white, cream, mint, blush, sky, butter, night) + a prop/doodle per scene. Per-scene set must be passed to S(**k) (base dict "set" was lost).
+  Layer "track" anchors cannot be "E" (use seconds). Sprites hold the last drawing (HOLD) unless LOOP is meant.
+  Codex ChatGPT plan hits a usage limit after ~25 images in a row: queue the rest for the reset time printed in job_*/log.txt.
+- final/long13.mp4 (~170 MB) is over GitHub's 100 MB limit: not committed; re-render from long13d/long13v2_plan.py.
