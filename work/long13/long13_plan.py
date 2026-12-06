@@ -99,7 +99,7 @@ SC = [
    [("doesn't", "es_error", .3), ("noisy", "es_teeth", .3)], clock=H24),
  S("And the worst thing you can do? Lie on the couch all day.", BG("s_couch", 1.0, 1.15), [K("couch", "COUCH ALL DAY", 0.5, 0.12, 120, RED)], [("worst", "es_rise", .2), ("couch", "es_boing", .3)], clock=H24, tr="squash"),
  S("A light walk brings more blood to the site.", BG("s_park", 1.0, 1.1, (.4, .5), (.55, .5)), [K("walk", "LIGHT WALK", 0.5, 0.12, 130, GRN)], [("walk", "es_swish", .3)], clock=H24),
- S("More blood, more deliveries, faster repair.", BG("s_bricks", 1.0, 1.1), [K("blood,", "+ BLOOD", 0.2, 0.14, 100), K("deliveries,", "+ DELIVERIES", 0.5, 0.14, 100), K("faster", "FASTER REPAIR", 0.8, 0.14, 100, GRN)],
+ S("More blood, more deliveries, faster repair.", BG("s_bricks", 1.0, 1.1), [K("blood,", "+ BLOOD", 0.5, 0.1, 100), K("deliveries,", "+ DELIVERIES", 0.5, 0.2, 100), K("faster", "FASTER REPAIR", 0.5, 0.3, 100, GRN)],
    P("blood,", "deliveries,", "faster"), clock=H24, extra=[RUN("wk_carry", y=0.9, h=0.2, t0=0.0, t1=3.0, fps=12)]),
  S("Meanwhile, your fuel tanks refill.", BG("s_fuel", 1.0, 1.12), [K("fuel", "FUEL TANKS", 0.5, 0.12, 130, YEL)], [("refill.", "es_rise", .3)], clock=H24),
  S("Rice, roti, fruit. That's the fuel for your next workout.", BG("s_fuel", 1.15, 1.35, (.5, .4)), [K("Rice,", "RICE", 0.2, 0.12, 100), K("roti,", "ROTI", 0.5, 0.12, 100), K("fruit.", "FRUIT", 0.8, 0.12, 100)], P("Rice,", "roti,", "fruit."), clock=H24),

@@ -57,3 +57,8 @@
   - APPROVED: SPRITE-SHEET animation. Codex draws 6-8 frames of ONE action in ONE image (same character, same scale, feet on one baseline). `work/rig/sprite_demo.py` splits the frames, aligns them on the feet and plays them at about 10 fps.
   - NO cross-fade blending between frames: it makes ghost doubles. Use hard frame switches.
   - Use 12-16 frames for smoother actions.
+
+## long13 (6 Dec 2026)
+- RUN/walk sprite that crosses the whole frame (x -0.15 -> 1.15) leaves an EMPTY shot once it exits. Keep travel inside 0.1-0.9 unless the next cut is immediate.
+- 3 kinetic words on the same row (x .2/.5/.8, same y) collide when long. Stack them vertically (y .1/.2/.3) at x .5.
+- Long video QA: contact sheet fps=1/6 tile 8x6 before AND after the full render; check LUFS -14 / peak <= -1 with ebur128.
