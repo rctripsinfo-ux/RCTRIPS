@@ -23,6 +23,7 @@ Skills from addyosmani/agent-skills (commit 39b723c, MIT) are vendored in `.clau
 - How every video is made: `.claude/skills/shorts-director/SKILL.md`, section "THE METHOD". Thumbnails: `.claude/skills/effortless-exercise-thumbnail-prompts/SKILL.md`.
 - Topics (27 Nov 2026): "Workouts Made Simple" problem + fix, backlog in `work/content/topics_workouts_made_simple.md`.
 - NEW VIDEO request: first give topic ideas with the prompt in `work/content/TOPIC_PROMPT.md` (10 ideas), owner picks, then build. Read `work/LESSONS.md` before building.
+- Creativity rule: rotate format + cover style per `work/content/CREATIVE_PLAYBOOK.md`, never the same pattern 2 days running.
 - New machine: `bash work/setup_env.sh`, then follow `work/HANDOFF-PROMPT.md`.
 - After every finished LONG video: build the Google Drive upload package (Shorts: owner uploads by hand), see `work/UPLOAD_PACKAGE.md`.
 - The owner reads replies in Hinglish. Scripts, titles and prompts are in English. Keep usage low.
