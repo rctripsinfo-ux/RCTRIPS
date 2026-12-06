@@ -62,3 +62,10 @@
 - RUN/walk sprite that crosses the whole frame (x -0.15 -> 1.15) leaves an EMPTY shot once it exits. Keep travel inside 0.1-0.9 unless the next cut is immediate.
 - 3 kinetic words on the same row (x .2/.5/.8, same y) collide when long. Stack them vertically (y .1/.2/.3) at x .5.
 - Long video QA: contact sheet fps=1/6 tile 8x6 before AND after the full render; check LUFS -14 / peak <= -1 with ebur128.
+
+## OWNER REJECTED long13 STYLE (6 Dec 2026) - HARD RULES FOR ALL LONG VIDEOS
+- The video must be explained by CHARACTER MOVEMENT (H/Kabir acting with sprite animation), NOT by a slideshow of AI-generated scene images.
+- NO on-screen text except the bottom captions. No kinetic words, no red text, no labels, no "HOUR X" clock.
+- NEVER any text over a body or face.
+- NO "inside the muscle" red worlds / tiny worker crews / busy AI scenes: looks messy and AI-generated.
+- Clean simple background, character big and readable, one clear action per sentence.
