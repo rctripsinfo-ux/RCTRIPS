@@ -69,3 +69,4 @@
 - NEVER any text over a body or face.
 - NO "inside the muscle" red worlds / tiny worker crews / busy AI scenes: looks messy and AI-generated.
 - Clean simple background, character big and readable, one clear action per sentence.
+- Background is mostly PLAIN WHITE: H works, shows and explains things on white. A simple scene background only occasionally, not everywhere (owner 6 Dec).
