@@ -6,7 +6,11 @@ import os, sys; HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 import long13_plan as L
 L.SPR_D = f"{HERE}/long13d/spr"
 from director import render
-SPR, S = L.SPR, L.S
+S = L.S
+def SPR(n, **k):  # missing sheet (Codex still busy) -> loud warning + stand-in, so previews still render
+    import glob as _g
+    if not _g.glob(f"{L.SPR_D}/{n}/f*.png"): print("MISSING SPRITE", n); n = "flex"
+    return L.SPR(n, **k)
 D = f"{HERE}/long13d/img"
 WHITE, CREAM, MINT, BLUSH, SKY, NIGHT, BUTTER = (255, 255, 255), (250, 244, 232), (226, 244, 238), (251, 233, 229), (228, 239, 251), (26, 32, 56), (255, 246, 214)
 def CAM(z0=1.0, z1=1.05, f0=(.5, .5), f1=None): return dict(layers=[], keys=[(0, z0, *f0), ("E", z1, *(f1 or f0))])
@@ -21,7 +25,9 @@ def CH(n, x, seq, fps=4, y=Y, h=HH, deco="teal", **k):  # character + soft circl
     return out + [SPR(n, fps=fps, x=x, y=y, h=h, seq=seq, **k)]
 def PR(n, x, y, h, seq, fps=4, **k): return SPR(n, fps=fps, x=x, y=y, h=h, seq=HOLD(seq) if len(seq) < 60 else seq, **k)
 def C(kind, x, y, **st): return dict(cap_side=(x, y), cap_style=dict(kind=kind, **st))
-def SC_(text, base, sfx=(), extra=(), cap=None, **k): return S(text, base, [], list(sfx), extra=list(extra), **(cap or {}), **k)
+def SC_(text, base, sfx=(), extra=(), cap=None, **k):
+    if base.get("set"): k["set"] = base["set"]   # pastel / night set per scene
+    return S(text, base, [], list(sfx), extra=list(extra), **(cap or {}), **k)
 def DO(kind, at, x, y, **k): return dict(kind=kind, at=at, x=x, y=y, color=k.pop("color", (230, 90, 40)), **k)  # hand-drawn marker doodle
 LOOP = lambda a, n=24: (a * (200 // len(a) + 1))[:200]   # cycles for the whole scene
 SC = [
@@ -55,7 +61,7 @@ SC = [
  SC_("Your body reads it as: we need to get stronger, fast.", dict(CAM(), set=BUTTER), [("stronger,", "es_rise", .3)], CH("megaphone", 0.38, LOOP([0, 1, 2, 1, 3, 4, 5, 4], 20), fps=5),
      C("bubble", 0.78, 0.25, tail="l", maxw=0.3), shake=[("fast.", .02)]),
  SC_("And then the crew shows up.", CAM(), [(0, "es_whoosh2", .3), ("crew", "running", .3)],
-     [dict(SPR("march", fps=10, x=0.5, y=0.6, h=0.6, dur=8), track=[(0, -0.15, 0.6), (3.0, 0.5, 0.6)]), dict(SPR("march", fps=10, x=0.3, y=0.66, h=0.5, dur=8), track=[(0.3, -0.2, 0.66), (3.2, 0.25, 0.66)])],
+     [dict(SPR("march", fps=10, x=0.5, y=0.6, h=0.6, dur=8), track=[(0, -0.15, 0.6), (1.4, 0.55, 0.6)]), dict(SPR("march", fps=10, x=0.3, y=0.66, h=0.5, dur=8), track=[(0.2, -0.2, 0.66), (1.6, 0.3, 0.66)])],
      C("marker", 0.8, 0.22)),
  # ===== CLEANUP =====
  SC_("Hour one. First job: clean up the mess.", CAM(), [(0, "es_tick", .3), ("clean", "es_swish", .3)], CH("sweep", 0.55, LOOP([0, 1, 2, 3, 4, 3, 2, 1], 24), fps=6, deco="yel") + [PR("wall", 0.18, 0.66, 0.3, [2])],
@@ -76,7 +82,7 @@ SC = [
  SC_("Special repair cells wake up next to the fibers.", dict(CAM(), set=CREAM), [("wake", "stretch", .3)], CH("wake", 0.5, [0, 0, 1, 2, 3, 3, 4, 5, 5, 5, 5], fps=3, h=0.66, y=0.55, deco=None),
      C("marker", 0.5, 0.1, maxw=0.6)),
  SC_("They join the damaged fibers and make them thicker.", CAM(1.0, 1.15, (.6, .55)), [("thicker.", "es_rise", .3)], CH("hammer", 0.28, LOOP([0, 1, 2], 18), fps=6, h=0.55, y=0.6, deco=None) + [PR("wall", 0.66, 0.6, 0.48, [2, 2, 3, 3, 3, 4, 4, 4, 4], fps=2)],
-     C("note", 0.85, 0.2, size=70)),
+     C("note", 0.84, 0.22, size=78, maxw=0.25)),
  SC_("But they need building material.", CAM(), [("material.", "es_pop", .3)], CH("idle", 0.5, [0, 1, 2, 2, 3, 3], fps=3, deco="teal"), C("bubble", 0.8, 0.25, tail="l", maxw=0.25)),
  SC_("Protein.", CAM(1.0, 1.2), [("Protein.", "es_ding", .3)], CH("flex", 0.5, [0, 1, 2, 2, 2], fps=6, h=0.82, y=0.47, deco="yel"), C("stack", 0.83, 0.42, size=150)),
  SC_("Eggs, dal, paneer, chicken, milk.", dict(CAM(), set=BUTTER), [("Eggs,", "es_pop", .3), ("dal,", "es_pop", .3), ("paneer,", "es_pop", .3), ("chicken,", "es_pop", .3), ("milk.", "es_pop", .3)],
@@ -98,22 +104,22 @@ SC = [
  SC_("The foreman yells: double speed!", dict(CAM(), set=BUTTER), [("yells:", "whistle_tweet", .3), ("double", "es_whoosh2", .3)],
      CH("megaphone", 0.22, LOOP([1, 2, 3, 4], 16), fps=6, h=0.66, y=0.55, deco=None) + [dict(SPR("run", fps=14, x=0.5, y=0.66, h=0.46, dur=8), at="double", track=[("double", 0.35, 0.66), ("speed!", 1.2, 0.66)])],
      C("bubble", 0.62, 0.2, tail="l", maxw=0.3), shake=[("speed!", .02)]),
- SC_("Eight hours of sleep, full crew.", CAM(), [("full", "es_cheer", .25)], [dict(SPR("march", fps=10, x=0.5, y=0.6, h=0.5, dur=8), track=[(0, -0.2, 0.62), (2.2, xx, 0.62)]) for xx in (0.25, 0.5, 0.75)],
+ SC_("Eight hours of sleep, full crew.", CAM(), [("full", "es_cheer", .25)], [dict(SPR("march", fps=10, x=0.5, y=0.6, h=0.5, dur=8), track=[(0, -0.2, 0.62), (1.2, xx, 0.62)]) for xx in (0.25, 0.5, 0.75)],
      C("tape", 0.5, 0.14)),
- SC_("Five hours? Half the crew goes home.", dict(CAM(), set=CREAM), [("Half", "sad_sting", .3)], [dict(SPR("march", fps=1, x=0.3, y=0.62, h=0.5, seq=[0], dur=8)), dict(SPR("leave", fps=8, x=0.7, y=0.62, h=0.5, dur=8), at="Half", track=[("Half", 0.7, 0.62), ("home.", 1.2, 0.62)])],
+ SC_("Five hours? Half the crew goes home.", dict(CAM(), set=CREAM), [("Half", "sad_sting", .3)], [SPR("march", fps=1, x=0.72, y=0.62, h=0.5, seq=[0], dur=8), dict(SPR("leave", fps=8, x=0.42, y=0.62, h=0.5, dur=8), track=[("Half", 0.42, 0.62), ("home.", -0.2, 0.62)], track_ease=False)],
      C("marker", 0.5, 0.12)),
  SC_("Your phone at midnight is stealing your gains.", dict(CAM(), set=NIGHT), [("stealing", "shush", .3)], [PR("phone", 0.3, 0.58, 0.5, LOOP([0, 1, 2, 3], 24), fps=3), dict(PR("thief", 0.6, 0.66, 0.4, LOOP([0, 1, 2, 3, 4, 5], 40), fps=8), at="stealing", track=[("stealing", 0.45, 0.66), ("gains.", 1.15, 0.66)])],
      C("chalk", 0.72, 0.18)),
  # ===== SORE =====
  SC_("Hour twenty four. Morning. You try to walk down the stairs.", dict(CAM(), set=SKY), [("Morning.", "birds", .3), ("stairs.", "ouch", .3)], CH("stairs", 0.42, LOOP([0, 1, 2, 3, 4, 5], 30), fps=4, deco=None),
      C("note", 0.82, 0.3, maxw=0.25)),
- SC_("That's the soreness, and it often peaks after one or two days.", CAM(), [("soreness,", "ouch", .3)], [dict(SPR("sore", fps=6, x=0.5, y=Y, h=HH, dur=10), track=[(0, 0.1, Y), ("E", 0.6, Y)], track_ease=False)],
+ SC_("That's the soreness, and it often peaks after one or two days.", CAM(), [("soreness,", "ouch", .3)], [dict(SPR("sore", fps=6, x=0.5, y=Y, h=HH, dur=10), track=[(0, 0.1, Y), (4.5, 0.6, Y)], track_ease=False)],
      C("stack", 0.83, 0.4, size=86), shake=[("soreness,", .01)]),
  SC_("Soreness doesn't mean the workout was good. It's just a noisy repair.", CAM(1.0, 1.08), [("noisy", "hammer", .3)], CH("think", 0.3, [0, 1, 2, 2, 2, 3, 4, 4, 4, 4], fps=3) + CH("hammer", 0.72, LOOP([0, 1, 2, 3, 4, 5], 24), fps=8, at="noisy", deco=None, h=0.56, y=0.6),
      C("bubble", 0.6, 0.18, tail="l", maxw=0.32)),
  SC_("And the worst thing you can do? Lie on the couch all day.", dict(CAM(1.0, 1.15), set=BLUSH), [("worst", "es_rise", .2), ("couch", "es_boing", .3)], [PR("couch", 0.42, 0.58, 0.62, [0, 0, 1, 1, 2, 2, 3, 3, 3, 3], fps=2)],
      C("marker", 0.82, 0.3, maxw=0.28), scribbles=[DO("arrow", "couch", 0.72, 0.42, x1=0.56, y1=0.52)]),
- SC_("A light walk brings more blood to the site.", CAM(), [("walk", "es_swish", .3)], [dict(SPR("walkhappy", fps=8, x=0.5, y=Y, h=HH, dur=10), track=[(0, -0.1, Y), ("E", 0.55, Y)], track_ease=False), SHD(0.5)],
+ SC_("A light walk brings more blood to the site.", CAM(), [("walk", "es_swish", .3)], [dict(SPR("walkhappy", fps=8, x=0.5, y=Y, h=HH, dur=10), track=[(0, -0.1, Y), (3.5, 0.55, Y)], track_ease=False), SHD(0.5)],
      C("top", 0.5, 0.1)),
  SC_("More blood, more deliveries, faster repair.", dict(CAM(), set=MINT), [("blood,", "es_pop", .3), ("deliveries,", "whoosh_big", .3), ("faster", "es_whoosh", .3)],
      [dict(PR("truck", 0.5, 0.62, 0.3, LOOP([0, 1, 2, 3], 40), fps=12), at="deliveries,", track=[("deliveries,", -0.2, 0.62), ("faster", 1.2, 0.62)]), PR("wall", 0.75, 0.62, 0.32, [2, 3], at="faster")],
@@ -122,7 +128,7 @@ SC = [
      C("tape", 0.7, 0.14)),
  SC_("Rice, roti, fruit. That's the fuel for your next workout.", dict(CAM(), set=BUTTER), [("Rice,", "es_pop", .3), ("roti,", "es_pop", .3), ("fruit.", "es_pop", .3)],
      [PR("carbs", x, 0.5, 0.3, [i], at=w, enter=("pop", 0.25)) for i, (x, w) in enumerate([(0.2, "Rice,"), (0.5, "roti,"), (0.8, "fruit.")])], C("marker", 0.5, 0.84, maxw=0.7)),
- SC_("Train on empty tanks, and you're running on fumes.", CAM(), [("fumes.", "out_of_breath", .3)], [dict(SPR("fumes", fps=5, x=0.5, y=Y, h=HH, dur=10), track=[(0, 0.15, Y), ("E", 0.55, Y)], track_ease=False), PR("tank", 0.83, 0.62, 0.3, [0])],
+ SC_("Train on empty tanks, and you're running on fumes.", CAM(), [("fumes.", "out_of_breath", .3)], [dict(SPR("fumes", fps=5, x=0.5, y=Y, h=HH, dur=10), track=[(0, 0.15, Y), (3.5, 0.55, Y)], track_ease=False), PR("tank", 0.83, 0.62, 0.3, [0])],
      C("bubble", 0.25, 0.18, tail="r", maxw=0.3)),
  # ===== BATTERY =====
  SC_("There's one more system people forget: your nervous system.", dict(CAM(1.0, 1.1), set=NIGHT), [("nervous", "electric", .3)], [PR("nerves", 0.4, Y, HH, LOOP([0, 1, 2, 3, 2, 1], 30), fps=6, at="nervous", enter=("pop", 0.3))],
@@ -172,7 +178,7 @@ SC = [
      CH("point", 0.2, [0, 1, 2, 3, 3, 3, 3, 3], h=0.66, y=0.55, deco=None) + [PR("calendar", 0.62, 0.42, 0.56, [0, 1, 1, 2, 2, 3, 3, 3, 3, 3], fps=0.7)], C("marker", 0.62, 0.86, maxw=0.6)),
  # ===== END =====
  SC_("So next rest day, don't feel guilty.", dict(CAM(), set=MINT), [("guilty.", "es_ding", .3)], [PR("hammock", 0.42, 0.58, 0.52, LOOP([0, 1, 2, 3, 2, 1], 18), fps=3)], C("stack", 0.82, 0.38)),
- SC_("Your crew is working overtime.", CAM(), [("overtime.", "hammer", .3)], CH("hammer", 0.3, LOOP([0, 1, 2, 3, 4, 5], 24), fps=10, deco=None, h=0.55, y=0.6) + [dict(SPR("run", fps=14, x=0.5, y=0.66, h=0.44, dur=8), track=[(0, -0.1, 0.66), ("E", 1.1, 0.66)], track_ease=False)],
+ SC_("Your crew is working overtime.", CAM(), [("overtime.", "hammer", .3)], CH("hammer", 0.3, LOOP([0, 1, 2, 3, 4, 5], 24), fps=10, deco=None, h=0.55, y=0.6) + [dict(SPR("run", fps=14, x=0.5, y=0.66, h=0.44, dur=8), track=[(0, -0.1, 0.66), (2.5, 1.1, 0.66)], track_ease=False)],
      C("note", 0.75, 0.22)),
  SC_("You just have to feed them, let them sleep, and get out of their way.", CAM(), [("feed", "es_pop", .3), ("sleep,", "es_pop", .3), ("way.", "es_pop", .3)],
      [PR("food", 0.2, 0.5, 0.26, [3], at="feed", enter=("pop", 0.25)), SPR("sleep", fps=3, x=0.5, y=0.55, h=0.3, seq=LOOP([0, 1, 2, 3], 12), at="sleep,", enter=("pop", 0.25)),
