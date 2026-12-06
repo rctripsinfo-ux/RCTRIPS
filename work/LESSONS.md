@@ -49,3 +49,5 @@
   - Plank 69%, lunges 36%.
   - Hook formula that wins: viewer's own habit + a number + "that's the problem" ("You hold a plank for 2 minutes? That's the problem.").
   - Target length 30-35 s: our 44 s shorts lose half the viewers.
+- COVERS 6 Dec (owner: "the whole game is the thumbnail + the first 3 seconds"): see the scorecard in the thumbnail skill.
+  - Contrast always. Numbers in the label boxes beat words (top 3 covers all use numbers). No single-figure covers.

@@ -273,3 +273,31 @@ Refine it:
 3. Labels say the stake, not jargon. Examples: "BACK PAIN" vs "BIG LEGS", "2 MIN" vs "10 SEC". The headline is "<EXERCISE> WRONG?" or "USELESS <EXERCISE>?".
 4. Make 2 variants (label wording) and send both.
 Note: this replaces the "composed by code" note above, which is now a fallback only.
+
+## SHORTS COVER SCORECARD (owner screenshots, 6 Dec 2026)
+| Cover | Views |
+|---|---|
+| USELESS PLANK? 2 MIN vs 10 SEC | 2.3K |
+| 2 HOURS vs 40 MIN (lazy muscle) | 1.5K |
+| 10 vs 40 push-ups | 1.4K |
+| Sweat (H flexing + arrow + handwritten line) | 1.4K |
+| NECK HURTS? | 1.4K |
+| SHOULDER PAIN? | 1.4K |
+| Arm level 1-5 | 1.3K |
+| YOUR AGE? | 1.3K |
+| WRONG MUSCLE? | 1.2K |
+| USELESS CLIMBERS? | 1.2K |
+| HOW MANY REPS? | 1.1K |
+| USELESS LUNGES? | 1K |
+| Calves close-up | 1K |
+| Biceps anatomy chart | 391 |
+| STAND UP NO HANDS (one figure, no X/check) | 239 |
+| SIT/WALK | 209 |
+| 5 HABITS TESTOSTERONE (icons) | 32 |
+
+Rules from this:
+1. ALWAYS a contrast: wrong vs right, or number vs number. One lonely figure flops (239).
+2. NUMBERS beat words in the label boxes. The top 3 all use numbers (2 MIN/10 SEC, 2 HOURS/40 MIN, 10/40). Put a number on the wrong side and on the right side whenever the script allows it (time, reps, seconds, degrees, "100 vs 20").
+3. Show the whole exercise, H recognisable. Leg-only close-ups (calf) and anatomy charts do worse.
+4. Never icons, lifestyle or hormone topics (32 views).
+5. The headline is a pain or a verdict the viewer feels ("USELESS PLANK?", "NECK HURTS?"), max 2-3 words.
