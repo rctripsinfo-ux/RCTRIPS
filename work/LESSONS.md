@@ -79,3 +79,6 @@
   Layer "track" anchors cannot be "E" (use seconds). Sprites hold the last drawing (HOLD) unless LOOP is meant.
   Codex ChatGPT plan hits a usage limit after ~25 images in a row: queue the rest for the reset time printed in job_*/log.txt.
 - final/long13.mp4 v2 = 44 MB (white sets compress well), committed.
+- 20 (curls, 7 Dec): sprite sheets of different canvas widths come out at different heights at the same w -> per-sprite scale (SCALE dict).
+  Side-view standing figure in a Short: w .33 (canvas 375x1200), y .47, labels fixed at y .09 above the head, cap_y .87. Big zoom keys cropped the figure: keep <= 1.05.
+  Peak after append_thumb + alimiter 0.84 was -0.9 dB: use limit=0.8.

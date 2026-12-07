@@ -1,0 +1,4 @@
+sp_talk2 ok
+sp_strict ok
+sp_swing ok
+ALL DONE
