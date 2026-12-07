@@ -303,6 +303,7 @@ Rules from this:
 5. The headline is a pain or a verdict the viewer feels ("USELESS PLANK?", "NECK HURTS?"), max 2-3 words.
 
 ## OWNER STYLE 7 Dec 2026: "ONE RED MUSCLE" close-up (owner: "i want thumbnail like this", ref 1.2M-view Short "3 Gym Mistakes Killing Your Gains")
-- Plain flat soft grey-blue background (#C5CED6), nothing else. Big tight CLOSE-UP of H (head + chest + one arm, cropped at the stomach).
-- Clean bold ink outlines, simple cel shading. ONLY ONE muscle painted bright glowing orange-red with fibre lines (the muscle the video is about, or the wrong muscle doing the work).
+- UPDATED same day (owner: "ye 2D lag raha, acha nahi" + "bg white kardo"): plain pure WHITE background, and H in his SEMI-REALISTIC detailed style with 3D-looking shading (NOT flat 2D). Prompt: short20/thumb/j3.tsv (r3_*).
+- (first try, rejected: plain flat grey-blue background #C5CED6 + flat cel shading.) Big tight CLOSE-UP of H (head + chest + one arm, cropped at the stomach).
+- ONLY ONE muscle painted bright glowing orange-red with fibre lines (the muscle the video is about, or the wrong muscle doing the work).
 - No headline, no labels, no arrows, no text. Reference image: work/short20/thumb/ref_style.png. Prompt template: work/short20/thumb/j2.tsv. First used: short20 (nw_b).
