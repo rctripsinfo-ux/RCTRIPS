@@ -301,3 +301,8 @@ Rules from this:
 3. Show the whole exercise, H recognisable. Leg-only close-ups (calf) and anatomy charts do worse.
 4. Never icons, lifestyle or hormone topics (32 views).
 5. The headline is a pain or a verdict the viewer feels ("USELESS PLANK?", "NECK HURTS?"), max 2-3 words.
+
+## OWNER STYLE 7 Dec 2026: "ONE RED MUSCLE" close-up (owner: "i want thumbnail like this", ref 1.2M-view Short "3 Gym Mistakes Killing Your Gains")
+- Plain flat soft grey-blue background (#C5CED6), nothing else. Big tight CLOSE-UP of H (head + chest + one arm, cropped at the stomach).
+- Clean bold ink outlines, simple cel shading. ONLY ONE muscle painted bright glowing orange-red with fibre lines (the muscle the video is about, or the wrong muscle doing the work).
+- No headline, no labels, no arrows, no text. Reference image: work/short20/thumb/ref_style.png. Prompt template: work/short20/thumb/j2.tsv. First used: short20 (nw_b).
