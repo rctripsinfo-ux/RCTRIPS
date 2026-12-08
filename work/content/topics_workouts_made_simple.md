@@ -9,7 +9,7 @@ No push-up topics. Prefer muscle/size angles first (arms, calves, glutes), they 
 5. [done 2026-12-07, short20 as "Useless Curls? Stop Swinging"] Why Your Arms Aren't Growing (3 Simple Fixes)
 6. [done 2026-12-02, short16] You're Doing Crunches Wrong: Here's Why Your Neck Hurts
 7. [done 2026-11-28, short13] Glute Bridges Not Working Your Glutes? Move Your Feet Here
-8. Pull-Ups Too Hard? The Easy Ladder to Your First Rep
+8. [done 2026-12-08, short21 as "Useless Pull-Ups? Half Reps"] Pull-Ups Too Hard? The Easy Ladder to Your First Rep
 9. Why Your Shoulders Click During Workouts (And How to Stop It)
 10. [done 2026-11-27, short12] Doing Calf Raises Wrong? Why Your Calves Won't Grow
 11. Rest Too Short or Too Long? The Simple Rule for Rest Time

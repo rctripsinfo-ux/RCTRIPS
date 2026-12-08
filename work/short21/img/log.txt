@@ -1,0 +1,4 @@
+sp_full ok
+sp_talk3 ok
+sp_half ok
+ALL DONE

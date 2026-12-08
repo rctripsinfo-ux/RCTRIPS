@@ -82,3 +82,4 @@
 - 20 (curls, 7 Dec): sprite sheets of different canvas widths come out at different heights at the same w -> per-sprite scale (SCALE dict).
   Side-view standing figure in a Short: w .33 (canvas 375x1200), y .47, labels fixed at y .09 above the head, cap_y .87. Big zoom keys cropped the figure: keep <= 1.05.
   Peak after append_thumb + alimiter 0.84 was -0.9 dB: use limit=0.8.
+- 21 (pull-ups, 8 Dec): hanging exercises: ask Codex for the SAME pull-up station (2 posts + bar) in every frame so feet-baseline alignment keeps the bar still. Sheets with taller canvases need their own w and y (YS/SCALE dicts). A thin-looking frame on a contact sheet can just be a squash/brush transition: check the frame next to it before regenerating.
