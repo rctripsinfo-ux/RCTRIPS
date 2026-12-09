@@ -1,0 +1,4 @@
+sp_real ok
+sp_talk4 ok
+sp_fake ok
+ALL DONE
