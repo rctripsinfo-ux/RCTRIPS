@@ -5,6 +5,33 @@
 import sys, os, numpy as np
 from PIL import Image
 from scipy import ndimage
+def matte(crop, own):
+    """clean cut-out (owner 15 Dec: 'lines at the boundaries, unclear'): work at 2x, background = white connected to the border,
+    soft alpha only in a thin edge band from how white each pixel is, then un-mix the white out of the edge colours (no grey halo)."""
+    from PIL import Image as _I
+    h, w = crop.shape[:2]; big = np.asarray(_I.fromarray(crop[..., :3]).resize((w * 2, h * 2), _I.LANCZOS)).astype(float)
+    own2 = np.asarray(_I.fromarray(own.astype(np.uint8) * 255).resize((w * 2, h * 2), _I.NEAREST)) > 0
+    mn = big.min(-1); white = mn > 228; wl, _ = ndimage.label(white)
+    edge = set(np.unique(np.r_[wl[0], wl[-1], wl[:, 0], wl[:, -1]])) - {0}
+    cnt = np.bincount(wl.ravel()); holes = [j for j in range(1, len(cnt)) if cnt[j] > 6000 and j not in edge]
+    bg = np.isin(wl, list(edge) + holes) | ~own2
+    band = ndimage.binary_dilation(bg, iterations=4) & ~bg
+    a = np.where(bg, 0.0, 1.0)
+    a[band] = np.clip((205 - mn[band]) / (205 - 95), 0, 1)   # light anti-alias grey outside the ink line goes fully transparent
+    rgb = np.clip((big - (1 - a[..., None]) * 255) / np.maximum(a[..., None], 0.08), 0, 255)  # remove the white mixed into edges
+    out = np.dstack([rgb, a * 255]).astype(np.uint8)
+    return _I.fromarray(out, "RGBA").resize((w, h), _I.LANCZOS)
+
+def sharpen(f, scale):
+    """after upscaling (Codex draws ~860 px tall figures), restore crisp ink lines: unsharp mask on colour only, alpha untouched"""
+    from PIL import ImageFilter
+    if scale <= 1.02: return f
+    arr = np.asarray(f).copy(); al = arr[..., 3]
+    _, (iy, ix) = ndimage.distance_transform_edt(al < 128, return_indices=True)  # transparent pixels take the nearest edge colour,
+    arr[..., :3] = arr[iy, ix, :3]                                                 # so sharpening sees no fake edge (no light rim)
+    a = f.getchannel("A"); rgb = Image.fromarray(arr[..., :3]).filter(ImageFilter.UnsharpMask(radius=1.2 * scale, percent=85, threshold=2))
+    rgb.putalpha(a); return rgb
+
 def split(path, n, height=900):
     im = Image.open(path).convert("RGB"); a = np.asarray(im).astype(int)
     fg = ndimage.binary_fill_holes(ndimage.binary_closing(a.min(-1) < 235, iterations=4))
@@ -19,15 +46,8 @@ def split(path, n, height=900):
     fr = []
     for i in big:
         ys, xs = sl[i]; crop = np.array(im.crop((xs.start, ys.start, xs.stop, ys.stop)).convert("RGBA"))
-        mn = crop[..., :3].min(-1).astype(float)
-        white = mn > 200; wl, _ = ndimage.label(white)  # 200 (not 238): also eats the light-grey anti-alias fringe ("lines" owner saw)
-        edge = set(np.unique(np.r_[wl[0], wl[-1], wl[:, 0], wl[:, -1]])) - {0}
-        cnt = np.bincount(wl.ravel()); big_hole = np.isin(wl, [j for j in range(1, len(cnt)) if cnt[j] > 1500 and j not in edge])
-        keep = (lab[ys, xs] == i + 1) & ~np.isin(wl, list(edge)) & ~big_hole   # white gaps between limbs go too
-        keep = ndimage.binary_erosion(keep, iterations=1)
-        al = ndimage.gaussian_filter(keep.astype(float), 0.7)                    # soft, clean edge instead of jaggies
-        crop[..., 3] = (np.clip(al * 1.6 - 0.3, 0, 1) * 255).astype(np.uint8); fr.append(Image.fromarray(crop))
-    s = height / max(f.height for f in fr); fr = [f.resize((max(1, int(f.width * s)), max(1, int(f.height * s))), Image.LANCZOS) for f in fr]
+        fr.append(matte(crop, lab[ys, xs] == i + 1))
+    s = height / max(f.height for f in fr); fr = [sharpen(f.resize((max(1, int(f.width * s)), max(1, int(f.height * s))), Image.LANCZOS), s) for f in fr]
     W, H = max(f.width for f in fr), max(f.height for f in fr); out = []
     for f in fr:
         c = Image.new("RGBA", (W, H), (0, 0, 0, 0)); c.alpha_composite(f, ((W - f.width) // 2, H - f.height)); out.append(c)
