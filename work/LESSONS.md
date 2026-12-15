@@ -84,3 +84,4 @@
   Peak after append_thumb + alimiter 0.84 was -0.9 dB: use limit=0.8.
 - 21 (pull-ups, 8 Dec): hanging exercises: ask Codex for the SAME pull-up station (2 posts + bar) in every frame so feet-baseline alignment keeps the bar still. Sheets with taller canvases need their own w and y (YS/SCALE dicts). A thin-looking frame on a contact sheet can just be a squash/brush transition: check the frame next to it before regenerating.
 - 22 (russian twist, 9 Dec): seated sprites work with the feet baseline; keep particles OFF the body (owner: no clutter on the body), so none on figure scenes.
+- 23 (lat pulldown, 15 Dec): Codex drew the two machine sheets facing opposite ways -> layer flip=True on one. Machine sheets at w .52 y .49 keep the seat off the captions. A cover with a cable crossing the face (lp_b) is out.
