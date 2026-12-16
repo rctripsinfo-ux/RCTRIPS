@@ -88,3 +88,4 @@
 - SPRITE EDGES (owner 15 Dec: "lines at the boundaries, unclear, no smoothness"): Codex draws each pose only ~860 px tall (8 per 1920x1080 sheet), so upscaling made soft edges + a grey anti-alias glow around the outline.
   Fix in tools/sprites.py: matte() works at 2x, background = border-connected white (+ big holes), alpha only in a thin edge band with a steep ramp ((205-min)/(205-95)) so light grey fringe goes transparent, white un-mixed from edge colours;
   then sharpen(): transparent pixels take the nearest edge colour (no fake edge) + UnsharpMask after the upscale. Re-split old sheets before re-rendering. pip installs of upscalers are blocked here.
+- 24 (dumbbell row, owner script, 16 Dec): owner gave a 32 s script -> TTS 40.9 s, sped with atempo 1.25 + word times /1.25 (voice/short24_slow.* kept). New scribble kind 'x' (two separate strokes; first version joined them into an N). Arrows on the mistake start OFF the body and only touch the edge.

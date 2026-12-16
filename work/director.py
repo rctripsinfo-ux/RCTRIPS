@@ -462,13 +462,19 @@ class Renderer:
         elif k == "v":
             sz = W * e.get("size", 0.15); pts = [(X - sz, Y - sz * 1.1), (X, Y + sz * 0.9), (X + sz, Y - sz * 1.1)]
             pts = [(a[0] + (b[0] - a[0]) * q / 12, a[1] + (b[1] - a[1]) * q / 12) for a, b in zip(pts, pts[1:]) for q in range(13)]
+        elif k == "x":  # big hand-drawn X (owner script 16 Dec: red X slams on the mistake)
+            sz = W * e.get("size", 0.2); a_ = [(X - sz, Y - sz), (X + sz, Y + sz)]; b_ = [(X + sz, Y - sz), (X - sz, Y + sz)]
+            seg = lambda p, q: [(p[0] + (q[0] - p[0]) * j / 14, p[1] + (q[1] - p[1]) * j / 14) for j in range(15)]
+            pts = seg(*a_) + seg(*b_)
         elif k == "check":
             sz = W * e.get("size", 0.06); pts = [(X - sz, Y), (X - sz * 0.3, Y + sz * 0.7), (X + sz, Y - sz * 0.9)]
             pts = [(a[0] + (b[0] - a[0]) * q / 8, a[1] + (b[1] - a[1]) * q / 8) for a, b in zip(pts, pts[1:]) for q in range(9)]
         m = max(2, int(len(pts) * pr)); pts = [(x + jr.uniform(-2.5, 2.5), y + jr.uniform(-2.5, 2.5)) for x, y in pts[:m]]
         ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov); col = (*C(e.get("color", "accent")), int(245 * f)); wd = e.get("wd", 13)
-        d.line(pts, fill=col, width=wd, joint="curve")
-        for x, y in (pts[0], pts[-1]): d.ellipse([x - wd / 2, y - wd / 2, x + wd / 2, y + wd / 2], fill=col)
+        for part in ([pts[:15], pts[15:]] if k == "x" else [pts]):  # an X is two separate strokes
+            if len(part) < 2: continue
+            d.line(part, fill=col, width=wd, joint="curve")
+            for x, y in (part[0], part[-1]): d.ellipse([x - wd / 2, y - wd / 2, x + wd / 2, y + wd / 2], fill=col)
         if k == "arrow" and pr > 0.95:
             (ax, ay), (bx, by) = pts[-4], pts[-1]; ang = math.atan2(by - ay, bx - ax)
             for da in (2.5, -2.5): d.line([(bx, by), (bx + 46 * math.cos(ang + da), by + 46 * math.sin(ang + da))], fill=col, width=wd)
