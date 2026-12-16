@@ -54,7 +54,7 @@
 - GOAL 6 Dec: 10K+ per Short. Plan: 20-28 s, loop ending, frame-1 text hook, cut filler. Targets: stayed >= 75%, viewed >= 90%.
 - ANIMATION (owner, 6 Dec 2026):
   - REJECTED: cut-out puppet rig (separate head, arms and legs on joints). The joints showed, the neck stuck out, the limbs looked broken. Never do this.
-  - APPROVED: SPRITE-SHEET animation. Codex draws 6-8 frames of ONE action in ONE image (same character, same scale, feet on one baseline). `work/rig/sprite_demo.py` splits the frames, aligns them on the feet and plays them at about 10 fps.
+  - APPROVED: SPRITE-SHEET animation. UPDATE 16 Dec: use HD single-pose images (tools/poses_hd.py), not 8-frame sheets (blurry). Codex draws 6-8 frames of ONE action in ONE image (same character, same scale, feet on one baseline). `work/rig/sprite_demo.py` splits the frames, aligns them on the feet and plays them at about 10 fps.
   - NO cross-fade blending between frames: it makes ghost doubles. Use hard frame switches.
   - Use 12-16 frames for smoother actions.
 
@@ -89,3 +89,7 @@
   Fix in tools/sprites.py: matte() works at 2x, background = border-connected white (+ big holes), alpha only in a thin edge band with a steep ramp ((205-min)/(205-95)) so light grey fringe goes transparent, white un-mixed from edge colours;
   then sharpen(): transparent pixels take the nearest edge colour (no fake edge) + UnsharpMask after the upscale. Re-split old sheets before re-rendering. pip installs of upscalers are blocked here.
 - 24 (dumbbell row, owner script, 16 Dec): owner gave a 32 s script -> TTS 40.9 s, sped with atempo 1.25 + word times /1.25 (voice/short24_slow.* kept). New scribble kind 'x' (two separate strokes; first version joined them into an N). Arrows on the mistake start OFF the body and only touch the edge.
+- HD POSES (owner 16 Dec: "pose images bahut blur, HD clear chahiye, first pose bekar"): root cause = 8 poses per 1920x1080 Codex sheet (~240 px wide each) + the 1.9x hook zoom on frame 1.
+  NEW DEFAULT: ONE pose per Codex image (vertical 9:16, figure ~85% of height = ~1500 px). Step 1: generate pose 0 of each action. Step 2: the other poses as EDITS of pose 0
+  ("keep everything identical, change only ...") so character, bench, camera and scale match. Cut with tools/poses_hd.py out_dir img0..imgN --h 1500 (downscale only, never upscale).
+  4 key drawings per action is enough (hard switches). No hook zoom above 1.15x on character art. Prompts: short24/img/hd1.tsv + hd2.tsv.
