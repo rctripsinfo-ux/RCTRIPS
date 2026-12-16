@@ -11,7 +11,7 @@ def matte(crop, own):
     from PIL import Image as _I
     h, w = crop.shape[:2]; big = np.asarray(_I.fromarray(crop[..., :3]).resize((w * 2, h * 2), _I.LANCZOS)).astype(float)
     own2 = np.asarray(_I.fromarray(own.astype(np.uint8) * 255).resize((w * 2, h * 2), _I.NEAREST)) > 0
-    mn = big.min(-1); white = mn > 228; wl, _ = ndimage.label(white)
+    mn = big.min(-1); white = mn > int(os.environ.get("SPR_WHITE", 228)); wl, _ = ndimage.label(white)  # SPR_WHITE=200 also drops a light grey wall
     edge = set(np.unique(np.r_[wl[0], wl[-1], wl[:, 0], wl[:, -1]])) - {0}
     cnt = np.bincount(wl.ravel()); holes = [j for j in range(1, len(cnt)) if cnt[j] > 6000 and j not in edge]
     bg = np.isin(wl, list(edge) + holes) | ~own2

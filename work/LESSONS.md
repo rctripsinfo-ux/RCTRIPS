@@ -93,3 +93,4 @@
   NEW DEFAULT: ONE pose per Codex image (vertical 9:16, figure ~85% of height = ~1500 px). Step 1: generate pose 0 of each action. Step 2: the other poses as EDITS of pose 0
   ("keep everything identical, change only ...") so character, bench, camera and scale match. Cut with tools/poses_hd.py out_dir img0..imgN --h 1500 (downscale only, never upscale).
   4 key drawings per action is enough (hard switches). No hook zoom above 1.15x on character art. Prompts: short24/img/hd1.tsv + hd2.tsv.
+- 25 (4 body tests, 17 Dec): interactive TEST format (H passes, Kabir fails, a fix per test, number cards, stopwatch rings). Script ran 77 s at normal speed -> 1.2x = 64 s. A light grey wall drawn by Codex: cut with SPR_WHITE=200 tools/poses_hd.py. Cover check: the red muscle must be anatomically right (calf behind the shin, not in front).
