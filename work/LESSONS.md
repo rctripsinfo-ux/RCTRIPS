@@ -95,3 +95,12 @@
   4 key drawings per action is enough (hard switches). No hook zoom above 1.15x on character art. Prompts: short24/img/hd1.tsv + hd2.tsv.
 - 25 (4 body tests, 17 Dec): interactive TEST format (H passes, Kabir fails, a fix per test, number cards, stopwatch rings). Script ran 77 s at normal speed -> 1.2x = 64 s. A light grey wall drawn by Codex: cut with SPR_WHITE=200 tools/poses_hd.py. Cover check: the red muscle must be anatomically right (calf behind the shin, not in front).
 - 25 cover (owner 17 Dec: 'thumbnail acha nahi, pose mein hi koi thumbnail lelo'): the generated 2D red-muscle cover was rejected for this TEST video; a cover made from the video's own HD poses (H steady vs Kabir falling, white bg) was used. For test/compare videos, try the poses-from-the-video cover. UPDATE: owner said "no good" to those too; the red/teal split template edit (short14 pt_b + both characters, numbers in the boxes) is the fallback that worked (short25 sp_a).
+
+## OWNER DIRECTION 17 Dec 2026 (all future videos) - CALM, PERSONAL, PLANNED
+- VOICE: too fast + weird. NEVER speed the voice up (no atempo 1.2/1.25). tools/dialogue_voice.py now defaults to CALM=1: warm unhurried delivery, speed 0.95, 0.7 s pause between lines. If a script runs long, CUT WORDS, never speed up.
+- PACE: calm, smooth video. Nothing "fatafat". Hold each shot long enough to understand it; slow, gentle moves; fewer cuts.
+- LANGUAGE: very easy words. Explain EVERY move step by step (where the feet go, what to feel, how to breathe), like helping a friend. Personal touch ("I used to do this too").
+- HUMOUR: a little, natural, from H himself or from Kabir's situation. NO Mini-H / small joke character (owner dislikes it).
+- BACKGROUND: not always a plain white set. Give scenes a real, simple, calm place (home corner, park, gym, bedroom) that fits the story.
+- TEXT: stop the same robotic white label box dropping from the top in every scene. Each video: decide what is unique (how text appears, or no text at all).
+- PROCESS: PLAN FIRST. Before building, make a STORYBOARD with an IMAGE for EVERY scene (what we see, what H does, what is said, the background, the text style) and show it to the owner. Build only after approval.

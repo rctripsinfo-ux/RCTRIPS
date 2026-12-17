@@ -9,7 +9,10 @@ try: urllib.request.urlopen("http://127.0.0.1:3011/", timeout=3)
 except Exception:  # Reel Engine server (word alignment) dies with container resets: start it
     subprocess.Popen("cd ~/reel-engine-tool && PORT=3011 setsid nohup node tools/server.mjs > /tmp/reel-server.log 2>&1 < /dev/null &", shell=True); time.sleep(5)
 lines = [l.split(": ", 1) for l in open(script).read().strip().split("\n")]
-cfg = {"H": (["--voice", "Fenrir", "--pitch", "deep", "--speed", "1.0", "--emotion", "calm, low and steady, confident coach with a dry sense of humour"]),
+CALM = os.environ.get("CALM", "1") == "1"  # owner 17 Dec: voice too fast/weird -> calm by default, NEVER atempo-speed it afterwards
+cfg = {"H": (["--voice", "Fenrir", "--pitch", "deep", "--speed", "0.95" if CALM else "1.0", "--emotion",
+              "warm, calm and unhurried, like a kind older brother explaining slowly to a friend, gentle smile in the voice, natural pauses between sentences, light dry humour"
+              if CALM else "calm, low and steady, confident coach with a dry sense of humour"]),
        "M": (["--voice", "Puck", "--pitch", "high", "--speed", "1.15", "--emotion", "playful, cheeky, a little whiny, like a tiny sidekick"])}
 SPK = [k for k in ("H", "M") if any(s == k for s, _ in lines)]  # a part may have only one speaker
 for k in SPK:
@@ -26,7 +29,7 @@ for spk, txt in lines:
     n = len(txt.split()); w, a, _ = src[spk]; seg = w[ptr[spk]:ptr[spk] + n]; ptr[spk] += n
     s0 = max(0, seg[0]["start"] - 0.04); s1 = seg[-1]["end"] + 0.06; x = a[int(s0 * rate):int(s1 * rate)]; out.append(x)
     words += [dict(text=s["text"], start=round(s["start"] - s0 + t, 3), end=round(s["end"] - s0 + t, 3), spk=spk) for s in seg]
-    t += len(x) / rate; g = GAP.get(txt, 0.3); out.append(np.zeros(int(g * rate), np.int16)); t += g
+    t += len(x) / rate; g = GAP.get(txt, 0.7 if CALM else 0.3); out.append(np.zeros(int(g * rate), np.int16)); t += g
 assert all(ptr[k] == len(src[k][0]) for k in ptr), ptr
 f = wave.open(f"voice/{name}_cut.wav", "w"); f.setnchannels(1); f.setsampwidth(2); f.setframerate(rate); f.writeframes(np.concatenate(out).tobytes()); f.close()
 json.dump({"words": words}, open(f"voice/{name}_cut.words.json", "w")); print(f"{name}: {t:.1f} s, {len(words)} words")
