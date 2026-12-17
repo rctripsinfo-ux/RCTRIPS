@@ -111,3 +111,4 @@
   Notes = clean sans "chips" (white pill + coloured dot, short25v2/chips) that pop next to the body. No handwriting fonts.
   Poses that flip into each other must share ONE canvas (tools/poses_hd.py with both images) or the size jumps.
   Demo: short25v2/demo_plan.py -> final/short25v2_demo.mp4.
+- CAPTIONS 17 Dec: owner picked D (big 1-2 Anton words, spoken word teal, soft white glow, no box) and E (lower-third teal tag, italic white, spoken word yellow) from short25v2/captions_preview.jpg. Both are 'fixed' captions (cap_fixed): the chunk is laid out once and words fade in, so nothing jumps. D: cap_words=2, E: cap_words=4. TALKING: 6 talk poses + intro + exercise on ONE canvas (short25/hd/talk), flip-swap every 1-2 s while H talks.

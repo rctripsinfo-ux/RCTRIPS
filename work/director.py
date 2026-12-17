@@ -787,7 +787,7 @@ class Renderer:
         if side:
             ks = [k for k in ch if ws[k]["start"] - 0.02 <= t]
             if not ks: return None
-            return self.cap_styled(t, ks, side, self.tl.sc[j].get("cap_style", {}))
+            return self.cap_styled(t, ks, side, self.tl.sc[j].get("cap_style", {}), ch)
         if self.P.get("cap_swipe"):  # house style: key word gets an orange marker swipe; Mini-H lines in sticky yellow
             ks = [k for k in ch if ws[k]["start"] - 0.02 <= t]
             if not ks: return None
@@ -810,9 +810,36 @@ class Renderer:
             self.cap_cache[key] = text_img(txt, f"{HERE}/fonts/rubik-800.woff2", self.P.get("cap_size", 62), col, stroke=self.P.get("cap_stroke", 7), stroke_fill=(25, 28, 32), shadow=False, maxw=W * 0.8)
         return self.cap_cache[key], self.P.get("cap_y", 0.78), 1.0
 
-    def cap_styled(self, t, ks, side, st):
+    def cap_fixed(self, t, ks, ch, st):
+        """owner 17 Dec: captions must NOT jump. The whole chunk is laid out once (fixed place); words only fade in as they are spoken.
+        "big": 1-2 big Anton words, no box, spoken word teal. "lower": lower-third teal tag, italic white text, spoken word yellow."""
+        ws = self.tl.words; kind = st["kind"]; big = kind == "big"
+        fnt = f"{HERE}/fonts/anton.woff2" if big else f"{HERE}/fonts/rubik-800-italic.woff2"; sz = st.get("size", 128 if big else 56)
+        base = tuple(st.get("ink", (28, 32, 40) if big else (255, 255, 255))); acc = tuple(st.get("accent", (15, 139, 133) if big else (255, 214, 79)))
+        txt = [norm_cap(ws[k]["text"]).upper() if big else norm_cap(ws[k]["text"]) for k in ch]; last = ks[-1]
+        ims = [text_img(w_, fnt, sz, acc if k == last else base, stroke=0, shadow=False) for w_, k in zip(txt, ch)]
+        gap = int(sz * (0.22 if big else 0.27)); tw = sum(i.width for i in ims) + gap * (len(ims) - 1); th = max(i.height for i in ims)
+        padx, pady = (10, 6) if big else (int(sz * 0.55), int(sz * 0.32)); out = Image.new("RGBA", (tw + padx * 2 + 24, th + pady * 2), (0, 0, 0, 0)); d = ImageDraw.Draw(out)
+        if not big:
+            d.rounded_rectangle([0, 0, out.width - 1, out.height - 1], 14, fill=(15, 139, 133, 255)); d.rectangle([0, 0, 12, out.height - 1], fill=(255, 214, 79, 255))
+        x = padx + (24 if not big else 12)
+        for k, im in zip(ch, ims):
+            if ws[k]["start"] - 0.02 <= t:
+                a_ = min(1.0, (t - ws[k]["start"] + 0.02) / 0.12)
+                if a_ < 1: im = im.copy(); im.putalpha(im.getchannel("A").point(lambda v, a_=a_: int(v * a_)))
+                out.alpha_composite(im, (x, pady + (th - im.height) // 2))
+            x += im.width + gap
+        if big:  # soft white glow so dark words read on any set
+            gl = out.getchannel("A").filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(8)); halo = Image.new("RGBA", out.size, (255, 255, 255, 0)); halo.putalpha(gl.point(lambda v: int(v * 0.55)))
+            halo.alpha_composite(out); out = halo
+        xc = st.get("x", 0.5 if big else None)
+        if xc is None: xc = (W * 0.06 + out.width / 2) / W  # lower-third: left aligned
+        return out, st.get("y", 0.85), 1.0, xc
+
+    def cap_styled(self, t, ks, side, st, ch=None):
         """styles: stack (words stacked, newest teal) | marker (handwritten, tilted) | bubble (speech bubble, tail to st['tail'])
         | note (sticky note) | top (one line) | tape (masking-tape strip) | chalk (white handwriting, for dark sets)"""
+        if st.get("kind") in ("big", "lower") and ch: return self.cap_fixed(t, ks, ch, st)
         ws = self.tl.words; kind = st.get("kind", "stack")
         ink, acc = tuple(st.get("ink", self.P.get("side_ink", (28, 32, 40)))), tuple(st.get("accent", self.P.get("side_accent", (15, 139, 133))))
         fnt = {"stack": self.P.get("cap_font"), "top": self.P.get("cap_font"), "pill": f"{HERE}/fonts/rubik-800.woff2"}.get(kind, f"{HERE}/fonts/permanentmarker.ttf")
