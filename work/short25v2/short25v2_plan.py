@@ -21,7 +21,7 @@ def SC(text, layers, sfx=(), tr="cut", keys=None, **k):
     return dict(text=text, poses=[], layers=layers, sfx=list(sfx), tr=tr, keys=keys or CALM, **CAP, **k)
 CALM = [(0, 1.0, .5, .5), ("E", 1.04, .5, .48)]
 PUSH = lambda fx=.5, fy=.45, z=1.1: [(0, 1.0, .5, .5), ("E", z, fx, fy)]
-WALL, MAT = PROP("wall", 0.2, 0.94, 0.5), PROP("mat", 0.92, 0.5, 0.69)
+WALL, MAT = PROP("prop_wall", 0.2, 0.94, 0.5), PROP("prop_mat", 0.92, 0.5, 0.69)  # props named prop_* so they never overwrite a chip
 S = [
  # ---- HOOK ----
  SC("Let's do a quick check-up.", [H([(PALMS, 0), (INTRO, "check-up.")])], [(0, "whoosh_soft", .3)], keys=[(0, 1.08, .5, .42), ("E", 1.0, .5, .5)]),  # frame 1 = H already in view (no slide smear)
