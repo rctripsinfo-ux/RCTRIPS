@@ -13,7 +13,12 @@ def matte(crop, own):
     own2 = np.asarray(_I.fromarray(own.astype(np.uint8) * 255).resize((w * 2, h * 2), _I.NEAREST)) > 0
     mn = big.min(-1); white = mn > int(os.environ.get("SPR_WHITE", 228)); wl, _ = ndimage.label(white)  # SPR_WHITE=200 also drops a light grey wall
     edge = set(np.unique(np.r_[wl[0], wl[-1], wl[:, 0], wl[:, -1]])) - {0}
-    cnt = np.bincount(wl.ravel()); holes = [j for j in range(1, len(cnt)) if cnt[j] > 6000 and j not in edge]
+    cnt = np.bincount(wl.ravel()); holes = []
+    for j in range(1, len(cnt)):  # enclosed white: a gap between limbs is framed by dark ink -> remove; the forehead H / eye whites sit on skin -> keep
+        if j in edge or cnt[j] < 2500: continue
+        if cnt[j] > 6000: holes.append(j); continue
+        comp = wl == j; ring = ndimage.binary_dilation(comp, iterations=3) & ~comp
+        if np.median(mn[ring]) < 120: holes.append(j)
     bg = np.isin(wl, list(edge) + holes) | ~own2
     band = ndimage.binary_dilation(bg, iterations=4) & ~bg
     a = np.where(bg, 0.0, 1.0)

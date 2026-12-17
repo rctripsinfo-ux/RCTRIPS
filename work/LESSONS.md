@@ -104,3 +104,4 @@
 - BACKGROUND: not always a plain white set. Give scenes a real, simple, calm place (home corner, park, gym, bedroom) that fits the story.
 - TEXT: stop the same robotic white label box dropping from the top in every scene. Each video: decide what is unique (how text appears, or no text at all).
 - PROCESS: PLAN FIRST. Before building, make a STORYBOARD with an IMAGE for EVERY scene (what we see, what H does, what is said, the background, the text style) and show it to the owner. Build only after approval.
+- CUTOUT 17 Dec (owner: 'white behind the poses clearly visible'): matte now removes enclosed white gaps framed by dark ink (>2500 px at 2x) but keeps the forehead H / eye whites (framed by skin). Codex 'against a wall' poses come with grey wall shadows that can't be cut: generate them with 'NO wall, NO shadows, plain white' and draw the wall ourselves.
