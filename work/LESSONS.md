@@ -112,3 +112,4 @@
   Poses that flip into each other must share ONE canvas (tools/poses_hd.py with both images) or the size jumps.
   Demo: short25v2/demo_plan.py -> final/short25v2_demo.mp4.
 - CAPTIONS 17 Dec: owner picked D (big 1-2 Anton words, spoken word teal, soft white glow, no box) and E (lower-third teal tag, italic white, spoken word yellow) from short25v2/captions_preview.jpg. Both are 'fixed' captions (cap_fixed): the chunk is laid out once and words fade in, so nothing jumps. D: cap_words=2, E: cap_words=4. TALKING: 6 talk poses + intro + exercise on ONE canvas (short25/hd/talk), flip-swap every 1-2 s while H talks.
+- 25 v2 (17 Dec): first full video in the new standard (calm voice 129 s, teal set, caption D, talk-pose flips, chips, wall/mat props). Never start a video with a slide-in: the slide smear makes frame 1 a thin line. Wall drills: the hands must touch the drawn wall (pose x .5, wall at .84-1.0).
