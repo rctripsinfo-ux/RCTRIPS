@@ -7,7 +7,14 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D = f"{HERE}
 W, H = 1080, 1920
 MARK = f"{HERE}/fonts/permanentmarker.ttf"; CAP = f"{HERE}/fonts/rubik-800.woff2"
 INK, RED, GRN = (40, 44, 52), (200, 50, 40), (40, 150, 80)
-def bg(n): return Image.open(f"{D}/img/{n}.png").convert("RGBA").resize((W, H), Image.LANCZOS)
+TEAL, TEAL_D, MAT = (207, 230, 227), (176, 210, 206), (236, 240, 238)   # owner 17 Dec: plain soft teal set (option A)
+def bg(n):
+    c = Image.new("RGBA", (W, H), TEAL + (255,))
+    if n == "bg_floor": ImageDraw.Draw(c).rounded_rectangle([60, int(H * 0.715), W - 60, int(H * 0.745)], 18, fill=MAT + (255,))  # yoga mat
+    return c
+def wall(c, x0=0.86): ImageDraw.Draw(c).rectangle([int(W * x0), 0, W, H], fill=TEAL_D + (255,))  # flat wall for the wall drills
+def put_r(c, im, h, right, feet):  # place a pose by its RIGHT edge (hands touching the wall)
+    s = h * H / im.height; put(c, im, h, right - im.width * s / W / 2, feet)
 def pose(n, i=0): return Image.open(sorted(glob.glob(f"{HD}/{n}/f*.png"))[i]).convert("RGBA")
 def put(c, im, h, cx, feet):  # pose by height (fraction of H), centre x, feet y
     s = h * H / im.height; im = im.resize((int(im.width * s), int(im.height * s)), Image.LANCZOS)
@@ -40,19 +47,19 @@ def caption(c, text):
 ROWS = ["1  SQUAT", "2  WALL", "3  BALANCE", "4  LEG UP"]
 SC = []
 def scene(desc, say, build): SC.append((desc, say, build))
-scene("HOOK. Calm room, morning light. H relaxed, smiling. Scorecard already on the wall.", "Let's do a quick check-up... I failed two the first time.",
+scene("HOOK. Soft teal set. H relaxed, smiling. Handwritten scorecard pinned at the top.", "Let's do a quick check-up... I failed two the first time.",
       lambda c: (card(c, ROWS), put(c, pose("h_intro"), 0.62, 0.42, 0.9)))
 scene("Slow push-in to the scorecard (handwritten, pinned). No label box.", "Stand up, grab a pen, and keep score.", lambda c: card(c, ROWS, zoom=True))
 scene("TEST 1. H shows the deep squat slowly. Marker note + arrow at the heels.", "Test one, the deep squat... tiny chair that keeps getting lower.",
       lambda c: (card(c, ROWS), put(c, pose("h_squat"), 0.5, 0.45, 0.9), note(c, "heels flat", 0.78, 0.74, col=GRN), arrow(c, (0.68, 0.8), (0.52, 0.87), GRN), ring(c, 30)))
 scene("FAIL. Kabir tips backward (gentle shake). Red marker note.", "If your heels lift... like Kabir here, your ankles are stiff.",
       lambda c: (card(c, ROWS), put(c, pose("k_squat"), 0.55, 0.5, 0.9), note(c, "stiff ankles", 0.5, 0.3, col=RED)))
-scene("FIX. H does slow ankle rocks at the wall, back and forth (2 drawings).", "The fix is easy. Face a wall... ten times, every morning.",
-      lambda c: (card(c, ROWS, ticks=[0]), put(c, pose("rock", 1), 0.6, 0.5, 0.9), note(c, "10 x  every morning", 0.42, 0.28, size=56)))
+scene("FIX. H does slow ankle rocks at a flat wall, knee forward and back (2 drawings).", "The fix is easy. Face a wall... ten times, every morning.",
+      lambda c: (wall(c), card(c, ROWS, ticks=[0], x=0.03), put_r(c, pose("rock", 1), 0.5, 0.865, 0.9), note(c, "10 x  every morning", 0.42, 0.32, size=56)))
 scene("TEST 2. H back flat on the wall, arms like a goal post.", "Test two, the wall test... elbows and your wrists.",
       lambda c: (card(c, ROWS, ticks=[0]), put(c, pose("wall"), 0.62, 0.5, 0.9), note(c, "elbows + wrists touch?", 0.5, 0.25, size=54)))
 scene("FAIL. Kabir can't reach the wall. Light joke about the phone.", "...Too much phone time, probably. Mine too.",
-      lambda c: (card(c, ROWS, ticks=[0]), put(c, pose("k_wall"), 0.62, 0.5, 0.9), note(c, "tight chest", 0.5, 0.25, col=RED)))
+      lambda c: (card(c, ROWS, ticks=[0]), put(c, pose("k_wall"), 0.62, 0.5, 0.9), note(c, "tight chest", 0.24, 0.6, col=RED, rot=4)))
 scene("FIX. Slow wall slides, arms up and down (2 drawings).", "The fix: slide your arms slowly up the wall... ten a day.",
       lambda c: (card(c, ROWS, ticks=[0, 1]), put(c, pose("wall", 1), 0.66, 0.5, 0.9)))
 scene("TEST 3. Very slow push-in on H, one leg, eyes closed. 20 s ring.", "Test three. This one surprises everyone... twenty seconds.",
@@ -67,8 +74,8 @@ scene("FAIL. Kabir's leg stops halfway.", "If it stops halfway, your hamstrings 
       lambda c: (put(c, pose("k_leg"), 0.14, 0.5, 0.72), note(c, "tight hamstrings", 0.5, 0.36, col=RED)))
 scene("FIX. Towel stretch, slow breathing (gentle zoom).", "The fix: loop a towel around your foot... thirty seconds, each leg.",
       lambda c: (put(c, pose("h_stretch"), 0.3, 0.5, 0.72), note(c, "breathe", 0.72, 0.3, size=64)))
-scene("SCORE. Back to the room, the scorecard fills in. Friendly, no pressure.", "So, what's your score?... Everyone starts somewhere.",
-      lambda c: (card(c, ROWS, ticks=[0, 1, 2, 3], zoom=True), note(c, "4/4  great   2-3  normal   0-1  start today", 0.5, 0.62, size=46)))
+scene("SCORE. Close-up of the scorecard, all ticks in. Friendly, no pressure.", "So, what's your score?... Everyone starts somewhere.",
+      lambda c: (card(c, ROWS, ticks=[0, 1, 2, 3], zoom=True), note(c, "4/4 great", 0.5, 0.66, size=60, col=GRN), note(c, "2-3 normal", 0.5, 0.72, size=60), note(c, "0-1 start today", 0.5, 0.78, size=60, col=RED)))
 scene("END (humour). H smiles, Kabir sheepish. 'Kabir already said four.'", "Comment your score below... Kabir already said four.",
       lambda c: (card(c, ROWS, ticks=[0, 1, 2, 3]), put(c, pose("h_intro"), 0.56, 0.32, 0.9), put(c, pose("k_base"), 0.52, 0.72, 0.9)))
 if __name__ == "__main__":
