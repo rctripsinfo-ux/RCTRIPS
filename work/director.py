@@ -277,12 +277,19 @@ class Renderer:
             gi = hero(g["asset"]).resize((w, h), Image.LANCZOS); gi.putalpha(gi.getchannel("A").point(lambda v: int(v * ga)))
             c.alpha_composite(gi, (int(x - w / 2), int(y - h / 2)))
         if L.get("breathe", self.P.get("breathe")): sc *= 1 + 0.008 * math.sin(2 * math.pi * t / 3.6)  # style v2: never a frozen still
+        sx = 1.0; sw = L.get("swap")  # owner 17 Dec: pose changes with a move, not a jump-cut. "flip": card-flip turn, "hop": small jump
+        if sw and prev and 0 <= t - ts < 0.3:
+            q = (t - ts) / 0.3
+            if sw == "flip":
+                if q < 0.5: im = hero(prev); h = int(w * im.height / im.width)
+                sx = max(0.04, abs(math.cos(math.pi * q)))
+            elif sw == "hop": y -= math.sin(math.pi * q) * H * 0.045
         pp = L.get("pop", self.P.get("pose_pop", 0))
         if pp and prev and 0 <= t - ts < 0.14:  # long-form v2: pose change = small squash-pop + hop (4 frames), never two poses on screen
             k_ = 1 - ease((t - ts) / 0.14); sc *= 1 + pp * k_; y -= 12 * k_
         if L.get("puppet", self.P.get("puppet")):  # long-form: slow +-1.2 deg sway on held drawings (measured "puppet" motion)
             rot += 1.2 * math.sin(2 * math.pi * t / 3.3 + (hash(str(L.get("asset"))) % 7))
-        im = im.resize((max(1, int(w * sc)), max(1, int(h * sc))), Image.LANCZOS)
+        im = im.resize((max(1, int(w * sc * sx)), max(1, int(h * sc))), Image.LANCZOS)
         if entering and en[0] in ("slide_l", "slide_r") and (t - a) / en[1] < 0.45:  # fast part of a slide: smear + streaks
             k = max(2, int(im.width / 7)); im = im.resize((k, im.height), Image.BILINEAR).resize((im.width, im.height), Image.BILINEAR)
             d = ImageDraw.Draw(c); side = 1 if en[0] == "slide_r" else -1
@@ -808,9 +815,9 @@ class Renderer:
         | note (sticky note) | top (one line) | tape (masking-tape strip) | chalk (white handwriting, for dark sets)"""
         ws = self.tl.words; kind = st.get("kind", "stack")
         ink, acc = tuple(st.get("ink", self.P.get("side_ink", (28, 32, 40)))), tuple(st.get("accent", self.P.get("side_accent", (15, 139, 133))))
-        fnt = {"stack": self.P.get("cap_font"), "top": self.P.get("cap_font")}.get(kind, f"{HERE}/fonts/permanentmarker.ttf")
+        fnt = {"stack": self.P.get("cap_font"), "top": self.P.get("cap_font"), "pill": f"{HERE}/fonts/rubik-800.woff2"}.get(kind, f"{HERE}/fonts/permanentmarker.ttf")
         if kind == "chalk": fnt, ink, acc = f"{HERE}/fonts/caveatbrush.ttf", (250, 250, 245), tuple(st.get("accent", (255, 214, 79)))
-        sz = st.get("size", {"stack": self.P.get("side_size", 118), "top": 96, "chalk": 120}.get(kind, 84))
+        sz = st.get("size", {"stack": self.P.get("side_size", 118), "top": 96, "chalk": 120, "pill": 56}.get(kind, 84))
         up = kind in ("stack", "top", "tape")
         def word(k, n):
             tx = norm_cap(ws[k]["text"]); tx = tx.upper() if up else tx
@@ -831,7 +838,10 @@ class Renderer:
         lines.append(cur); tw = max(sum(i.width for i in l) + gap * (len(l) - 1) for l in lines); th = lh * len(lines)
         pad = int(sz * 0.55); out = Image.new("RGBA", (tw + pad * 2 + 60, th + pad * 2 + 60), (0, 0, 0, 0)); d = ImageDraw.Draw(out)
         bx0, by0, bx1, by1 = 30, 30, 30 + tw + pad * 2, 30 + th + pad * 2
-        if kind == "note":
+        if kind == "pill":
+            sh = Image.new("RGBA", out.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle([bx0 + 4, by0 + 10, bx1 + 4, by1 + 10], 40, fill=(0, 0, 0, 55)); out.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10)))
+            d.rounded_rectangle([bx0, by0, bx1, by1], 40, fill=(255, 255, 255, 245))
+        elif kind == "note":
             sh = Image.new("RGBA", out.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rectangle([bx0 + 8, by0 + 12, bx1 + 8, by1 + 12], fill=(0, 0, 0, 60)); out.alpha_composite(sh.filter(ImageFilter.GaussianBlur(8)))
             d.rectangle([bx0, by0, bx1, by1], fill=tuple(st.get("paper", (255, 226, 110))) + (255,))
         elif kind == "tape":
@@ -844,7 +854,7 @@ class Renderer:
             d.line([(tx - 30, by1 - 1), tip, (tx + 30, by1 - 1)], fill=(28, 32, 40, 255), width=7, joint="curve")
         y = by0 + pad
         for l in lines:
-            x = bx0 + pad + ((tw - (sum(i.width for i in l) + gap * (len(l) - 1))) // 2 if kind in ("bubble", "note", "top", "tape") else 0)
+            x = bx0 + pad + ((tw - (sum(i.width for i in l) + gap * (len(l) - 1))) // 2 if kind in ("bubble", "note", "top", "tape", "pill") else 0)
             for im in l: out.alpha_composite(im, (x, y + (lh - im.height) // 2)); x += im.width + gap
             y += lh
         if kind == "marker" and st.get("underline", True):  # hand-drawn underline under the last word
