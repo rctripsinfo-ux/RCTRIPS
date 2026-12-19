@@ -308,3 +308,9 @@ Rules from this:
 - (first try, rejected: plain flat grey-blue background #C5CED6 + flat cel shading.) Big tight CLOSE-UP of H (head + chest + one arm, cropped at the stomach).
 - ONLY ONE muscle painted bright glowing orange-red with fibre lines (the muscle the video is about, or the wrong muscle doing the work).
 - No headline, no labels, no arrows, no text. Reference image: work/short20/thumb/ref_style.png. Prompt template: work/short20/thumb/j2.tsv. First used: short20 (owner picked v4_a = biceps flex).
+
+## OWNER PICK 19 Dec 2026: "teal hero + prop" cover (short25 v3, v4_a) - "aise hi thumbnail chahiye"
+- Plain flat brand TEAL #0F8B85 background. H BIG in the centre doing the key move (full body, correct form), one big soft white prop behind him that tells the idea (e.g. a giant stopwatch "20").
+- Top: huge white extra-bold italic question with a thin dark outline ("CAN YOU DO 20 SEC?"). Bottom: dark red #7A1A1A label box with white text ("MOST FAIL IN 5").
+- SAFE MARGINS (owner): leave an EMPTY band at the TOP (~9% of the height) and the BOTTOM (~11%); nothing may touch or be cut by an edge. Put this sentence in every prompt.
+- Check the face: if the move needs closed eyes, zoom in and confirm. Prompt: work/short25/thumb/j4.tsv.
