@@ -1,0 +1,9 @@
+# Shorts log: script + Stayed to watch (feed this to Ask Studio)
+| Date | Short | Length | Stayed | Unique viewers | Note |
+|---|---|---|---|---|---|
+| 5 Dec | Useless Curls (short20) | 0:27 | 55.2% | 1.2K | one mistake + fix |
+| 6 Dec | Useless Pull-Ups (short21) | 0:24 | 55.0% | 1.4K | best reach |
+| 7 Dec | Useless Russian Twists (short22) | 0:28 | 40.7% | 452 | narrower topic |
+| 14 Dec | Useless Dumbbell Rows (short24) | 0:34 | 54.0% | 726 | owner script |
+| 18 Dec | 4 Body Tests (short25v3) | 1:07 | 34.0% | new | too long, 4 asks, new cover look |
+Scripts: shortNN/script.txt. Add a row + "what I improved" after every upload.
