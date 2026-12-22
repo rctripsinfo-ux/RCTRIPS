@@ -7,4 +7,5 @@
 | 14 Dec | Useless Dumbbell Rows (short24) | 0:34 | 54.0% | 726 | owner script |
 | 18 Dec | 4 Body Tests (short25v3) | 1:07 | 34.0% | new | too long, 4 asks, new cover look |
 | 21 Dec | Useless Lateral Raises (short26) | 0:29 | ? | ? | Ask-Studio script; covers in the winning style |
+| 22 Dec | Useless Tricep Pushdowns (short27) | 0:31 | ? | ? | Ask-Studio script; standing-nap joke |
 Scripts: shortNN/script.txt. Add a row + "what I improved" after every upload.
