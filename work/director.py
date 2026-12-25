@@ -836,9 +836,30 @@ class Renderer:
         if xc is None: xc = (W * 0.06 + out.width / 2) / W  # lower-third: left aligned
         return out, st.get("y", 0.85), 1.0, xc
 
+    def cap_exact(self, t, ks, ch, st):
+        """owner 25 Dec (preview short29/capstyles): "clean" = Poppins Black caps, white + black stroke, spoken word yellow;
+        "wpill" = spoken word in a yellow pill. 3-4 words, the WHOLE chunk shown at once, exact gap 16 px (same as the preview)."""
+        from PIL import ImageFont as _F
+        ws = self.tl.words; pill = st["kind"] == "wpill"; sz = st.get("size", 58 if pill else 62); gap = st.get("gap", 16)
+        f = _F.truetype(f"{HERE}/fonts/cap/Poppins-Black.ttf", sz); txt = [norm_cap(ws[k]["text"]).upper() for k in ch]
+        d0 = ImageDraw.Draw(Image.new("RGBA", (8, 8))); wd = [d0.textlength(w_, font=f) for w_ in txt]
+        while sum(wd) + gap * (len(wd) - 1) > W * 0.9 and sz > 40:
+            sz -= 2; f = _F.truetype(f"{HERE}/fonts/cap/Poppins-Black.ttf", sz); wd = [d0.textlength(w_, font=f) for w_ in txt]
+        cur = max([k for k in ch if ws[k]["start"] - 0.02 <= t], default=None)
+        out = Image.new("RGBA", (W, 140), (0, 0, 0, 0)); d = ImageDraw.Draw(out); x = W / 2 - (sum(wd) + gap * (len(wd) - 1)) / 2; Y = 30
+        YE, WH = tuple(st.get("accent", (255, 214, 79))), (255, 255, 255)
+        for k, w_, ww in zip(ch, txt, wd):
+            if pill and k == cur:
+                d.rounded_rectangle([x - 14, Y - 4, x + ww + 14, Y + 76], 18, fill=YE); d.text((x, Y), w_, font=f, fill=(20, 20, 24))
+            else:
+                d.text((x, Y), w_, font=f, fill=YE if (k == cur and not pill) else WH, stroke_width=5 if pill else 6, stroke_fill=(0, 0, 0))
+            x += ww + gap
+        return out, st.get("y", 0.875), 1.0, 0.5
+
     def cap_styled(self, t, ks, side, st, ch=None):
         """styles: stack (words stacked, newest teal) | marker (handwritten, tilted) | bubble (speech bubble, tail to st['tail'])
         | note (sticky note) | top (one line) | tape (masking-tape strip) | chalk (white handwriting, for dark sets)"""
+        if st.get("kind") in ("clean", "wpill") and ch: return self.cap_exact(t, ks, ch, st)
         if st.get("kind") in ("big", "lower") and ch: return self.cap_fixed(t, ks, ch, st)
         ws = self.tl.words; kind = st.get("kind", "stack")
         ink, acc = tuple(st.get("ink", self.P.get("side_ink", (28, 32, 40)))), tuple(st.get("accent", self.P.get("side_accent", (15, 139, 133))))

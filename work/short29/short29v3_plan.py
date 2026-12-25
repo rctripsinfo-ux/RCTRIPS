@@ -14,7 +14,8 @@ def K(pairs, x=0.5, **k): return act([(F("k", i), a) for i, a in pairs], w=0.536
 def HT(pairs, x=0.5, w=0.746, **k): return act([(sorted(glob.glob(f"{TK}/f*.png"))[i], a) for i, a in pairs], w=w, x=x, y=0.82 - w * 1080 * 1500 / 910 / 2 / 1920, z=2, swap="flip", **k)
 def CAR(pairs, **k): return act([(F("car", i), a) for i, a in pairs], w=1.57, x=0.71, y=0.543, z=1, **k)   # real car size (~0.65x H height), rear off-screen right
 def RING(at, sec, x=0.8, y=0.17): return dict(at=at, x=x, y=y, r=0.07, dur=3.0, max=sec, unit="sec", color=(15, 139, 133))
-CAP = dict(cap_side=(0.5, 0.9), cap_style=dict(kind="big", ink=(255, 255, 255), accent=(255, 214, 79), stroke=9, stroke_fill=(20, 20, 24)))
+import os
+CAP = dict(cap_side=(0.5, 0.875), cap_style=dict(kind=os.environ.get("CAPK", "clean")))
 def SC(text, layers, sfx=(), tr="cut", keys=None, **k): return dict(text=text, poses=[], layers=layers, sfx=list(sfx), tr=tr, keys=keys or [(0, 1.0, .5, .5), ("E", 1.04, .5, .5)], **k, **CAP)
 S = [
  SC("Most people turn Romanian deadlifts into a weird squat.", [PLATE("gym"), K([(0, 0), (1, "into"), (2, "weird")], enter=("slide_r", 0.45), shiver=[("weird", 1.4)])],
@@ -41,5 +42,5 @@ S = [
  SC("Test this on your next leg day.", [SHOT("s9")], [(0, "whoosh_soft", .3), ("leg", "pop_soft", .35)], tr="squash", keys=[(0, 1.12, .5, .4), ("E", 1.0, .5, .5)]),
 ]
 PLAN = dict(plan(29, S), words=f"{HERE}/voice/short29_cut.words.json", voice=f"{HERE}/voice/short29_cut.wav", dir=f"{HERE}/scenes_s29v3",
-            set=(207, 230, 227), music_db=24, sfx_db=18, duck=True, cap_words=2)
-if __name__ == "__main__": render(PLAN, f"{HERE}/final/short29v3.mp4")
+            set=(207, 230, 227), music_db=24, sfx_db=18, duck=True, cap_words=4)
+if __name__ == "__main__": render(PLAN, f"{HERE}/final/short29v3_" + os.environ.get("CAPK", "clean") + ".mp4")
