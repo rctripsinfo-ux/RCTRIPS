@@ -817,7 +817,7 @@ class Renderer:
         fnt = f"{HERE}/fonts/anton.woff2" if big else f"{HERE}/fonts/rubik-800-italic.woff2"; sz = st.get("size", 128 if big else 56)
         base = tuple(st.get("ink", (28, 32, 40) if big else (255, 255, 255))); acc = tuple(st.get("accent", (15, 139, 133) if big else (255, 214, 79)))
         txt = [norm_cap(ws[k]["text"]).upper() if big else norm_cap(ws[k]["text"]) for k in ch]; last = ks[-1]
-        ims = [text_img(w_, fnt, sz, acc if k == last else base, stroke=0, shadow=False) for w_, k in zip(txt, ch)]
+        ims = [text_img(w_, fnt, sz, acc if k == last else base, stroke=st.get("stroke", 0), stroke_fill=tuple(st.get("stroke_fill", (255, 255, 255))), shadow=False) for w_, k in zip(txt, ch)]
         gap = int(sz * (0.22 if big else 0.27)); tw = sum(i.width for i in ims) + gap * (len(ims) - 1); th = max(i.height for i in ims)
         padx, pady = (10, 6) if big else (int(sz * 0.55), int(sz * 0.32)); out = Image.new("RGBA", (tw + padx * 2 + 24, th + pady * 2), (0, 0, 0, 0)); d = ImageDraw.Draw(out)
         if not big:
@@ -829,7 +829,7 @@ class Renderer:
                 if a_ < 1: im = im.copy(); im.putalpha(im.getchannel("A").point(lambda v, a_=a_: int(v * a_)))
                 out.alpha_composite(im, (x, pady + (th - im.height) // 2))
             x += im.width + gap
-        if big:  # soft white glow so dark words read on any set
+        if big and not st.get("stroke"):  # soft white glow so dark words read on any set
             gl = out.getchannel("A").filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(8)); halo = Image.new("RGBA", out.size, (255, 255, 255, 0)); halo.putalpha(gl.point(lambda v: int(v * 0.55)))
             halo.alpha_composite(out); out = halo
         xc = st.get("x", 0.5 if big else None)

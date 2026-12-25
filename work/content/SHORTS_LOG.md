@@ -9,4 +9,5 @@
 | 21 Dec | Useless Lateral Raises (short26) | 0:29 | ? | ? | Ask-Studio script; covers in the winning style |
 | 22 Dec | Useless Tricep Pushdowns (short27) | 0:31 | ? | ? | Ask-Studio script; standing-nap joke |
 | 23 Dec | Useless Chest Press (short28) | 0:32 | ? | ? | Ask-Studio script; chest-on-vacation bubble |
+| 25 Dec | Useless RDLs (short29) | 0:34 | ? | ? | NEW STYLE: acted full-frame shots, Kabir mistake, props |
 Scripts: shortNN/script.txt. Add a row + "what I improved" after every upload.
