@@ -1,0 +1,3 @@
+# snapall.sh: mid + end frame of every scene
+node -e "
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch({args:['--allow-file-access-from-files']});const p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file://'+process.cwd()+'/page.html');await p.evaluate(()=>init());const r=await p.evaluate(()=>{const o=[];for(const s of SC){const d=Math.min(s.b,DUR)-s.a;if(d>1.2)o.push(+(s.a+d*.5).toFixed(2));o.push(+(Math.min(s.b,DUR)-.3).toFixed(2))}return [SC.length,o]});console.log(r[0],'scenes');fs.writeFileSync('/tmp/ts.txt',r[1].join(' '));await b.close()})()"
