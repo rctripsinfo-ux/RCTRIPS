@@ -1,0 +1,1 @@
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch({args:['--allow-file-access-from-files']});const p=await b.newPage();await p.goto('file://'+__dirname+'/page.html');await p.evaluate(()=>init());fs.writeFileSync(__dirname+'/cues.json',JSON.stringify(await p.evaluate(()=>cues())));await b.close()})()
