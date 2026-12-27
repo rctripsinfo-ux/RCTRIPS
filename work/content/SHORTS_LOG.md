@@ -11,4 +11,5 @@
 | 23 Dec | Useless Chest Press (short28) | 0:32 | ? | ? | Ask-Studio script; chest-on-vacation bubble |
 | 25 Dec | Useless RDLs (short29) | 0:34 | ? | ? | NEW STYLE: acted full-frame shots, Kabir mistake, props |
 | 27 Dec | Skinny Wrists? Stop Doing Wrist Curls (short30) | 0:34 | ? | ? | First Short in the LOCKED black style; companion of long14v2 (set it as Related video) |
+| 27 Dec | You Can't Grow Your Wrists. Do This Instead (short31) | 0:41 | ? | ? | Same topic as short30, new script formula (hook-truth-promise-fix-numbers-payoff-next); compare the two |
 Scripts: shortNN/script.txt. Add a row + "what I improved" after every upload.
