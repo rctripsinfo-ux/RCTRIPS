@@ -10,5 +10,5 @@
 | 22 Dec | Useless Tricep Pushdowns (short27) | 0:31 | ? | ? | Ask-Studio script; standing-nap joke |
 | 23 Dec | Useless Chest Press (short28) | 0:32 | ? | ? | Ask-Studio script; chest-on-vacation bubble |
 | 25 Dec | Useless RDLs (short29) | 0:34 | ? | ? | NEW STYLE: acted full-frame shots, Kabir mistake, props |
-| 27 Dec | Skinny Wrists? Stop Doing Wrist Curls (short30) | 0:41 | ? | ? | First Short in the LOCKED black style; companion of long14v2 (set it as Related video) |
+| 27 Dec | Skinny Wrists? Stop Doing Wrist Curls (short30) | 0:34 | ? | ? | First Short in the LOCKED black style; companion of long14v2 (set it as Related video) |
 Scripts: shortNN/script.txt. Add a row + "what I improved" after every upload.
