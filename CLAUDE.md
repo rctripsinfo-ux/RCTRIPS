@@ -33,3 +33,4 @@ Skills from addyosmani/agent-skills (commit 39b723c, MIT) are vendored in `.clau
 - STRATEGY (owner 20 Dec): follow `work/content/YT_STRATEGY.md` (title+thumbnail first, 25-35 s "Useless X?" Shorts, log every Short in `work/content/SHORTS_LOG.md`, pin a question comment).
 - The owner reads replies in Hinglish. Scripts, titles and prompts are in English. Keep usage low.
 - VOICE LOCKED (owner 27 Dec, picked from 5 samples): the old channel voice, Gemini `gemini-2.5-flash-preview-tts` Fenrir via `work/tools/dialogue_voice.py`, no pitch shift, never sped up. Median pitch must be ~108-130 Hz (`long14v2/pitch.py`), else retake. On 429 wait for the 08:00 UTC reset, never switch model. Reference: `work/voice/samples/voice5_Purani_Fenrir.mp3`.
+- SHORTS SCRIPT FORMULA (owner 27 Dec): Hook → Truth → Promise → Fix → Numbers → Payoff → Next video, parts joined by "but"/"therefore", never "and then": `work/content/SCRIPT_FORMULA.md`.
