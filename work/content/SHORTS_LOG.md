@@ -12,5 +12,5 @@
 | 25 Dec | Useless RDLs (short29) | 0:34 | ? | ? | NEW STYLE: acted full-frame shots, Kabir mistake, props |
 | 27 Dec | Skinny Wrists? Stop Doing Wrist Curls (short30) | 0:34 | ? | ? | First Short in the LOCKED black style; companion of long14v2 (set it as Related video) |
 | 27 Dec | You Can't Grow Your Wrists. Do This Instead (short31) | 0:41 | ? | ? | Same topic as short30, new script formula (hook-truth-promise-fix-numbers-payoff-next); compare the two |
-| 28 Dec | Planks Every Day but No Abs? (short32) | 0:55 | ? | ? | NOT POSTED: owner rejected it (28 Dec); replaced by short33, cut from long15 in the same style |
+| 28 Dec | Planks Every Day but No Abs? (short32) | 0:55 | - | - | REJECTED by the owner, not posted; replaced by short33 (companion of long15) |
 Scripts: shortNN/script.txt. Add a row + "what I improved" after every upload.
