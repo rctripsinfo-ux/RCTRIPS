@@ -1,5 +1,5 @@
 # Long 15: reference style (owner, 28 Dec 2026). Reference = Yellow Dude "What actually makes muscles grow" (6:22 + 20 s dark end screen)
-Owner: next long video follows this reference in style, structure and pacing; own script (long15/script.txt), hero = H. Replaces the black look FOR THIS VIDEO.
+Owner: next long video follows this reference in style, structure and pacing; own script (long15/script.txt), hero = H in his ORIGINAL detailed drawing (owner: never redraw him flat). Replaces the black look FOR THIS VIDEO.
 - Picture: flat 2D drawing, black ink outline (thick outside, thin inside), flat colour with one shadow tone, no gradients or shine. Rooms and props are white line art, only the hero and the muscle have strong colour.
 - Backgrounds: #e8f0f4 near-white, #acc4e8 light blue, #ccdce8 grey blue, #5c8cc8 mid blue, #305480 navy (cards, inside-the-muscle), night scenes in navy tones. Muscle red #b83848 with dark fibres, cream tendons. Green + for recovery, orange heat for soreness.
 - Text: almost none, no captions. Section cards: navy, white bold-italic geometric caps (Jost Bold Italic), 2 centred lines, letters slide together from wide spacing, ~2 s. Small italic study source bottom right. Labels only inside the drawing (calendar days, SLEEP / PROTEIN bar, 8 Hrs / 5 Hrs, counters).

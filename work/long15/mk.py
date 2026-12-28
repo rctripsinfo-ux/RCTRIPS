@@ -1,8 +1,9 @@
-ST="STYLE: exactly the same as the FIRST image: flat 2D explainer cartoon, clean black ink outline (thicker outside, thin inside), FLAT colours with one darker flat shadow tone, NO gradients, NO shine, NO texture, NO veins. Furniture and props are mostly simple WHITE line art. No text, no letters except the white H on H's forehead, no watermark. "
-H="The man is H, exactly as in the FIRST image: bald, white H on the forehead, tan skin, simplified muscles, black shorts, olive belt with pouches, dark boots. "
+ST="STYLE OF THE PERSON: exactly the drawing style of the FIRST image, unchanged: detailed ink comic illustration, confident black ink lines, detailed muscle shading, same skin tone. STYLE OF THE PLACE: furniture and props are simple clean WHITE line art with thin dark outlines on flat colours, no gradients, airy. No text, no letters except the white H on H's forehead, no watermark. "
+H="The man is H from the FIRST image. Keep him EXACTLY the same person and the same drawing: same face, bald head with the white letter H on the forehead, same tan skin, same muscular body and detailed shading, black shorts, olive belt with pouches, dark boots, BARE WRISTS. Do not simplify or restyle him. "
 def bg(c,f=None): return f"BACKGROUND: flat {c}"+(f", floor flat {f}" if f else "")+". "
 W,B,G,M,N="#e8f0f4","#acc4e8","#ccdce8","#5c8cc8","#305480"
 A=[
+("gym",H+"WIDE SCENE: exact SIDE VIEW of H holding a perfect forearm plank on the floor, head on the LEFT, whole body, serious face. Simple white line-art gym machines, mirror and bench far behind.",W,B),
 ("couch",H+"He sits on a white couch in a plain grey T-shirt and shorts, one hand on his belly, bored face, TV light. Side/three-quarter view, whole body, placed right of centre.",W,B),
 ("peek",H+"CLOSE-UP from the front: in a grey T-shirt, he lifts the shirt up with both hands and looks down at his own belly, curious. The belly area is a dark navy hole of shadow, nothing visible inside.",B,None),
 ("absm","FRONT CLOSE-UP of a tan male torso from the chest to the top of black shorts, no head. See-through anatomy: white simple rib cage at the top, white pelvis bone at the bottom, and between them one long flat RED abdominal muscle with cream lines (six-pack pattern) attached to both.",B,None),
@@ -12,9 +13,9 @@ A=[
 ("guard","A funny RED six-pack abdominal muscle CHARACTER with small arms, legs and a serious face, wearing a palace guard hat, standing perfectly still at attention beside a big closed white door.",G,M),
 ("watchabs","A funny RED six-pack abdominal muscle CHARACTER with small arms, legs and an exhausted sweaty face, looking desperately at a wristwatch on its wrist.",B,None),
 ("puffy",H+"He wears a huge puffy blue winter jacket zipped up to the chin and holds a golden trophy cup, proud face, simple white line-art city skyline behind him. Waist up.",B,None),
-("statue","A white marble STATUE of a muscular bald man with a clear six-pack, hands on hips, on a square pedestal, centred, museum room with white line-art columns.",G,B),
+("statue","A white marble STATUE of H from the FIRST image (same body and face, all white marble, no colours), hands on hips, on a square pedestal, centred, museum room with white line-art columns.",G,B),
 ("lab",H+"He wears a white lab coat and round glasses and stands at the left behind a white desk, pointing with one hand to a big empty blue board (#5c8cc8) that fills the right two thirds.",B,None),
-("group","WIDE VIEW: six identical simple bald tan people in grey shorts lie in a row on white mats doing crunches at the same time, seen from the side and slightly above.",W,B),
+("group","WIDE VIEW: six identical ordinary slim men with short dark hair, grey shorts and white T-shirts lie in a row on white mats doing crunches at the same time, seen from the side and slightly above.",W,B),
 ("bellies","Two almost identical soft round male bellies side by side, front close-up from the chest to the shorts, no heads. A white measuring tape goes around each. A thin black vertical line divides the picture in the middle; left half background #ccdce8, right half #acc4e8.",G,None),
 ("fatbody",H+"FRONT VIEW whole body, arms slightly out, but a little chubby: soft pale YELLOW fat patches are drawn under see-through skin on the cheeks, upper arms, chest, thighs and a big one on the belly.",W,None),
 ("queue","A funny QUEUE in front of a white ticket window: cartoon body parts with small legs and faces stand in line from left to right: an arm, a leg, a cheeky round face, and LAST at the far right a big round BELLY character holding a number ticket, looking relaxed.",G,B),
@@ -62,6 +63,6 @@ X2=[
 ]
 O="horizontal 16:9"
 f=lambda n,L:open(f'art/{n}.tsv','w').write('\n'.join('\t'.join(j) for j in L)+'\n')
-f('j1',[(n,'hflat.png',ST+d+bg(c,fl),O) for n,d,c,fl in A])
+f('j1',[(n,'ref_h.png',ST+d+bg(c,fl),O) for n,d,c,fl in A])
 f('j2',[(n,r+'.png',E+d,O) for n,r,d in X]);f('j3',[(n,r+'.png',E+d,O) for n,r,d in X2])
 print(len(A),len(X)+len(X2))
