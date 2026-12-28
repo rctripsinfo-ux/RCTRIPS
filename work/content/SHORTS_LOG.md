@@ -13,4 +13,5 @@
 | 27 Dec | Skinny Wrists? Stop Doing Wrist Curls (short30) | 0:34 | ? | ? | First Short in the LOCKED black style; companion of long14v2 (set it as Related video) |
 | 27 Dec | You Can't Grow Your Wrists. Do This Instead (short31) | 0:41 | ? | ? | Same topic as short30, new script formula (hook-truth-promise-fix-numbers-payoff-next); compare the two |
 | 28 Dec | Planks Every Day but No Abs? (short32) | 0:55 | - | - | REJECTED by the owner, not posted; replaced by short33 (companion of long15) |
+| 28 Dec | You Already Have Abs (short34) | 0:46 | ? | ? | Light blue reference look, original H, statue + blanket story, voice cut from long15, 0 new images; replaces short33 (not built) |
 Scripts: shortNN/script.txt. Add a row + "what I improved" after every upload.
