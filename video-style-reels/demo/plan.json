@@ -1,0 +1,278 @@
+{
+ "video": "raw.mp4",
+ "clean_boxes": [
+  [
+   4,
+   2,
+   140,
+   44
+  ]
+ ],
+ "broll": [
+  "broll/b1.jpg",
+  "broll/b5.jpg",
+  "broll/b2.jpg",
+  "broll/b4.jpg",
+  "broll/b3.jpg"
+ ],
+ "grade": {
+  "contrast": 1.12,
+  "saturation": 1.15,
+  "tint": [
+   -3,
+   0,
+   5
+  ],
+  "vignette": 0.25
+ },
+ "events": [
+  {
+   "type": "camera",
+   "keys": [
+    [
+     0,
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.29,
+     1.05,
+     0.5,
+     0.48
+    ],
+    [
+     1.3,
+     1.95,
+     0.5,
+     0.52
+    ],
+    [
+     1.5,
+     1.9,
+     0.5,
+     0.52
+    ],
+    [
+     2.6,
+     1.15,
+     0.5,
+     0.5
+    ],
+    [
+     3.06,
+     1.1,
+     0.5,
+     0.5
+    ],
+    [
+     4.3,
+     1.0,
+     0.5,
+     0.5
+    ]
+   ]
+  },
+  {
+   "type": "flash",
+   "t": 0.0,
+   "dur": 0.16
+  },
+  {
+   "type": "cards",
+   "t0": 0.0,
+   "t1": 1.25,
+   "images": [
+    1,
+    2,
+    3,
+    4,
+    0
+   ]
+  },
+  {
+   "type": "arc",
+   "words": [
+    [
+     "hey,",
+     0.0
+    ],
+    [
+     "my",
+     0.3
+    ],
+    [
+     "name",
+     0.5
+    ],
+    [
+     "is",
+     0.68
+    ]
+   ],
+   "t1": 1.28,
+   "y": 0.15,
+   "radius": 0.3,
+   "size": 0.055,
+   "start_angle": 200,
+   "spin": 30
+  },
+  {
+   "type": "word",
+   "text": "alexis",
+   "t0": 0.78,
+   "t1": 1.27,
+   "x": 0.5,
+   "y": 0.24,
+   "size": 0.24,
+   "anim": "spin"
+  },
+  {
+   "type": "word",
+   "text": "nothing",
+   "small": "absolutely",
+   "small_t0": 1.55,
+   "t0": 1.4,
+   "t1": 3.0,
+   "x": 0.5,
+   "y": 0.35,
+   "size": 0.42,
+   "anim": "slide_left",
+   "small_ratio": 0.13,
+   "drift": 0.0
+  },
+  {
+   "type": "word",
+   "text": "say",
+   "t0": 2.5,
+   "t1": 3.02,
+   "x": 0.5,
+   "y": 0.6,
+   "size": 0.2,
+   "anim": "rise",
+   "layer": "front"
+  },
+  {
+   "type": "transition",
+   "t": 3.07,
+   "dur": 0.14,
+   "strength": 0.3,
+   "flash": true
+  },
+  {
+   "type": "scene_card",
+   "t0": 3.07,
+   "t1": 4.3,
+   "image": 0,
+   "word": "cool",
+   "word_y": 0.36,
+   "word_size": 0.32,
+   "card_y": 0.56,
+   "ui_label": "this listing",
+   "ui_t0": 3.5,
+   "ui_t1": 3.95,
+   "ui_y": 0.8,
+   "card_w": 0.58
+  },
+  {
+   "type": "transition",
+   "t": 4.3,
+   "dur": 0.16,
+   "strength": 0.35
+  },
+  {
+   "type": "word",
+   "text": "look",
+   "small": "come take a",
+   "small_t0": 4.33,
+   "t0": 4.4,
+   "t1": 5.2,
+   "x": 0.52,
+   "y": 0.2,
+   "size": 0.27,
+   "anim": "blur_scale",
+   "small_ratio": 0.17
+  },
+  {
+   "type": "cards",
+   "t0": 4.45,
+   "t1": 5.3,
+   "images": [
+    3,
+    0,
+    1,
+    2,
+    4
+   ]
+  }
+ ],
+ "audio": {
+  "voice": true,
+  "voice_file": "voice.wav",
+  "music": "music_bed.wav",
+  "music_gain": 1.0,
+  "sfx_gain": 0.55
+ },
+ "sfx": [
+  [
+   "whoosh",
+   0.0
+  ],
+  [
+   "pop",
+   0.05
+  ],
+  [
+   "pop",
+   0.3
+  ],
+  [
+   "pop",
+   0.5
+  ],
+  [
+   "whoosh",
+   1.28
+  ],
+  [
+   "swoosh",
+   1.42
+  ],
+  [
+   "pop",
+   2.5
+  ],
+  [
+   "whoosh",
+   3.02
+  ],
+  [
+   "pop",
+   3.12
+  ],
+  [
+   "click",
+   3.6
+  ],
+  [
+   "click",
+   3.75
+  ],
+  [
+   "ding",
+   3.95
+  ],
+  [
+   "whoosh",
+   4.25
+  ],
+  [
+   "pop",
+   4.45
+  ],
+  [
+   "pop",
+   4.55
+  ]
+ ]
+}

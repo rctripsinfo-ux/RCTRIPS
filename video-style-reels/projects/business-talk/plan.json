@@ -1,0 +1,1374 @@
+{
+ "video": "raw.mp4",
+ "style": {
+  "text_shadow": 0.6,
+  "blue_top": [
+   165,
+   214,
+   255
+  ],
+  "blue_bot": [
+   58,
+   138,
+   240
+  ]
+ },
+ "grade": {
+  "contrast": 1.04,
+  "saturation": 1.05,
+  "vignette": 0.15
+ },
+ "events": [
+  {
+   "type": "camera",
+   "keys": [
+    [
+     0,
+     1.0,
+     0.5,
+     0.36
+    ],
+    [
+     3.7300000000000004,
+     1.0,
+     0.5,
+     0.36
+    ],
+    [
+     3.74,
+     1.18,
+     0.5,
+     0.36
+    ],
+    [
+     5.34,
+     1.02,
+     0.5,
+     0.36
+    ],
+    [
+     9.370000000000001,
+     1.02,
+     0.5,
+     0.36
+    ],
+    [
+     9.38,
+     1.14,
+     0.5,
+     0.36
+    ],
+    [
+     10.98,
+     1.02,
+     0.5,
+     0.36
+    ],
+    [
+     13.870000000000001,
+     1.02,
+     0.5,
+     0.36
+    ],
+    [
+     13.88,
+     1.15,
+     0.5,
+     0.36
+    ],
+    [
+     15.48,
+     1.02,
+     0.5,
+     0.36
+    ],
+    [
+     21.229999999999997,
+     1.02,
+     0.5,
+     0.36
+    ],
+    [
+     21.24,
+     1.2,
+     0.5,
+     0.36
+    ],
+    [
+     22.84,
+     1.02,
+     0.5,
+     0.36
+    ],
+    [
+     25.13,
+     1.02,
+     0.5,
+     0.36
+    ],
+    [
+     25.14,
+     1.25,
+     0.5,
+     0.36
+    ],
+    [
+     26.740000000000002,
+     1.02,
+     0.5,
+     0.36
+    ],
+    [
+     28.669999999999998,
+     1.02,
+     0.5,
+     0.36
+    ],
+    [
+     28.68,
+     1.14,
+     0.5,
+     0.36
+    ],
+    [
+     30.28,
+     1.02,
+     0.5,
+     0.36
+    ],
+    [
+     33.550000000000004,
+     1.02,
+     0.5,
+     0.36
+    ],
+    [
+     33.56,
+     1.16,
+     0.5,
+     0.36
+    ],
+    [
+     35.160000000000004,
+     1.02,
+     0.5,
+     0.36
+    ],
+    [
+     43.59,
+     1.02,
+     0.5,
+     0.36
+    ],
+    [
+     43.6,
+     1.12,
+     0.5,
+     0.36
+    ],
+    [
+     43.959999999999994,
+     1.12,
+     0.5,
+     0.36
+    ],
+    [
+     43.97,
+     1.12,
+     0.5,
+     0.36
+    ],
+    [
+     43.98,
+     1.22,
+     0.5,
+     0.36
+    ],
+    [
+     44.3,
+     1.22,
+     0.5,
+     0.36
+    ],
+    [
+     44.31,
+     1.22,
+     0.5,
+     0.36
+    ],
+    [
+     44.32,
+     1.32,
+     0.5,
+     0.36
+    ],
+    [
+     45.92,
+     1.02,
+     0.5,
+     0.36
+    ],
+    [
+     47.17,
+     1.02,
+     0.5,
+     0.36
+    ],
+    [
+     47.18,
+     1.15,
+     0.5,
+     0.36
+    ],
+    [
+     48.78,
+     1.02,
+     0.5,
+     0.36
+    ],
+    [
+     51.25,
+     1.02,
+     0.5,
+     0.36
+    ],
+    [
+     51.26,
+     1.18,
+     0.5,
+     0.36
+    ],
+    [
+     52.86,
+     1.02,
+     0.5,
+     0.36
+    ],
+    [
+     57.97,
+     1.02,
+     0.5,
+     0.36
+    ],
+    [
+     57.98,
+     1.15,
+     0.5,
+     0.36
+    ],
+    [
+     59.08,
+     1.02,
+     0.5,
+     0.36
+    ],
+    [
+     59.09,
+     1.02,
+     0.5,
+     0.36
+    ],
+    [
+     59.1,
+     1.22,
+     0.5,
+     0.36
+    ],
+    [
+     60.08,
+     1.02,
+     0.5,
+     0.36
+    ]
+   ]
+  },
+  {
+   "type": "flash",
+   "t": 0.0,
+   "dur": 0.16
+  },
+  {
+   "type": "word",
+   "text": "life",
+   "t0": 0.9,
+   "t1": 1.2,
+   "x": 0.5,
+   "y": 0.7,
+   "size": 0.21,
+   "anim": "blur_scale",
+   "layer": "front",
+   "baseline": true,
+   "max_w": 0.8,
+   "drift": 0.03,
+   "small_align": "center",
+   "small_ratio": 0.3,
+   "small": "as i said in",
+   "small_t0": 0.3
+  },
+  {
+   "type": "word",
+   "text": "far",
+   "t0": 2.4,
+   "t1": 2.75,
+   "x": 0.5,
+   "y": 0.7,
+   "size": 0.21,
+   "anim": "rise",
+   "layer": "front",
+   "baseline": true,
+   "max_w": 0.8,
+   "drift": 0.03,
+   "small_align": "center",
+   "small_ratio": 0.3,
+   "small": "not able to go",
+   "small_t0": 1.46
+  },
+  {
+   "type": "word",
+   "text": "insider",
+   "t0": 3.74,
+   "t1": 4.38,
+   "x": 0.5,
+   "y": 0.7,
+   "size": 0.21,
+   "anim": "slide_left",
+   "layer": "front",
+   "baseline": true,
+   "max_w": 0.8,
+   "drift": 0.03,
+   "small_align": "center",
+   "small_ratio": 0.3,
+   "small": "unless you have",
+   "small_t0": 2.78
+  },
+  {
+   "type": "word",
+   "text": "knowledge",
+   "t0": 4.4,
+   "t1": 5.15,
+   "x": 0.5,
+   "y": 0.7,
+   "size": 0.21,
+   "anim": "blur_scale",
+   "layer": "front",
+   "baseline": true,
+   "max_w": 0.8,
+   "drift": 0.03,
+   "small_align": "center",
+   "small_ratio": 0.3
+  },
+  {
+   "type": "word",
+   "text": "play",
+   "t0": 9.38,
+   "t1": 9.92,
+   "x": 0.5,
+   "y": 0.7,
+   "size": 0.21,
+   "anim": "spin",
+   "layer": "front",
+   "baseline": true,
+   "max_w": 0.8,
+   "drift": 0.03,
+   "small_align": "center",
+   "small_ratio": 0.3,
+   "small": "you have to pay to",
+   "small_t0": 9.02
+  },
+  {
+   "type": "word",
+   "text": "learn",
+   "t0": 11.18,
+   "t1": 11.88,
+   "x": 0.5,
+   "y": 0.7,
+   "size": 0.21,
+   "anim": "blur_scale",
+   "layer": "front",
+   "baseline": true,
+   "max_w": 0.8,
+   "drift": 0.03,
+   "small_align": "center",
+   "small_ratio": 0.3,
+   "small": "pay to actually",
+   "small_t0": 10.44
+  },
+  {
+   "type": "word",
+   "text": "company",
+   "t0": 12.76,
+   "t1": 13.24,
+   "x": 0.5,
+   "y": 0.7,
+   "size": 0.21,
+   "anim": "slide_left",
+   "layer": "front",
+   "baseline": true,
+   "max_w": 0.8,
+   "drift": 0.03,
+   "small_align": "center",
+   "small_ratio": 0.3,
+   "small": "or you join a",
+   "small_t0": 11.9
+  },
+  {
+   "type": "word",
+   "text": "ranks",
+   "t0": 13.88,
+   "t1": 14.36,
+   "x": 0.5,
+   "y": 0.7,
+   "size": 0.21,
+   "anim": "rise",
+   "layer": "front",
+   "baseline": true,
+   "max_w": 0.8,
+   "drift": 0.03,
+   "small_align": "center",
+   "small_ratio": 0.3,
+   "small": "work through the",
+   "small_t0": 13.26
+  },
+  {
+   "type": "word",
+   "text": "years",
+   "t0": 15.94,
+   "t1": 16.22,
+   "x": 0.5,
+   "y": 0.7,
+   "size": 0.21,
+   "anim": "blur_scale",
+   "layer": "front",
+   "baseline": true,
+   "max_w": 0.8,
+   "drift": 0.03,
+   "small_align": "center",
+   "small_ratio": 0.3,
+   "small": "months and even",
+   "small_t0": 15.3
+  },
+  {
+   "type": "word",
+   "text": "information",
+   "t0": 17.1,
+   "t1": 18.2,
+   "x": 0.5,
+   "y": 0.7,
+   "size": 0.21,
+   "anim": "slide_left",
+   "layer": "front",
+   "baseline": true,
+   "max_w": 0.8,
+   "drift": 0.03,
+   "small_align": "center",
+   "small_ratio": 0.3,
+   "small": "you get this insider",
+   "small_t0": 16.24
+  },
+  {
+   "type": "word",
+   "text": "gentlemen",
+   "t0": 18.72,
+   "t1": 19.4,
+   "x": 0.5,
+   "y": 0.7,
+   "size": 0.21,
+   "anim": "spin",
+   "layer": "front",
+   "baseline": true,
+   "max_w": 0.8,
+   "drift": 0.03,
+   "small_align": "center",
+   "small_ratio": 0.3,
+   "small": "ladies and",
+   "small_t0": 18.42
+  },
+  {
+   "type": "word",
+   "text": "secret",
+   "t0": 20.82,
+   "t1": 21.2,
+   "x": 0.5,
+   "y": 0.7,
+   "size": 0.21,
+   "anim": "blur_scale",
+   "layer": "front",
+   "baseline": true,
+   "max_w": 0.8,
+   "drift": 0.03,
+   "small_align": "center",
+   "small_ratio": 0.3,
+   "small": "there's this",
+   "small_t0": 20.5
+  },
+  {
+   "type": "word",
+   "text": "ai tech",
+   "t0": 21.24,
+   "t1": 22.74,
+   "x": 0.5,
+   "y": 0.7,
+   "size": 0.21,
+   "anim": "slide_left",
+   "layer": "front",
+   "baseline": true,
+   "max_w": 0.8,
+   "drift": 0.03,
+   "small_align": "center",
+   "small_ratio": 0.3,
+   "small": "secret",
+   "small_t0": 21.22
+  },
+  {
+   "type": "word",
+   "text": "guarantees",
+   "t0": 23.38,
+   "t1": 24.2,
+   "x": 0.5,
+   "y": 0.7,
+   "size": 0.21,
+   "anim": "rise",
+   "layer": "front",
+   "baseline": true,
+   "max_w": 0.8,
+   "drift": 0.03,
+   "small_align": "center",
+   "small_ratio": 0.3
+  },
+  {
+   "type": "word",
+   "text": "millionaire",
+   "t0": 25.14,
+   "t1": 25.9,
+   "x": 0.5,
+   "y": 0.7,
+   "size": 0.21,
+   "anim": "blur_scale",
+   "layer": "front",
+   "baseline": true,
+   "max_w": 0.8,
+   "drift": 0.03,
+   "small_align": "center",
+   "small_ratio": 0.3,
+   "small": "you're going to become a",
+   "small_t0": 24.54
+  },
+  {
+   "type": "word",
+   "text": "bs",
+   "t0": 25.98,
+   "t1": 26.62,
+   "x": 0.5,
+   "y": 0.7,
+   "size": 0.21,
+   "anim": "spin",
+   "layer": "front",
+   "baseline": true,
+   "max_w": 0.8,
+   "drift": 0.03,
+   "small_align": "center",
+   "small_ratio": 0.3,
+   "small": "and all this",
+   "small_t0": 25.94
+  },
+  {
+   "type": "word",
+   "text": "works",
+   "t0": 27.54,
+   "t1": 28.26,
+   "x": 0.5,
+   "y": 0.7,
+   "size": 0.21,
+   "anim": "blur_scale",
+   "layer": "front",
+   "baseline": true,
+   "max_w": 0.8,
+   "drift": 0.03,
+   "small_align": "center",
+   "small_ratio": 0.3,
+   "small": "that's not the way it",
+   "small_t0": 26.66
+  },
+  {
+   "type": "word",
+   "text": "changed",
+   "t0": 28.68,
+   "t1": 29.14,
+   "x": 0.5,
+   "y": 0.7,
+   "size": 0.21,
+   "anim": "slide_left",
+   "layer": "front",
+   "baseline": true,
+   "max_w": 0.8,
+   "drift": 0.03,
+   "small_align": "center",
+   "small_ratio": 0.3,
+   "small": "the world has",
+   "small_t0": 28.3
+  },
+  {
+   "type": "word",
+   "text": "opportunities",
+   "t0": 29.7,
+   "t1": 30.9,
+   "x": 0.5,
+   "y": 0.7,
+   "size": 0.21,
+   "anim": "rise",
+   "layer": "front",
+   "baseline": true,
+   "max_w": 0.8,
+   "drift": 0.03,
+   "small_align": "center",
+   "small_ratio": 0.3,
+   "small": "of course, the",
+   "small_t0": 29.16
+  },
+  {
+   "type": "word",
+   "text": "business",
+   "t0": 31.56,
+   "t1": 32.7,
+   "x": 0.5,
+   "y": 0.7,
+   "size": 0.21,
+   "anim": "blur_scale",
+   "layer": "front",
+   "baseline": true,
+   "max_w": 0.8,
+   "drift": 0.03,
+   "small_align": "center",
+   "small_ratio": 0.3,
+   "small": "the way we conduct",
+   "small_t0": 30.96
+  },
+  {
+   "type": "word",
+   "text": "day",
+   "t0": 33.56,
+   "t1": 34.2,
+   "x": 0.5,
+   "y": 0.7,
+   "size": 0.21,
+   "anim": "spin",
+   "layer": "front",
+   "baseline": true,
+   "max_w": 0.8,
+   "drift": 0.03,
+   "small_align": "center",
+   "small_ratio": 0.3,
+   "small": "at the end of the",
+   "small_t0": 33.06
+  },
+  {
+   "type": "word",
+   "text": "remain",
+   "t0": 38.34,
+   "t1": 38.88,
+   "x": 0.5,
+   "y": 0.7,
+   "size": 0.21,
+   "anim": "blur_scale",
+   "layer": "front",
+   "baseline": true,
+   "max_w": 0.8,
+   "drift": 0.03,
+   "small_align": "center",
+   "small_ratio": 0.3,
+   "small": "tried, tested & will always",
+   "small_t0": 37.6
+  },
+  {
+   "type": "word",
+   "text": "ago",
+   "t0": 40.18,
+   "t1": 40.45,
+   "x": 0.5,
+   "y": 0.7,
+   "size": 0.21,
+   "anim": "rise",
+   "layer": "front",
+   "baseline": true,
+   "max_w": 0.8,
+   "drift": 0.03,
+   "small_align": "center",
+   "small_ratio": 0.3,
+   "small": "100 years",
+   "small_t0": 39.72
+  },
+  {
+   "type": "word",
+   "text": "now",
+   "t0": 40.98,
+   "t1": 41.34,
+   "x": 0.5,
+   "y": 0.7,
+   "size": 0.21,
+   "anim": "blur_scale",
+   "layer": "front",
+   "baseline": true,
+   "max_w": 0.8,
+   "drift": 0.03,
+   "small_align": "center",
+   "small_ratio": 0.3,
+   "small": "i don't care if it's",
+   "small_t0": 40.48
+  },
+  {
+   "type": "word",
+   "text": "from now",
+   "t0": 42.4,
+   "t1": 43.1,
+   "x": 0.5,
+   "y": 0.7,
+   "size": 0.21,
+   "anim": "slide_left",
+   "layer": "front",
+   "baseline": true,
+   "max_w": 0.8,
+   "drift": 0.03,
+   "small_align": "center",
+   "small_ratio": 0.3,
+   "small": "in 100 years",
+   "small_t0": 42.0
+  },
+  {
+   "type": "word",
+   "text": "never",
+   "t0": 43.6,
+   "t1": 43.96,
+   "x": 0.5,
+   "y": 0.7,
+   "size": 0.21,
+   "anim": "blur_scale",
+   "layer": "front",
+   "baseline": true,
+   "max_w": 0.8,
+   "drift": 0.03,
+   "small_align": "center",
+   "small_ratio": 0.3,
+   "small": "you can",
+   "small_t0": 43.12
+  },
+  {
+   "type": "word",
+   "text": "ever",
+   "t0": 43.98,
+   "t1": 44.3,
+   "x": 0.5,
+   "y": 0.7,
+   "size": 0.21,
+   "anim": "blur_scale",
+   "layer": "front",
+   "baseline": true,
+   "max_w": 0.8,
+   "drift": 0.03,
+   "small_align": "center",
+   "small_ratio": 0.3
+  },
+  {
+   "type": "word",
+   "text": "ever",
+   "t0": 44.32,
+   "t1": 44.62,
+   "x": 0.5,
+   "y": 0.7,
+   "size": 0.21,
+   "anim": "blur_scale",
+   "layer": "front",
+   "baseline": true,
+   "max_w": 0.8,
+   "drift": 0.03,
+   "small_align": "center",
+   "small_ratio": 0.3
+  },
+  {
+   "type": "word",
+   "text": "wrong",
+   "t0": 44.92,
+   "t1": 45.7,
+   "x": 0.5,
+   "y": 0.7,
+   "size": 0.21,
+   "anim": "rise",
+   "layer": "front",
+   "baseline": true,
+   "max_w": 0.8,
+   "drift": 0.03,
+   "small_align": "center",
+   "small_ratio": 0.3,
+   "small": "go",
+   "small_t0": 44.64
+  },
+  {
+   "type": "word",
+   "text": "teenager",
+   "t0": 45.72,
+   "t1": 46.95,
+   "x": 0.5,
+   "y": 0.7,
+   "size": 0.21,
+   "anim": "slide_left",
+   "layer": "front",
+   "baseline": true,
+   "max_w": 0.8,
+   "drift": 0.03,
+   "small_align": "center",
+   "small_ratio": 0.3,
+   "small": "by being a",
+   "small_t0": 45.36
+  },
+  {
+   "type": "word",
+   "text": "apprentice",
+   "t0": 47.18,
+   "t1": 48.2,
+   "x": 0.5,
+   "y": 0.7,
+   "size": 0.21,
+   "anim": "blur_scale",
+   "layer": "front",
+   "baseline": true,
+   "max_w": 0.8,
+   "drift": 0.03,
+   "small_align": "center",
+   "small_ratio": 0.3,
+   "small": "being an",
+   "small_t0": 46.98
+  },
+  {
+   "type": "word",
+   "text": "information",
+   "t0": 49.22,
+   "t1": 50.38,
+   "x": 0.5,
+   "y": 0.7,
+   "size": 0.21,
+   "anim": "spin",
+   "layer": "front",
+   "baseline": true,
+   "max_w": 0.8,
+   "drift": 0.03,
+   "small_align": "center",
+   "small_ratio": 0.3,
+   "small": "soaking in as much",
+   "small_t0": 48.22
+  },
+  {
+   "type": "word",
+   "text": "knowledge",
+   "t0": 51.26,
+   "t1": 52.7,
+   "x": 0.5,
+   "y": 0.7,
+   "size": 0.21,
+   "anim": "slide_left",
+   "layer": "front",
+   "baseline": true,
+   "max_w": 0.8,
+   "drift": 0.03,
+   "small_align": "center",
+   "small_ratio": 0.3,
+   "small": "getting the insider",
+   "small_t0": 50.4
+  },
+  {
+   "type": "word",
+   "text": "later",
+   "t0": 53.74,
+   "t1": 54.5,
+   "x": 0.5,
+   "y": 0.7,
+   "size": 0.21,
+   "anim": "rise",
+   "layer": "front",
+   "baseline": true,
+   "max_w": 0.8,
+   "drift": 0.03,
+   "small_align": "center",
+   "small_ratio": 0.3,
+   "small": "a few years",
+   "small_t0": 53.14
+  },
+  {
+   "type": "word",
+   "text": "business",
+   "t0": 56.76,
+   "t1": 57.26,
+   "x": 0.5,
+   "y": 0.7,
+   "size": 0.21,
+   "anim": "blur_scale",
+   "layer": "front",
+   "baseline": true,
+   "max_w": 0.8,
+   "drift": 0.03,
+   "small_align": "center",
+   "small_ratio": 0.3,
+   "small": "start your own",
+   "small_t0": 56.36
+  },
+  {
+   "type": "word",
+   "text": "idea",
+   "t0": 57.98,
+   "t1": 58.5,
+   "x": 0.5,
+   "y": 0.7,
+   "size": 0.21,
+   "anim": "slide_left",
+   "layer": "front",
+   "baseline": true,
+   "max_w": 0.8,
+   "drift": 0.03,
+   "small_align": "center",
+   "small_ratio": 0.3,
+   "small": "start your own",
+   "small_t0": 57.28
+  },
+  {
+   "type": "word",
+   "text": "venture",
+   "t0": 59.1,
+   "t1": 60.2,
+   "x": 0.5,
+   "y": 0.7,
+   "size": 0.21,
+   "anim": "spin",
+   "layer": "front",
+   "baseline": true,
+   "max_w": 0.8,
+   "drift": 0.03,
+   "small_align": "center",
+   "small_ratio": 0.3,
+   "small": "start your own",
+   "small_t0": 58.54
+  },
+  {
+   "type": "transition",
+   "t": 5.95,
+   "dur": 0.14,
+   "strength": 0.3,
+   "flash": true
+  },
+  {
+   "type": "scene_card",
+   "t0": 5.95,
+   "t1": 7.35,
+   "image": null,
+   "small": "knowledge is behind a",
+   "word": "wall",
+   "word_y": 0.5,
+   "word_size": 0.26,
+   "small_ratio": 0.3,
+   "ui_label": "insider knowledge",
+   "ui_t0": 6.35,
+   "ui_t1": 7.05,
+   "ui_y": 0.63
+  },
+  {
+   "type": "transition",
+   "t": 7.35,
+   "dur": 0.16,
+   "strength": 0.35
+  },
+  {
+   "type": "transition",
+   "t": 34.2,
+   "dur": 0.14,
+   "strength": 0.3,
+   "flash": true
+  },
+  {
+   "type": "scene_card",
+   "t0": 34.2,
+   "t1": 37.55,
+   "image": null,
+   "small": "business",
+   "word": "principles",
+   "word_y": 0.5,
+   "word_size": 0.26,
+   "small_ratio": 0.3,
+   "ui_label": "tried & tested",
+   "ui_t0": 36.3,
+   "ui_t1": 37.15,
+   "ui_y": 0.63
+  },
+  {
+   "type": "transition",
+   "t": 37.55,
+   "dur": 0.16,
+   "strength": 0.35
+  },
+  {
+   "type": "transition",
+   "t": 54.62,
+   "dur": 0.14,
+   "strength": 0.3,
+   "flash": true
+  },
+  {
+   "type": "scene_card",
+   "t0": 54.62,
+   "t1": 56.32,
+   "image": null,
+   "small": "use that to",
+   "word": "launchpad",
+   "word_y": 0.5,
+   "word_size": 0.26,
+   "small_ratio": 0.3,
+   "ui_label": "your own business",
+   "ui_t0": 55.3,
+   "ui_t1": 56.05,
+   "ui_y": 0.63
+  },
+  {
+   "type": "transition",
+   "t": 56.32,
+   "dur": 0.16,
+   "strength": 0.35
+  }
+ ],
+ "audio": {
+  "voice": true,
+  "sfx_gain": 0.55
+ },
+ "sfx": [
+  [
+   "whoosh",
+   0.0,
+   0.7
+  ],
+  [
+   "pop",
+   0.9,
+   0.35
+  ],
+  [
+   "pop",
+   2.4,
+   0.35
+  ],
+  [
+   "whoosh",
+   3.62,
+   0.6
+  ],
+  [
+   "pop",
+   3.74,
+   0.35
+  ],
+  [
+   "pop",
+   4.4,
+   0.35
+  ],
+  [
+   "whoosh",
+   5.8100000000000005,
+   0.8
+  ],
+  [
+   "click",
+   6.56,
+   0.5
+  ],
+  [
+   "click",
+   6.805,
+   0.5
+  ],
+  [
+   "ding",
+   7.05,
+   0.7
+  ],
+  [
+   "swoosh",
+   7.25,
+   0.7
+  ],
+  [
+   "whoosh",
+   9.260000000000002,
+   0.6
+  ],
+  [
+   "pop",
+   9.38,
+   0.35
+  ],
+  [
+   "pop",
+   11.18,
+   0.35
+  ],
+  [
+   "pop",
+   12.76,
+   0.35
+  ],
+  [
+   "whoosh",
+   13.760000000000002,
+   0.6
+  ],
+  [
+   "pop",
+   13.88,
+   0.35
+  ],
+  [
+   "pop",
+   15.94,
+   0.35
+  ],
+  [
+   "pop",
+   17.1,
+   0.35
+  ],
+  [
+   "pop",
+   18.72,
+   0.35
+  ],
+  [
+   "pop",
+   20.82,
+   0.35
+  ],
+  [
+   "whoosh",
+   21.119999999999997,
+   0.6
+  ],
+  [
+   "pop",
+   21.24,
+   0.35
+  ],
+  [
+   "pop",
+   23.38,
+   0.35
+  ],
+  [
+   "whoosh",
+   25.02,
+   0.6
+  ],
+  [
+   "pop",
+   25.14,
+   0.35
+  ],
+  [
+   "pop",
+   25.98,
+   0.35
+  ],
+  [
+   "pop",
+   27.54,
+   0.35
+  ],
+  [
+   "whoosh",
+   28.56,
+   0.6
+  ],
+  [
+   "pop",
+   28.68,
+   0.35
+  ],
+  [
+   "pop",
+   29.7,
+   0.35
+  ],
+  [
+   "pop",
+   31.56,
+   0.35
+  ],
+  [
+   "whoosh",
+   33.440000000000005,
+   0.6
+  ],
+  [
+   "pop",
+   33.56,
+   0.35
+  ],
+  [
+   "whoosh",
+   34.06,
+   0.8
+  ],
+  [
+   "click",
+   36.555,
+   0.5
+  ],
+  [
+   "click",
+   36.8525,
+   0.5
+  ],
+  [
+   "ding",
+   37.15,
+   0.7
+  ],
+  [
+   "swoosh",
+   37.449999999999996,
+   0.7
+  ],
+  [
+   "pop",
+   38.34,
+   0.35
+  ],
+  [
+   "pop",
+   40.18,
+   0.35
+  ],
+  [
+   "pop",
+   40.98,
+   0.35
+  ],
+  [
+   "pop",
+   42.4,
+   0.35
+  ],
+  [
+   "whoosh",
+   43.480000000000004,
+   0.6
+  ],
+  [
+   "pop",
+   43.6,
+   0.35
+  ],
+  [
+   "whoosh",
+   43.86,
+   0.6
+  ],
+  [
+   "pop",
+   43.98,
+   0.35
+  ],
+  [
+   "whoosh",
+   44.2,
+   0.6
+  ],
+  [
+   "pop",
+   44.32,
+   0.35
+  ],
+  [
+   "pop",
+   44.92,
+   0.35
+  ],
+  [
+   "pop",
+   45.72,
+   0.35
+  ],
+  [
+   "whoosh",
+   47.06,
+   0.6
+  ],
+  [
+   "pop",
+   47.18,
+   0.35
+  ],
+  [
+   "pop",
+   49.22,
+   0.35
+  ],
+  [
+   "whoosh",
+   51.14,
+   0.6
+  ],
+  [
+   "pop",
+   51.26,
+   0.35
+  ],
+  [
+   "pop",
+   53.74,
+   0.35
+  ],
+  [
+   "whoosh",
+   54.48,
+   0.8
+  ],
+  [
+   "click",
+   55.525,
+   0.5
+  ],
+  [
+   "click",
+   55.787499999999994,
+   0.5
+  ],
+  [
+   "ding",
+   56.05,
+   0.7
+  ],
+  [
+   "swoosh",
+   56.22,
+   0.7
+  ],
+  [
+   "pop",
+   56.76,
+   0.35
+  ],
+  [
+   "whoosh",
+   57.86,
+   0.6
+  ],
+  [
+   "pop",
+   57.98,
+   0.35
+  ],
+  [
+   "whoosh",
+   58.980000000000004,
+   0.6
+  ],
+  [
+   "pop",
+   59.1,
+   0.35
+  ]
+ ]
+}
