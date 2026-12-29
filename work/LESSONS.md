@@ -140,3 +140,9 @@
 - Do not warp a key pose far (lying head became pointed): limit its share, swap earlier. Contact marks (finger dent) belong to the drawing used only AFTER the contact.
 - Patch hidden body parts from the sibling drawing without the arm (b0), at rest show that original drawing itself.
 - Always look at EVERY frame in numbered contact sheets: the 1-frame defects were invisible in spot checks.
+
+## short36 FULL video (29 Dec): `render2.py` (scenes), `dense.py` (in-betweens), `walk.py` (walk rig), `cues2.py` + `mix2.py` (sound), `join.sh`, `sync.py`
+- 14 new images for 44 s (15 % -> 36 % of the limit). Order: sheet of key poses first, then everything else by mesh.
+- Whole-body warps break when an arm crosses the body: use layers (arm, leg, shorts, torso), each with its own mesh. Keep the elbow joined: shear the forearm, do not rotate a cut piece.
+- Walk: lock the lowest boot point to the ground, otherwise he floats over his shadow.
+- Labels in close-ups: check the widest zoom, not only one frame. Render in parallel per scene, re-render only the scene that changed.
