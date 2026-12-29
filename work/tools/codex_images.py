@@ -7,7 +7,7 @@ from codex_limit import usage
 STOP = float(os.environ.get("STOP", 60)); MAX = int(sys.argv[2]) if len(sys.argv) > 2 else 12
 jobs = [l.rstrip("\n").split("\t") for l in open(sys.argv[1]) if l.strip()]
 jobs = [j for j in jobs if not os.path.exists(j[0] + ".png")]
-print(f"{len(jobs)} to make, max {MAX}, used now {usage()[0]:.0f}%")
+print(f"{len(jobs)} to make, max {MAX}, used now {usage(live=True)[0]:.0f}%")
 def go(j):
     r = subprocess.run(["./run.sh", *j], capture_output=True, text=True); print(r.stdout.strip(), flush=True)
 todo = jobs[:MAX]

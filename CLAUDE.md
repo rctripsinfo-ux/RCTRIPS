@@ -5,7 +5,7 @@ When the user asks to generate an image, use the Codex CLI signed in with their 
 1. Install if missing: `npm install -g @openai/codex`
 2. Check `codex login status`. If not logged in, run `codex login --device-auth` in the background (output to a file), then give the user the link https://auth.openai.com/codex/device and the one-time code, and wait for them to say "done".
 3. Generate:
-   `codex exec --sandbox workspace-write --skip-git-repo-check "Use your built-in image generation tool to create: <prompt>. Save it as <name>.png in the current directory."`
+   `codex exec -m gpt-6-luna -c model_reasoning_effort=low --sandbox workspace-write --skip-git-repo-check "Use your built-in image generation tool to create: <prompt>. Save it as <name>.png in the current directory."`
    (Generated files also land in `~/.codex/generated_images/`.)
 4. Send the image to the user. For the Effortless Exercise Shorts, ALWAYS commit the generated images (owner, 15 Nov 2026), so another machine can rebuild the videos.
 
@@ -36,4 +36,5 @@ Skills from addyosmani/agent-skills (commit 39b723c, MIT) are vendored in `.clau
 - VOICE LOCKED (owner 27 Dec, picked from 5 samples): the old channel voice, Gemini `gemini-2.5-flash-preview-tts` Fenrir via `work/tools/dialogue_voice.py`, no pitch shift, never sped up. Median pitch must be ~108-130 Hz (`long14v2/pitch.py`), else retake. On 429 wait for the 08:00 UTC reset, never switch model. Reference: `work/voice/samples/voice5_Purani_Fenrir.mp3`.
 - SHORTS SCRIPT FORMULA (owner 27 Dec): Hook → Truth → Promise → Fix → Numbers → Payoff → Next video, parts joined by "but"/"therefore", never "and then": `work/content/SCRIPT_FORMULA.md`.
 - H NEVER RESTYLED (owner 28 Dec): whatever reference style a video follows, H keeps his ORIGINAL drawing (ref_h.png: detailed ink comic, same face, body, shading). Only backgrounds, props, layout and editing follow the reference.
+- CODEX MODEL (owner 29 Dec): ALWAYS the cheapest model, `gpt-6-luna` with low effort, never the default (gpt-6.3-astra). New run.sh files must carry the same flags.
 - IMAGE BUDGET (owner 28 Dec, angry that 83 images used up the whole Codex limit): check `python3 work/tools/codex_limit.py` first; make images ONLY with `work/tools/codex_images.py` (stops at 60 % of the 5-hour limit). Max ~8 new images per Short, ~25 per long video. Reuse existing art first (`long14v2/art`, `long15/art`, `short30-32/art`), do effects in code. A new look: ONE test image, owner's OK, then the rest.

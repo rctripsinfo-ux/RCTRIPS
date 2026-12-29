@@ -146,3 +146,7 @@
 - Whole-body warps break when an arm crosses the body: use layers (arm, leg, shorts, torso), each with its own mesh. Keep the elbow joined: shear the forearm, do not rotate a cut piece.
 - Walk: lock the lowest boot point to the ground, otherwise he floats over his shadow.
 - Labels in close-ups: check the widest zoom, not only one frame. Render in parallel per scene, re-render only the scene that changed.
+
+## Codex limit (29 Dec)
+- Model is `gpt-6-luna`, low effort, in every run.sh (owner: cheapest model only). Test image `long15/art/rev1.png`: same quality as before.
+- `codex_limit.py` used to show 0 % when its last log was from an older window, although 72 % was already used elsewhere. It now makes one tiny text call first to read the real number.
