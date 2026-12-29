@@ -15,5 +15,5 @@
 | 28 Dec | Planks Every Day but No Abs? (short32) | 0:55 | - | - | REJECTED by the owner, not posted; replaced by short33 (companion of long15) |
 | 28 Dec | You Already Have Abs (short34) | 0:46 | ? | ? | Light blue reference look, original H, statue + blanket story, voice cut from long15, 0 new images; replaces short33 (not built) |
 | 28 Dec | Why You Can't See Your Abs (short35) | 0:56 | ? | ? | Built from the owner's production brief: white look, moving crunch, layered anatomy; 7 new images |
-| 29 Dec | Crunches Every Day but No Abs? (short36) | 0:56 | ? | ? | Owner's production brief, full character animation without ghosting, replaces short35; owner's teal cover "100 EVERY DAY?" on the last frame |
+| 29 Dec | Crunches Every Day but No Abs? (short36) | 0:56 | ? | ? | Owner's production brief, full character animation without ghosting, replaces short35; owner's teal cover (plate crunch, glowing abs, no text) on the last frame |
 Scripts: shortNN/script.txt. Add a row + "what I improved" after every upload.
