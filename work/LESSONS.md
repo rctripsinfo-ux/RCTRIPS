@@ -150,3 +150,10 @@
 ## Codex limit (29 Dec)
 - Model is `gpt-6-luna`, low effort, in every run.sh (owner: cheapest model only). Test image `long15/art/rev1.png`: same quality as before.
 - `codex_limit.py` used to show 0 % when its last log was from an older window, although 72 % was already used elsewhere. It now makes one tiny text call first to read the real number.
+
+## short37 (30 Dec): exercise movement from 2 drawings, black style (`short37/rig.py`)
+- One exercise = drawing A (start) + drawing B (end, made as an EDIT of A, hands at the same place). `rig.py` bends the arms of A with bones (shoulder, elbow, fist fixed on the bar) for 0-93 % of the way, then shows B untouched. No crossfade, no in-between images. 81 frames per exercise in `cache/` (rebuild: `python3 rig.py h_pull 81`, also b_pull, h_bench, b_bench; 4 in parallel ~2 min; `rig.py still`, `arm.py`).
+- Needs: joint points and arm outline of each drawing (read them from a grid picture). Head and torso move by the head height, not by the shoulders, otherwise the swap to B jumps.
+- `arm.py`: lays an existing muscle drawing into an existing skin drawing (landmarks), so the anatomy reveal is one arm.
+- Scenes: canvas engine of short31 (`scenes.js`), parallel `render.js`, `join.sh`. 60 kg athlete = `short37/art/b_*.png` (curly hair, teal shorts), reuse him.
+- 6 images = 3 % of the 5-hour limit.
