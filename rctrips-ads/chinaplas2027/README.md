@@ -1,8 +1,7 @@
 # RC Trips - CHINAPLAS 2027 video ad (Remotion, 1080x1920, 30 fps)
 ## STATUS 30 Dec: v2 (red carpet concept, orange/teal circles) scored 5.5/10 and REJECTED. v3 in progress, everything below about v2 is history.
-- NOW (30 Dec): keyframes v3 conditionally approved with 10 corrections; done. WAITING FOR THE OWNER'S OK on `out/RCTrips_CHINAPLAS2027_Opening_v3.mp4` (14.7 s, `src/Preview.tsx`, comp `Preview`) and sheet `out/keyframes/*_v3_revised.jpg`. No full render before that.
+- NOW (30 Dec): opening v3 APPROVED. Full ad v3 rendered (51 s, `src/Ad.tsx`, comp `Ad`, sound `scripts/audio_ad3.py`), waiting for the owner's review. The proof scene is left out until the PDF arrives, see MANIFEST.md.
 - Still needed from the owner: CHINAPLAS 2027 Package R2 PDF (page 3 award photo, page 4 delegation photo, faces untouched), real Shenzhen/venue photo, optional real dinner photo.
-- After the OK: rest of the ad from `src/Keyframes.tsx`; four questions turn into four animated red checkmarks; primary CTA GET THE COMPLETE TOUR ITINERARY; end card at least 4 s; 45-55 s total.
 - v3 build: `scripts/prep3.py` (layers, depth) -> `scripts/audio3.py` -> `./render.sh Preview out/x.mp4 1 15` -> mux with mix_v3.wav, loudnorm -14 -> `scripts/odd.py`.
 - If Codex makes a picture but cannot save it: STOP the job (it retries and burns the limit) and take the base64 image from the newest `~/.codex/sessions/**/*.jsonl`.
 - v3 rules (owner): documentary B2B look; only navy #003070, royal #004795, red #B5292F, white (yellow rare); one font (Manrope); no red carpets, scribbles, circles, banners, rounded boxes, cropped eyes; photos keep natural colours; people busy, never posing; voice-over script unchanged, no new spoken lines.
