@@ -41,3 +41,4 @@ Skills from addyosmani/agent-skills (commit 39b723c, MIT) are vendored in `.clau
 
 ## RC Trips advertisements
 - Separate from the YouTube channel: `rctrips-ads/<name>/`, own brand colours, photorealistic, Remotion. Read the README there. The Effortless Exercise rules about style, H and voice do not apply; the Codex model and image-limit rules do. For a big ad: 10-second demo first, owner's OK, then the rest.
+- LOGO (owner 30 Dec): the Red Carpet logo stays exactly as it is, only the original file (`rctrips-ads/chinaplas2027/public/brand/red-carpet-logo.png`), never redrawn, recoloured, cropped or restyled.
