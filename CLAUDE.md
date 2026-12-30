@@ -38,3 +38,6 @@ Skills from addyosmani/agent-skills (commit 39b723c, MIT) are vendored in `.clau
 - H NEVER RESTYLED (owner 28 Dec): whatever reference style a video follows, H keeps his ORIGINAL drawing (ref_h.png: detailed ink comic, same face, body, shading). Only backgrounds, props, layout and editing follow the reference.
 - CODEX MODEL (owner 29 Dec): ALWAYS the cheapest model, `gpt-6-luna` with low effort, never the default (gpt-6.3-astra). New run.sh files must carry the same flags.
 - IMAGE BUDGET (owner 28 Dec, angry that 83 images used up the whole Codex limit): check `python3 work/tools/codex_limit.py` first; make images ONLY with `work/tools/codex_images.py` (stops at 60 % of the 5-hour limit). Max ~8 new images per Short, ~25 per long video. Reuse existing art first (`long14v2/art`, `long15/art`, `short30-32/art`), do effects in code. A new look: ONE test image, owner's OK, then the rest.
+
+## RC Trips advertisements
+- Separate from the YouTube channel: `rctrips-ads/<name>/`, own brand colours, photorealistic, Remotion. Read the README there. The Effortless Exercise rules about style, H and voice do not apply; the Codex model and image-limit rules do. For a big ad: 10-second demo first, owner's OK, then the rest.

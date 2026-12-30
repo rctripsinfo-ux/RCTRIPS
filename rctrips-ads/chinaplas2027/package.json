@@ -1,0 +1,2 @@
+{"name":"rctrips-chinaplas2027-ad","private":true,"version":"1.0.0","scripts":{"studio":"remotion studio src/index.ts","demo":"remotion render src/index.ts Demo out/demo.mp4","render":"remotion render src/index.ts Ad out/RCTrips_CHINAPLAS2027_English_VideoAd.mp4"},
+"dependencies":{"@remotion/cli":"4.0.532","react":"^19.2.3","react-dom":"^19.2.3","remotion":"4.0.532"},"devDependencies":{"typescript":"^5.0.0"}}
