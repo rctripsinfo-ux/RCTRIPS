@@ -1,8 +1,8 @@
-# 100 % original audio: music and all sound effects are synthesized here (no samples, no licences needed). -> public/audio/{music_opening,sfx_opening,mix_opening}.wav
+# 100 % original audio: music and all sound effects are synthesized here (no samples, no licences needed). -> public/audio/{music_full,sfx_full,mix_full}.wav
 import numpy as np,subprocess,os,json
 from scipy.signal import butter,sosfilt,fftconvolve
 from scipy.io import wavfile
-os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))));SR=48000;R=np.random.default_rng(7);DUR=14.7333;N=int(DUR*SR)
+os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))));SR=48000;R=np.random.default_rng(7);DUR=50.4;N=int(DUR*SR)
 W=json.load(open('src/words.json'));at=lambda p,n=1:[w['a'] for w in W if w['t'].lower().startswith(p)][n-1]+.25
 F,V,H,D,E,Y,NW=at('flights'),at('visa'),at('hotel'),at('daily'),at('exhibition'),at('you’re'),at('new');LAP=at('who')-.1;
 def bp(x,a,b,o=2): return sosfilt(butter(o,[a/(SR/2),min(b,SR/2-100)/(SR/2)],'band',output='sos'),x)
@@ -48,10 +48,22 @@ while tt<PULL-.05: put(m,tom([38,38,41,38,36,38,43,41][k%8]),tt,.17 if k%2==0 el
 for i,q in enumerate([62,65,69,70,69,65,62,61]*3):
     u=BUT+i*B/2
     if u<PULL-.1: put(m,pluck(q+12,.5),u,.030,(-1)**i*.5)
-addp(pad([41,53,60,65,69,72],DUR-RED+.8,3000),RED,1.5)
-for i in range(int((DUR-RED)/B)+1):
-    u=RED+i*B;put(m,kick(),u,.30);put(m,bass([41,41,38,38,34,34,36,36,41,41,41,41][i%12],B*.85),u,.17);put(m,bp(nz(.18)*np.exp(-T(.18)*26),900,6000),u+B/2,.05)
-for i in range(int((DUR-RED)/(B/2))): put(m,pluck([77,81,84,81,77,74,77,81,82,81,77,74,79,76,79,84][i%16],1.5),RED+i*B/2,.055,(-1)**i*.45)
+# from the red carpet on: chords change every 4 beats; quiet and warm at dinner, full again for the reveal
+WT=lambda p,n=1:[w['a'] for w in W if w['t'].startswith(p)][n-1]+.25
+FL2=WT('flights',2);VI2=WT('visa',2);ST=WT('4-star');LU=WT('luxury');CO=WT('coach');TA=WT('taken');AN=WT('And');EN=WT('enjoy');DN=WT('dinner');INN=WT('in',1);COM=WT('comfort');W2=WT('With',2);LE=WT('less');MO=WT('more');FO=WT('focusing');CP=WT('CHINAPLAS',2);YR=WT('2027');SH=WT('Shenzhen');TH=WT('13th');AP=WT('April');YF=WT('You',3) if len([1 for w in W if w['t']=='You'])>2 else [w['a'] for w in W if w['t']=='You'][-1]+.25;WE=WT('We');EQ=WT('Enquire')
+CH4=[([41,53,60,65,69],41,[77,81,84,81]),([38,50,57,62,65],38,[74,77,81,77]),([34,46,58,62,65],34,[77,82,81,77]),([36,48,55,60,64],36,[79,76,72,76])]
+def lvl(u): return float(np.interp(u,[RED,AN-.5,AN,EN,W2-.3,W2+.2,LE,CP-.5,CP-.1,YF,EQ+3.2,DUR],[1,1,.45,.35,.40,.75,.8,.5,1.15,1,1,.55]))
+n4=int((DUR-RED)/(4*B))+1
+for k in range(n4):
+    ch,bs,mel=CH4[k%4];u=RED+k*4*B;L=lvl(u+.6);addp(pad(ch,4*B+.7,1500+1500*L),u,1.35)
+    for b in range(4):
+        v0=u+b*B
+        if v0>DUR-1.2: continue
+        l=lvl(v0)
+        if l>.5: put(m,kick(),v0,.27*l);put(m,bp(nz(.18)*np.exp(-T(.18)*26),900,6000),v0+B/2,.05*l)
+        put(m,bass(bs,B*.85),v0,.16*l)
+        for h in (0,1): put(m,pluck(mel[(b+h*2)%4]+(0 if b%2 else 0),1.5),v0+h*B/2,.055*(.5+.5*l),(-1)**(b+h)*.45)
+put(m,pluck(77,3.5),DUR-2.4,.09);put(m,pluck(81,3.5),DUR-2.25,.08);put(m,pluck(84,3.5),DUR-2.1,.08)
 m=verb(m,.34)
 # ---- effects, one sound idea per picture
 s=np.zeros((2,N))
@@ -73,11 +85,29 @@ put(s,whoosh(.36,500,5200),ME-.18,.3,.4);put(s,whoosh(.36,500,5200),ME-.10,.26,-
 for i in range(3): put(s,whoosh(.28,600,5200),DI-.14+i*.05,.2,-.5+.5*i)
 for i in range(18): put(s,click(1700+R.random()*2500),DI+.05+i*.03,.03,R.uniform(-.6,.6))
 put(s,whoosh(.5,300,5200),OP-.38,.36);put(s,boom(1.6,40),OP,.8)
+s[:, int(14.72*SR):]*=.6
+def tick(): t=T(.22);return (np.sin(2*np.pi*1318*t)+.5*np.sin(2*np.pi*1976*t))*np.exp(-t*22)
+def ok_(t,p=0): put(s,tick(),t,.16,p);put(s,np.interp(T(.3),[0,.3],[1,1])*np.sin(2*np.pi*1760*T(.3))*np.exp(-T(.3)*16),t+.07,.13,p)
+A0=14.72;put(s,whoosh(.6,250,3000),A0-.05,.42);put(s,boom(1.5,40),A0+.30,.75);put(s,lp(nz(.2)*np.exp(-T(.2)*24),500),WT('RC')-.05,.5)
+d=1.5;t=T(d);jet=(bp(nz(d),120,900)*.8+bp(nz(d),900,4200)*.25)*np.exp(-((t-.65)/.36)**2);put(s,jet,FL2-.35,.42,-.3);put(s,np.roll(jet,700),FL2-.3,.36,.4);ok_(FL2+.28,.4)
+put(s,whoosh(.35,500,5200),VI2-.26,.24);put(s,paper(),VI2-.12,.12);put(s,lp(nz(.09)*np.exp(-T(.09)*50),700),VI2+.05,.45);ok_(VI2+.5,.4)
+put(s,whoosh(.45,350,3600),ST-.24,.24);[put(s,tick(),ST+.10+i*.07,.07,-.4+.2*i) for i in range(4)];ok_(ST+.66,.4)
+d=1.6;t=T(d);put(s,(.9*lp(nz(d),600)+.35*np.sin(2*np.pi*74*t))*np.exp(-((t-.35)/.45)**2),LU-.15,.45,.3);put(s,hiss(.7),LU+.92,.12,.2);ok_(CO+.38,.4)
+put(s,whoosh(.4,500,5000),TA-.34,.28);[ok_(TA-.04+i*.11,-.3+.2*i) for i in range(4)]
+put(s,whoosh(.5,2200,300),AN-.25,.22)
+din=bp(nz(DUR),250,1500)*(.55+.45*lp(nz(DUR),4)*18).clip(0,1.5);g=np.interp(T(DUR),[AN-.2,AN+.6,W2-.4,W2+.1],[0,.022,.030,0]);s+=np.stack([din,np.roll(din,4100)])*g     # hotel and dining room
+for i in range(9): u=EN+.2+i*.42+R.random()*.2;put(s,(np.sin(2*np.pi*(2900+R.random()*1700)*T(.25))*np.exp(-T(.25)*24)),u,.018,R.uniform(-.7,.7))
+put(s,whoosh(.5,300,2600),EN-.25,.26);put(s,metal(1.2,520),EN+.30,.08);put(s,whoosh(.45,400,3400),DN-.16,.2);put(s,hiss(1.2),DN+.05,.05);put(s,whoosh(.35,500,4200),INN+.02,.2);put(s,whoosh(.4,400,3400),COM-.08,.22);put(s,boom(.8,50),COM,.28)
+put(s,whoosh(.4,500,5000),W2-.2,.26);put(s,boom(.8,50),WT('tour')-.04,.35)
+put(s,whoosh(.35,500,4200),WT('you',1)-.2,.22);[put(s,whoosh(.2,900,5200),WT('managing')+.2+i*.08,.09,.2*i) for i in range(4)];put(s,rise(.5),MO-.5,.42);put(s,boom(1.1,44),MO+.02,.55);put(s,whoosh(.45,350,4200),FO+.08,.26);put(s,boom(.8,50),WT('business',2),.35)
+put(s,rise(.8),CP-1.05,.55);put(s,boom(1.7,40),CP-.12,1.0);[put(s,lp(nz(.09)*np.exp(-T(.09)*45),900),YR-.1+i*.06,.4,-.4+.27*i) for i in range(4)];put(s,whoosh(.6,250,4200),SH-.24,.36);put(s,boom(1.2,44),SH+.06,.55);put(s,boom(.8,50),TH,.4)
+put(s,whoosh(.4,500,5000),YF-.24,.28);put(s,boom(.8,48),WT('fair')-.05,.4);put(s,whoosh(.5,300,3600),WE-.2,.34);put(s,boom(1.0,44),WE,.5);d=1.8;t=T(d);put(s,bp(nz(d),150,1400)*np.exp(-((t-.8)/.5)**2),WE+.05,.16,-.2)
+put(s,whoosh(.5,350,4200),EQ-.26,.3);put(s,boom(1.4,42),EQ-.02,.65);put(s,click(2100),EQ+.42,.12);put(s,tick(),EQ+.45,.12)
 s=verb(s,.13)
 # ---- voice: clean, warm, level; music ducks under it
 v=np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-i','public/audio/vo_iapetus.wav','-af','highpass=f=75,equalizer=f=180:t=q:w=1:g=1.5,equalizer=f=3200:t=q:w=1.2:g=2.2,acompressor=threshold=-20dB:ratio=2.6:attack=8:release=140:makeup=2,loudnorm=I=-15.5:TP=-2:LRA=8','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32).astype(float)
-v=np.r_[np.zeros(int(.25*SR)),v];cut=int(14.62*SR);v=v[:cut].copy();v[-2400:]*=np.linspace(1,0,2400);v=np.pad(v,(0,N))[:N]
+v=v.copy();ga=int(28.35*SR);v[ga:int(28.9*SR)]*=1;v=np.r_[np.zeros(int(.25*SR)),v];cut=min(len(v),int(DUR*SR));v=v[:cut].copy();v[-2400:]*=np.linspace(1,0,2400);v=np.pad(v,(0,N))[:N]
 e=np.convolve(np.abs(v),np.ones(4800)/4800,'same');duck=1-.45*np.clip(e/.05,0,1);duck=np.convolve(duck,np.ones(6000)/6000,'same')
 fo=np.interp(T(DUR),[0,.15,DUR-.45,DUR],[1,1,1,0]);m*=duck*fo;s*=fo;mix=v+m*.72+s*.34;mix=np.tanh(mix*1.02)
 db=lambda x:round(20*np.log10(np.sqrt((x**2).mean())+1e-9),1);print('rms dB voice',db(v),'music',db(m*.72),'sfx',db(s*.34),'peak',round(np.abs(mix).max(),2))
-for n,x in(('music_opening',m*.72),('sfx_opening',s*.34),('mix_opening',mix)): wavfile.write(f'public/audio/{n}.wav',SR,(np.clip(x.T,-1,1)*32767).astype(np.int16))
+for n,x in(('music_full',m*.72),('sfx_full',s*.34),('mix_full',mix)): wavfile.write(f'public/audio/{n}.wav',SR,(np.clip(x.T,-1,1)*32767).astype(np.int16))

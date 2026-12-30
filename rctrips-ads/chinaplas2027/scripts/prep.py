@@ -7,7 +7,7 @@ def depth(i):
     d=np.squeeze(S.run(None,{IN:x})[0]);d=(d-np.percentile(d,1))/(np.percentile(d,99)-np.percentile(d,1));d=np.clip(d,0,1);d=cv2.resize(d.astype(np.float32),(w//2,h//2));d=cv2.dilate(d,np.ones((5,5)));return (cv2.GaussianBlur(d,(0,0),2.2)*255).astype(np.uint8)
 def key(i,erode=1):
     f=i.astype(np.float32);b,g,r=f[...,0],f[...,1],f[...,2];e=g-np.maximum(r,b);a=1-np.clip((e-18)/(95-18),0,1);a=cv2.erode(a,np.ones((2,2))) if erode else a;a=cv2.GaussianBlur(a,(0,0),.6);g2=np.minimum(g,np.maximum(r,b)*1.0+4);o=np.dstack([b,g2,r]);return o,np.clip(a*1.06-.03,0,1)
-CUT={'ref','desk','walk','exam','team','plane','coach','back','under','stamp','coachf','up','arm','jaws'};meta={}
+CUT={'ref','desk','walk','exam','team','plane','coach','back','under','stamp','coachf','up','arm','jaws','thalitop'};meta={}
 for n in(sys.argv[1:] or [f[:-4] for f in sorted(os.listdir('gen')) if f.endswith('.png')]):
     i=cv2.imread(f'gen/{n}.png');k=1080/i.shape[1];i=cv2.resize(i,(1080,round(i.shape[0]*k)),interpolation=cv2.INTER_LANCZOS4);y=(i.shape[0]-1920)//2;i=i[max(y,0):max(y,0)+1920];i=cv2.resize(i,(1080,1920)) if i.shape[0]!=1920 else i
     if n in CUT:
