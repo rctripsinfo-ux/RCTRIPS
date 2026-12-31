@@ -17,4 +17,5 @@
 | 28 Dec | Why You Can't See Your Abs (short35) | 0:56 | ? | ? | Built from the owner's production brief: white look, moving crunch, layered anatomy; 7 new images |
 | 29 Dec | Crunches Every Day but No Abs? (short36) | 0:56 | ? | ? | Owner's production brief, full character animation without ghosting, replaces short35; owner's teal cover (plate crunch, glowing abs, no text) on the last frame |
 | 30 Dec | Why Big Muscles Don't Always Mean More Strength (short37) | 0:35 | ? | ? | Owner's production brief: short31 black look + real bending arms (pull-up, bench), H vs new 60 kg athlete, 6 new images |
+| 31 Dec | Useless Squats? Your Heels Are Lifting (short38) | 0:34 | ? | ? | Owner's brief: two voices, two-pose method, knee-to-wall test, YES / NO question at the end |
 Scripts: shortNN/script.txt. Add a row + "what I improved" after every upload.

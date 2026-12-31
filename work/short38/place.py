@@ -16,7 +16,7 @@ while i<len(q):
 def mp(t): return t-sum(min(t,e)-s for s,e in cuts if t>s)
 out=[];p=0
 for s,e in cuts: out.append(a[int(p*r):int(s*r)]);p=e
-out.append(a[int(p*r):]);x=np.concatenate(out);dur=len(x)/r+.95;b=np.zeros(int(dur*r),np.int16);b[:len(x)]=x
+out.append(a[int(p*r):]);x=np.concatenate(out);dur=len(x)/r+.65;b=np.zeros(int(dur*r),np.int16);b[:len(x)]=x
 o=wave.open('voice.wav','w');o.setnchannels(1);o.setsampwidth(2);o.setframerate(r);o.writeframes(b.tobytes());o.close()
 W=[dict(text=z['text'],start=round(mp(z['start']),3),end=round(mp(z['end']),3)) for z in w];json.dump(dict(words=W,dur=dur),open('words.json','w'));L=[];k=0
 for l in open('script.txt'):
