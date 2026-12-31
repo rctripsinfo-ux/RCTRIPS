@@ -132,7 +132,7 @@ def shot_E(s): # golden hour: the memories float over the water
     L=[(57,3.6),(42,4.7),(19,4.4),(26,5.0),(61,5.0),(60,4.6),(27,4.4),(8,5.6),(15,5.2),(13,5.0),(22,4.9),(45,4.6)];L=[(k,((-1 if i%2==0 else 1)*(1.75+.25*(i%3)),4.5+i*5.4,(5.7 if i%2==0 else 2.7)+.25*(i%3)),w,(.17 if i%2==0 else -.17)) for i,(k,w) in enumerate(L)]
     for i,(k,p,w,r) in enumerate(L):
         e=photo(k,w,p,r,0,m['W'],m['G'],.13,glow=.5)
-        for f in range(-1,N+20,24): e.location=(p[0]+.10*math.sin(f*.03+i),p[1],p[2]+.16*math.sin(f*.045+i*1.7));e.rotation_euler=(.02*math.sin(f*.04+i),.018*math.sin(f*.05+i*2),r+.03*math.sin(f*.03+i));e.keyframe_insert('location',frame=f);e.keyframe_insert('rotation_euler',frame=f)
+        for f in range(-1,N+20,24): k0=min(1,max(0,(f+1)/48)) if i==0 else 0;e.location=(p[0]-1.0*k0+.10*math.sin(f*.03+i),p[1],p[2]+.9*k0+.16*math.sin(f*.045+i*1.7));e.rotation_euler=(.02*math.sin(f*.04+i),.018*math.sin(f*.05+i*2),r+.03*math.sin(f*.03+i));e.keyframe_insert('location',frame=f);e.keyframe_insert('rotation_euler',frame=f)
     lm=mat('bk',(1,1,1),.5,emit=(1,.72,.38),es=14)
     for i in range(70): bpy.ops.mesh.primitive_uv_sphere_add(radius=random.uniform(.02,.06),segments=10,ring_count=6,location=(random.uniform(-7,7),random.uniform(2,80),random.uniform(1.0,9.5)));bpy.context.object.data.materials.append(lm)
     c=cam((0,0,2),(0,9,3),27);c.data.dof.use_dof=True;c.data.dof.aperture_fstop=1.6
