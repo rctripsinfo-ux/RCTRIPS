@@ -1,0 +1,5 @@
+render/
+tex/
+__pycache__/
+audio/sfx.wav
+audio/vo_film.wav
