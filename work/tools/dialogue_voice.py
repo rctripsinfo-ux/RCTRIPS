@@ -14,6 +14,8 @@ cfg = {"H": (["--voice", "Fenrir", "--pitch", "deep", "--speed", "0.95" if CALM 
               "warm, calm and unhurried, like a kind older brother explaining slowly to a friend, gentle smile in the voice, natural pauses between sentences, light dry humour"
               if CALM else "calm, low and steady, confident coach with a dry sense of humour"]),
        "M": (["--voice", "Puck", "--pitch", "high", "--speed", "1.15", "--emotion", "playful, cheeky, a little whiny, like a tiny sidekick"])}
+if os.environ.get("SECOND"):  # a second grown-up voice instead of the small sidekick, e.g. SECOND=Puck (short38)
+    cfg["M"] = (["--voice", os.environ["SECOND"], "--speed", "1.0", "--emotion", "a normal friendly guy chatting with his trainer, natural, relaxed, a little surprised, no cartoon voice"])
 SPK = [k for k in ("H", "M") if any(s == k for s, _ in lines)]  # a part may have only one speaker
 for k in SPK:
     txt = f"/tmp/{name}_{k}.txt"; open(txt, "w").write("\n".join(t for s, t in lines if s == k))
