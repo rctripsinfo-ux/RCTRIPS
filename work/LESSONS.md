@@ -157,3 +157,4 @@
 - `arm.py`: lays an existing muscle drawing into an existing skin drawing (landmarks), so the anatomy reveal is one arm.
 - Scenes: canvas engine of short31 (`scenes.js`), parallel `render.js`, `join.sh`. 60 kg athlete = `short37/art/b_*.png` (curly hair, teal shorts), reuse him.
 - 6 images = 3 % of the 5-hour limit.
+- 31 Dec, short37 v2 (owner: hands looked squashed when bending): NEVER stretch a bone or blend a mesh across elbow / wrist. `rig2.py` (replaces rig.py for the frames, `python3 rig2.py h_pull 81` ...): fist, forearm, upper arm are rigid parts that only TURN round their joint (constant length, round overlap at the joint), only the shoulder skin is soft. 0 new images. `demo.sh tmp out.mp4 a-b c-d` = 720p preview of chosen seconds in ~12 s. Status: demo `final/short37_v2_demo.mp4` waits for the owner's OK, then render the full video (render.js x4, join.sh).

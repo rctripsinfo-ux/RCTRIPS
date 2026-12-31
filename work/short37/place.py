@@ -21,5 +21,5 @@ o=wave.open('voice.wav','w');o.setnchannels(1);o.setsampwidth(2);o.setframerate(
 W=[dict(text=z['text'],start=round(mp(z['start']),3),end=round(mp(z['end']),3)) for z in w];json.dump(dict(words=W,dur=dur),open('words.json','w'));L=[];k=0
 for l in open('script.txt'):
     n=len(l[3:].split());g=W[k:k+n];k+=n;L.append([[z['text'],z['start']] for z in g]+[['$',g[-1]['end']]])
-N=81;ART=[f'cache/{n}_{i:02d}.webp' for n in('h_pull','b_pull','h_bench','b_bench') for i in range(N)]+[f'cache/{n}.webp' for n in('h_stand','b_stand','arm_skin','arm_in')]+['art/dbl.png']
+N=81;ART=[f'cache/{n}_{i:02d}.webp' for n in('h_pull','b_pull','h_bench','b_bench') for i in range(N)]+[f'cache/{n}.webp' for n in('h_stand','h_cross','b_stand','arm_skin','arm_in')]+['art/dbl.png']
 open('map.js','w').write('const LINES='+json.dumps(L)+';const ART='+json.dumps(ART)+';const NF='+str(N)+';const DUR='+str(dur));print(round(dur,1),'s')

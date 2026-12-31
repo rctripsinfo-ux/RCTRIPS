@@ -52,7 +52,7 @@ PULL=dict(
    fa=[(225,175),(330,175),(332,235),(300,268),(292,322),(278,345),(272,400),(255,440),(215,478),(165,470),(160,390),(190,330),(205,262),(222,230)],ua=[(262,300),(296,247),(345,238),(346,330),(332,400),(322,442),(270,446),(215,470),(200,430)],skin=[(385,198),(550,198),(602,236),(334,236)],cut=[(0,230),(314,230),(322,330),(326,452),(0,700)])),
  b=dict(cx=(468,468),A=dict(n='b_hang',top=183,by=55,S=V(320,420),E=V(258,282),H=V(200,55),hand=(152,250),band=(42,69)),B=dict(n='b_top',top=18,by=274,S=V(305,335),E=V(207,470),H=V(200,274),band=(259,289),
    fa=[(150,235),(250,235),(250,300),(222,330),(224,380),(243,420),(240,470),(215,520),(170,515),(150,450),(160,330),(150,300)],ua=[(258,340),(285,288),(332,284),(338,350),(326,430),(235,507),(200,480),(236,400)],skin=[(388,256),(546,256),(594,292),(342,292)],cut=[(0,288),(302,288),(319,360),(328,442),(300,470),(0,700)])))
-W,HH,B0,SW,SB=941,1840,300,.93,.93
+W,HH,B0,SW,SB=941,1840,300,.93,.995
 def prep_pull(c):
     D=PULL[c];o={}
     for k in 'AB':
@@ -124,18 +124,21 @@ def prep_bench(c):
         m=cv2.dilate(((o[k]['arm']+o[k]['far']>0)|(o[k]['plate']>0)).astype(np.uint8),np.ones((7,7)))>0;m2=cv2.dilate(((o[l]['arm']+o[l]['far']>0)|(o[l]['plate']>0)).astype(np.uint8),np.ones((7,7)))>0
         body=o[k]['im'].copy();t=m&~m2;body[t]=o[l]['im'][t];h=m&m2;tp=500+(np.clip(450-X,0,200)/130)**1.6*75 if c=='h' else 468+(np.clip(520-X,0,200)/120)**1.6*80;T=h&(Y>tp);body[h&~T]=0;med=np.array([95,150,205] if c=='h' else [105,165,240],np.float32);sh=np.clip(1.02-(Y-tp)/420,.72,1)[...,None];body[...,:3]=np.where(T[...,None],med*sh,body[...,:3]);body[T,3]=255;ln=h&(np.abs(Y-tp)<2.5);body[ln]=(12,14,20,255);l,lab,st,_=cv2.connectedComponentsWithStats((body[...,3]>8).astype(np.uint8));body[(lab!=1+np.argmax(st[1:,4])),3]=0;o[k]['body']=body
     return D,o
-def bench(c,p,D,o):
+def bench(c,p,D,o,drift=0):
     if p>=SB: return key(D['B']['n'],D['B']['seeds'],(0,0),D['size'])
-    k='A';d=D[k];s=o[k];A,B=D['A'],D['B'];S,H=[A[j]*(1-p)+B[j]*p for j in 'SH'];ln=lambda q:(np.linalg.norm(q['S']-q['E']),np.linalg.norm(q['E']-q['H']));u,f=[a*(1-p)+b*p for a,b in zip(ln(A),ln(B))];E=ik(S,H,u,f,1);sz=D['size']
+    k='A';d=D[k];s=o[k];A,B=D['A'],D['B'];S,H=[A[j]*(1-p)+B[j]*p for j in 'SH'];ln=lambda q:(np.linalg.norm(q['S']-q['E']),np.linalg.norm(q['E']-q['H']));u,f=[a*(1-p)+b*p for a,b in zip(ln(A),ln(B))];S,H=(S,H) if not drift else (V(*A['S']),V(A['H'][0]+drift,A['S'][1]-np.sqrt((sum(ln(A))*.985)**2-(A['H'][0]+drift-A['S'][0])**2)));E=ik(S,H,u,f,1);sz=D['size']
     im=s['im']
     def limb(m,a,e,h,A1,E1,H1,hr=(195,75) if c=='h' else (105,65)):
         P,T=mesh(im,m);wf=sm(.5+(segd(P,a,e)-segd(P,e,h))/90);Q=bone(P,a,e,A1,E1)*(1-wf)[:,None]+bone(P,e,h,E1,H1)*wf[:,None];ws=1-sm(((P-a)@((e-a)/np.linalg.norm(e-a))+45)/95);Q=Q*(1-ws)[:,None]+(P-a+A1)*ws[:,None];wh=sm(1-(np.linalg.norm(P-h,axis=1)-hr[0])/hr[1]);Q=Q*(1-wh)[:,None]+(P-h+H1)*wh[:,None];return warp(im,m,P,T,Q.astype(np.float32),sz,wf)
     b=s['body'].copy();b[...,:3]*=b[...,3:]/255;r=over(b,limb(s['arm'],d['S'],d['E'],d['H'],S,E,H))
-    if 'far' in d: v=H-d['H'];FA=cv2.warpAffine((lambda f:np.dstack([f[...,:3]*(f[...,3:]*s['far'][...,None]/255),f[...,3]*s['far']]))(im),np.float32([[1,0,v[0]],[0,1,v[1]]]),sz);FA[(650 if c=='h' else 600):]=0;r=over(FA,r)
+    if drift: a,e,h=d['fj'];P,T=mesh(im,s['far']);r=over(warp(im,s['far'],P,T,bone(P,a,h,a,H+(h-d['H'])).astype(np.float32),sz),r)
+    elif 'far' in d: v=H-d['H'];FA=cv2.warpAffine((lambda f:np.dstack([f[...,:3]*(f[...,3:]*s['far'][...,None]/255),f[...,3]*s['far']]))(im),np.float32([[1,0,v[0]],[0,1,v[1]]]),sz);FA[(650 if c=='h' else 600):]=0;r=over(FA,r)
     s=o['A'];d=D['A'];pl=s['im'].copy();pl[...,3]*=s['plate'];pl[...,:3]*=pl[...,3:]/255;v=H-d['H'];return over(r,cv2.warpAffine(pl,np.float32([[1,0,v[0]],[0,1,v[1]]]),sz))
 if __name__=='__main__' and sys.argv[1]=='still':
-    for n,o in(('ref_h','h_stand'),('b_stand','b_stand'),('arm_skin','arm_skin'),('arm_mus','arm_mus')):
-        b=matte(n);b[...,:3]*=b[...,3:]/255;b=cv2.copyMakeBorder(b,8,8,8,8,cv2.BORDER_CONSTANT);save(o,rim(b) if 'stand' in o else b)
+    for n,o in(('ref_h','h_stand'),('h_cross','h_cross'),('b_stand','b_stand'),('arm_skin','arm_skin'),('arm_mus','arm_mus')):
+        b=matte(n);b[...,:3]*=b[...,3:]/255;b=cv2.copyMakeBorder(b,8,8,8,8,cv2.BORDER_CONSTANT);save(o,rim(b) if 'arm' not in o else b)
+elif __name__=='__main__' and sys.argv[1]=='lever': # bar drifts from over the shoulder towards the belly
+    D,o=prep_bench('h');[save(f'h_lever_{i:02d}',rim(bench('h',0,D,o,1+8.5*i))) for i in range(21)]
 elif __name__=='__main__':
     n=sys.argv[1];N=int(sys.argv[2]) if len(sys.argv)>2 else 41;I=[int(x) for x in sys.argv[3:]] or range(N);c,kind=n.split('_');D,o=(prep_pull if kind=='pull' else prep_bench)(c)
     if kind=='bench': [cv2.imwrite(f'cache/dbg_{n}_{k}.png',o[k]['body']) for k in 'AB']
