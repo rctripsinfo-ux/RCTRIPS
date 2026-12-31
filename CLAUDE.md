@@ -37,6 +37,7 @@ Skills from addyosmani/agent-skills (commit 39b723c, MIT) are vendored in `.clau
 - SHORTS SCRIPT FORMULA (owner 27 Dec): Hook → Truth → Promise → Fix → Numbers → Payoff → Next video, parts joined by "but"/"therefore", never "and then": `work/content/SCRIPT_FORMULA.md`.
 - H NEVER RESTYLED (owner 28 Dec): whatever reference style a video follows, H keeps his ORIGINAL drawing (ref_h.png: detailed ink comic, same face, body, shading). Only backgrounds, props, layout and editing follow the reference.
 - CODEX MODEL (owner 29 Dec): ALWAYS the cheapest model, `gpt-6-luna` with low effort, never the default (gpt-6.3-astra). New run.sh files must carry the same flags.
+- EXERCISE MOVEMENT (owner 31 Dec, REPLACES every rig, morph or in-between method): only TWO anatomically correct drawings per exercise (start + end, same scale, camera, grip), hard switch every 0.35-0.50 s, equipment stationary. Never bend, warp, stretch, morph or crossfade a body. How: `work/short37/poses.py`, LESSONS.md.
 - IMAGE BUDGET (owner 28 Dec, angry that 83 images used up the whole Codex limit): check `python3 work/tools/codex_limit.py` first; make images ONLY with `work/tools/codex_images.py` (stops at 60 % of the 5-hour limit). Max ~8 new images per Short, ~25 per long video. Reuse existing art first (`long14v2/art`, `long15/art`, `short30-32/art`), do effects in code. A new look: ONE test image, owner's OK, then the rest.
 
 ## RC Trips advertisements

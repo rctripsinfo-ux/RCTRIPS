@@ -1,18 +1,22 @@
-// SHORT 37 "Why Big Muscles Don't Always Mean More Strength". Black style of short31, bodies from rig.py (81 bent frames per exercise). A(line,'word') = second the word is spoken.
+// SHORT 37 "Why Big Muscles Don't Always Mean More Strength". Black style of short31. TWO-POSE METHOD: every exercise = 2 untouched drawings (poses.py), hard switch. A(line,'word') = second the word is spoken.
 const cln=s=>s.toLowerCase().replace(/[^a-z0-9'-]/g,'');
 function A(n,w,k=1){const l=LINES[n-1];if(!w)return l[0][1];for(const q of l)if(cln(q[0])==w&&--k==0)return q[1];throw Error('no word '+n+' '+w)}
 const E=n=>{const l=LINES[n-1];return l[l.length-1][1]},SC=[],S=(a,b,fn,tr)=>SC.push({a,b,fn,tr:tr||'cut'});
 const sm=x=>{x=cl(x);return x*x*(3-2*x)},lp=(a,b,q)=>a+(b-a)*q,ss=(a,d)=>sm((T-a)/d);
 /** value over time: [[t,v],...] eased between the points */
 const kv=K=>{if(T<=K[0][0])return K[0][1];for(let i=0;i<K.length-1;i++)if(T<K[i+1][0])return lp(K[i][1],K[i+1][1],sm((T-K[i][0])/(K[i+1][0]-K[i][0])));return K[K.length-1][1]};
-const fr=(n,p)=>IM[n+'_'+String(Math.round(cl(p)*(NF-1))).padStart(2,'0')];
+const fr=(n,p)=>IM[n+(p<.5?'_a':'_b')];
+/** two-pose timing: [[t,pose],...], pose 0 = start (hang / arms locked), 1 = end (chin over bar / bar on chest); switches at once */
+const st=(K,snd)=>{let v=K[0][1];for(const[t,p]of K){if(T>=t)v=p;if(snd&&t>0)sfx(snd,t,.20)}return v};
+/** steady reps from t0 every d seconds, starting with pose v0 */
+const reps2=(t0,d,n,v0=0,snd)=>st(Array.from({length:n},(_,i)=>[t0+i*d,(i+v0)%2]),snd);
 /** pull-up sprite: bar at y, body centre at x, scale k, clipped to [x0,x1] */
 function pull(w,x,y,k,p,o={}){const i=fr(w+'_pull',p);al(o.a??1,()=>{c.beginPath();c.rect(o.x0??0,0,(o.x1??1080)-(o.x0??0),1920);c.clip();c.drawImage(i,x-468*k,y-300*k,i.width*k,i.height*k)})}
 const barFull=(y,k,x0=0,x1=1080)=>{const r=12*k,g=c.createLinearGradient(0,y-r,0,y+r);for(const[s,v]of[[0,60],[.1,120],[.32,235],[.45,250],[.65,150],[.9,70],[1,40]])g.addColorStop(s,`rgb(${v},${v},${v})`);c.fillStyle=g;c.fillRect(x0,y-r,x1-x0,2*r)};
 /** bench sprite: x,y = bar centre with straight arms */
 const HUB={h:[469,166],b:[510,129]},BJ={h:{S:[[432,640],[395,680]],E:[[489,479],[488,765]],H:[[469,166],[463,499]]}};
 function bench(w,x,y,k,p,o={}){const i=fr(w+'_bench',p);al(o.a??1,()=>c.drawImage(i,x-HUB[w][0]*k,y-HUB[w][1]*k,i.width*k,i.height*k));return(u,v)=>[x+(u-HUB[w][0])*k,y+(v-HUB[w][1])*k]}
-function joints(p){const S=[432-22*p,640+24*p],W=[485-6*p,338+333*p],u=170.8,f=141,D=Math.min(Math.hypot(W[0]-S[0],W[1]-S[1]),(u+f)*.9995),a=Math.acos(cl((u*u+D*D-f*f)/(2*u*D),-1,1)),t=Math.atan2(W[1]-S[1],W[0]-S[0]);return{S,W,H:[469-6*p,166+333*p],E:[S[0]+u*Math.cos(t+a),S[1]+u*Math.sin(t+a)]}}
+const joints=p=>p<.5?{S:[437,630],E:[489,479],W:[485,338],H:[469,166]}:{S:[395,684],E:[488,765],W:[478,655],H:[463,499]};
 const still=(n,x,foot,k,o={})=>{const i=IM[n],b={h_stand:[300,1025],b_stand:[468,1574]}[n],br=1+.005*Math.sin(T*3+(o.ph||0));al(o.a??1,()=>c.drawImage(i,x-b[0]*k,foot-b[1]*k*br,i.width*k,i.height*k*br))};
 const tick=(x,y,s,r)=>{const q=pr(r,.22,back);if(T<r)return;sfx('es_ding',r,.22);c.save();c.translate(x,y);c.scale(q,q);c.fillStyle=G;c.beginPath();c.arc(0,0,s,0,7);c.fill();check(0,0,s*.95,W,pr(r+.04,.25),s*.22);c.restore()};
 const jt=(p,col,r=15)=>{c.fillStyle='#000';c.beginPath();c.arc(p[0],p[1],r+5,0,7);c.fill();c.fillStyle=col;c.beginPath();c.arc(p[0],p[1],r,0,7);c.fill()};
@@ -25,9 +29,9 @@ const t1=0,t2=A(2)-.12,t3=A(3)-.12,t4=A(4)-.12,t5=A(5)-.12,tb=A(5,'bench')-.10,t
 
 // 1 HOOK: whole question at once; wide = who is up, close = chin over the bar against stuck under it
 const hookHead=()=>{const q=back(cl((T-.02)/.2)),k=.8+.2*q;al(cl((T-.02)/.08),()=>{c.save();c.translate(540,300);c.scale(k,k);text(0,-92,150,'A',[['SMALLER, BUT',W]],{stroke:18});text(0,92,206,'A',[['STRONGER?',Y]],{stroke:20});c.restore()})};
-{const cu=1.22;S(t1,cu,()=>{const pb=kv([[-.1,.42],[.36,1],[.80,1],[1.32,.3]]),ph=kv([[-.1,.12],[.7,.40],[1.3,.36]])+(T>.45?.007*Math.sin(T*46):0);
+{const cu=1.22;S(t1,cu,()=>{const pb=st([[0,0],[.20,1],[.62,0],[1.0,1]],'click_soft'),ph=st([[0,0],[.62,1]]);
  pull('h',268,800,.90,ph,{x0:0,x1:534});pull('b',812,800,.86,pb,{x0:546,x1:1080});sfx('es_impact',.02,.55);sfx('hammer',.05,.22);sfx('stretch',.5,.16);topdark(450,540);hookHead()});
-S(cu,t2,()=>{const z=ss(cu,1.5)*.05,pb=kv([[cu-.1,.35],[cu+.42,1],[9,1]]),ph=.33+.03*Math.sin((T-cu)*2.6)+.008*Math.sin(T*46);
+S(cu,t2,()=>{const z=0,pb=st([[cu,0],[cu+.38,1],[cu+.80,0],[cu+1.10,1]],'click_soft'),ph=0;
  pull('h',272,850,1.10+z,ph,{x0:0,x1:534});pull('b',812,850,1.02+z,pb,{x0:546,x1:1080});sfx('whoosh_fast',cu,.28);sfx('strain_grunt',cu+.15,.16);const g=c.createLinearGradient(0,1560,0,1920);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'#000');c.fillStyle=g;c.fillRect(0,1560,1080,360);topdark(450,560);hookHead()})}
 
 // 2 TWO GUYS on two scales
@@ -43,8 +47,8 @@ S(o,th,()=>close('h_cross',1.32,472,90,90,a,o));S(th,en,()=>close('b_stand',1.32
 S(en,t3,()=>{two(1,0,0);sfx('whoosh_fast',en,.25);text(276,276,176,'A',[['90 KG',W]],{stroke:18});text(818,276,176,'A',[['60 KG',W]],{stroke:18})})}
 
 // 3 THIRTY EXTRA KILOS: his own body, no plates
-S(t3,t4,()=>{const e=A(3,'has')-.05,m=A(3,'30')-.42,s=A(3,'30')-.08,li=A(3,'to')-.02,tr=kv([[li,0],[t4,-34]]);
- c.save();c.translate(0,tr);const ph=kv([[t3,0],[li,.02],[t4-.05,.62]])+(T>li+.2?.006*Math.sin(T*46):0),pb=kv([[t3,0],[li-.05,0],[li+.42,1],[t4,1]]);
+S(t3,t4,()=>{const e=A(3,'has')-.05,m=A(3,'30')-.42,s=A(3,'30')-.08,li=A(3,'to')-.02,tr=0;
+ c.save();c.translate(0,tr);const ph=st([[t3,0],[li+.46,1]]),pb=st([[t3,0],[li,1],[li+.36,0],[li+.70,1]],'click_soft');
  const dm=kv([[A(3,'bigger')-.15,1],[A(3,'bigger')+.1,.4],[li-.25,.4],[li,1]]);
  pull('h',270,810,.76,ph,{x0:0,x1:530});pull('b',812,810,.76,pb,{x0:550,x1:1080,a:dm});
  const up=(x,col,n,r)=>{for(let j=0;j<n;j++)arrow(x,1610-j*0,1370,col,r,null,{lw:20,bob:1})};
@@ -60,12 +64,12 @@ S(t3,t4,()=>{const e=A(3,'has')-.05,m=A(3,'30')-.42,s=A(3,'30')-.08,li=A(3,'to')
 
 // 4 PRACTICE: three sessions, three framings
 {const r0=t4,d=(t5-t4)/3,F=[[1.12,540,800],[1.62,540,900],[1.22,540,830]];
-for(let s=0;s<3;s++)S(r0+s*d,s==2?t5:r0+(s+1)*d,()=>{const a=r0+s*d,[k,x,y]=F[s],last=s==2;const p=kv([[a-.1,.05],[a+d*.46,1],[a+d*.72,1],[a+d+.08,last?1:.12]]);
+for(let s=0;s<3;s++)S(r0+s*d,s==2?t5:r0+(s+1)*d,()=>{const a=r0+s*d,[k,x,y]=F[s],last=s==2;const p=st(last?[[a,0],[a+.40,1]]:[[a,0],[a+.40,1],[a+.86,0]],'click_soft');
  const zz=last?1+9*Math.pow(cl((T-(t5-.26))/.26),2.2):1;cam(zz,540,y);pull('b',x,y,k,p);cam(1/zz,540,y);
  sfx('whoosh_fast',a,s?.28:.2);sfx('hammer',a+.03,.12);
  topdark(330,s==1?560:520);al(1-cl((T-(t5-.3))/.12),()=>{
  const pq=A(4,'practises')-.12;head(540,230,130,[['MORE ',W]],r0+.18,null,{s:'pop_soft'});if(T>pq-.02)head(540,390,176,[['PRACTICE',G]],pq,null,{s:'es_thud'});
- for(let j=0;j<=s;j++){const X=230+j*310,Yy=1640;al(j<s?.75:pr(a,.2),()=>{rr(X-140,Yy-44,280,88,44);c.fillStyle='rgba(8,8,10,.92)';c.fill();c.strokeStyle=(j<s||T>a+d*.46)?G:'#8b8d94';c.lineWidth=5;c.stroke();text(X-22,Yy+2,36,'M',[['SESSION '+(j+1),W]]);});const tk=r0+j*d+d*.46;if(T>tk)tick(X+112,Yy-34,30,tk)}});
+ for(let j=0;j<=s;j++){const X=230+j*310,Yy=1640;al(j<s?.75:pr(a,.2),()=>{rr(X-140,Yy-44,280,88,44);c.fillStyle='rgba(8,8,10,.92)';c.fill();c.strokeStyle=(j<s||T>a+.52)?G:'#8b8d94';c.lineWidth=5;c.stroke();text(X-22,Yy+2,36,'M',[['SESSION '+(j+1),W]]);});const tk=r0+j*d+.52;if(T>tk)tick(X+112,Yy-34,30,tk)}});
 })}
 
 // 5 bar becomes a barbell, then both bench. On FLIP they change places.
@@ -73,11 +77,11 @@ S(t5,tb,()=>{const y=960,q=ss(t5,.5),k=lp(10,1.9,eo(cl((T-t5)/.34)));barFull(y,k
  const pl=(sx,r)=>{const z=eo(cl((T-r)/.20)),X=540+sx*lp(950,330,z);[[0,430,84],[96,340,60]].forEach(([dx,hh,ww])=>{const xx=X+sx*dx,g=c.createLinearGradient(xx-ww/2,0,xx+ww/2,0);g.addColorStop(0,'#17181b');g.addColorStop(.35,'#4a4d54');g.addColorStop(1,'#101113');c.fillStyle=g;rr(xx-ww/2,y-hh,ww,hh*2,16);c.fill();c.strokeStyle='#c9ccd2';c.lineWidth=4;c.stroke()});c.fillStyle='#b9bcc3';rr(X-sx*64-14,y-44,28,88,6);c.fill()};
  pl(-1,t5+.22);pl(1,t5+.40);sfx('crush',t5+.38,.18);sfx('es_thud',t5+.36,.5);sfx('hammer',t5+.56,.4);sfx('es_thud',t5+.54,.45);
  head(540,268,118,[['NOW THE ',W],['BENCH PRESS',Y]],A(5,'put')-.05,null)});
-S(tb,t6,()=>{const f=eio(cl((T-tf)/.34)),k=.72,yT=640,yB=1320,D=860,ph=kv([[tb,0],[tb+.55,.94],[tb+.75,.94],[tb+1.3,0],[tf-.35,0],[tf+.02,.94],[tf+.30,.94],[tf+.78,0],[99,0]]),pb=kv([[tb+.25,0],[tb+.85,.94],[tb+1.05,.94],[tb+1.7,0],[99,0]]),pc=kv([[tf+.2,.92],[tf+.75,.58],[99,.60]])+(T>tf+.5?.010*Math.sin(T*46):0);
+S(tb,t6,()=>{const f=eio(cl((T-tf)/.34)),k=.72,yT=640,yB=1320,D=860,ph=st([[tb,0],[tb+.42,1],[tb+.84,0],[tb+1.26,1],[tb+1.68,0],[tf-.20,1],[tf+.62,0]],'click_soft'),pb=st([[tb,1],[tb+.42,0],[tb+.84,1],[tb+1.26,0],[tb+1.68,1],[tf-.40,0]]),pc=1;
  // the board turns like a wheel: he rolls out at the top, H rolls up into first place, nobody crosses anybody
  c.save();c.beginPath();c.rect(0,430,1080,1490);c.clip();if(f>.5)al((f-.5)*1.9,()=>{const g=c.createRadialGradient(500,860,40,500,860,600);g.addColorStop(0,'rgba(255,198,41,.28)');g.addColorStop(1,'rgba(255,198,41,0)');c.fillStyle=g;c.fillRect(0,430,1080,900)});
  if(f<1)bench('b',372,yT+40-D*f,k*.96,pb);bench('h',352,lp(yB,yT,f),k,ph);if(f>0)bench('b',372,yB+40+D*(1-f),k*.96,pc,{a:.62});c.restore();
- sfx('whoosh_fast',tb,.25);sfx('hammer',tb+.55,.2);sfx('whoosh_big',tf-.05,.5);sfx('es_impact',tf+.30,.6);if(T>tf+.74)tick(960,640,58,tf+.74);
+ sfx('whoosh_fast',tb,.25);sfx('hammer',tb+.55,.2);sfx('whoosh_big',tf-.05,.5);sfx('es_impact',tf+.30,.6);if(T>tf+.70)tick(960,640,58,tf+.70);
  topdark(420,470);head(540,268,118,[['BENCH ',W],['PRESS',Y]],tb-.5,A(5,'result')-.36);head(540,232,122,[['THE RESULT',W]],A(5,'result')-.10,null);if(T>A(5,'could')-.1)head(372,382,140,[['COULD',W]],A(5,'could')-.02,null,{s:'pop_soft'});if(T>tf-.02)head(732,382,176,[['FLIP',Y]],tf,null,{s:'es_thud'});
  });
 
@@ -88,33 +92,33 @@ S(t6,tT,()=>{const g=ss(t6,1.5),k=lp(1.0,1.10,g),x=1080-949*k+8,y=lp(430,360,g);
  topdark(420,520);head(540,300,160,[['MUSCLE ',W],['SIZE',CY]],t6+.02,null,{s:'es_thud'})});
 
 // 7 TECHNIQUE: bar path and joints on the real lift
-S(tT,tL,()=>{const k=1.06,P0=tT-.1,p=kv([[P0,0],[P0+.62,.92],[P0+.72,.92],[tL+.05,0]]),pt=bench('h',470,720,k,p),J=joints(p),s=pt(...J.S),e=pt(...J.E),h=pt(...J.H);
- const top=pt(469,166),bot=pt(463,499),Lx=top[0]+214*k;c.save();c.shadowColor=CY;c.shadowBlur=18;const yy=h[1];line([Lx,top[1]],[Lx-10,T<P0+.65?yy:bot[1]],CY,12);if(T>=P0+.65)line([Lx-10,bot[1]],[Lx+34,yy],CY,12);c.shadowBlur=0;jt([T<P0+.65?lp(Lx,Lx-10,p):lp(Lx+34,Lx-10,p),yy],W,16);c.restore();
+S(tT,tL,()=>{const k=1.06,dn=tT+.42,up=dn+.52,p=st([[tT,0],[dn,1],[up,0]],'click_soft'),pt=bench('h',470,720,k,p),J=joints(p),s=pt(...J.S),e=pt(...J.E),h=pt(...J.H);
+ const top=pt(469,166),bot=pt(463,499),Lx=top[0]+214*k,q=cl((T-tT-.05)/(dn-tT+.05)),u=ss(dn+.12,up-dn),y1=lp(top[1],bot[1],q);c.save();c.shadowColor=CY;c.shadowBlur=18;line([Lx,top[1]],[Lx-10*q,y1],CY,12);if(u>0)line([Lx-10,bot[1]],[lp(Lx-10,Lx+34,u),lp(bot[1],top[1],u)],CY,12);c.shadowBlur=0;jt(u>0?[lp(Lx-10,Lx+34,u),lp(bot[1],top[1],u)]:[Lx-10*q,y1],W,16);c.restore();
  const a=pr(tT+.15,.25);al(a,()=>{const w=pt(...J.W);line(s,e,CY,9);line(e,w,CY,9);line(w,h,CY,9);for(const v of[s,e,h])jt(v,CY,17)});
  sfx('swish',tT,.3);topdark(330,440);head(540,270,176,[['TECHNIQUE',CY]],A(6,'technique')-.16,null,{s:'es_thud'});if(T<A(6,'technique')-.16)head(540,270,120,[['BUT SO DO…',W]],tT+.02,null)});
 
-// 8 LEVERAGE on the real arm: how far the elbow sits from the line of the load
-S(tL,tP,()=>{const k=1.62,p=kv([[tL,.10],[tL+.10,.10],[tL+.46,.60],[99,.62]]),pt=bench('h',510,640,k,p),J=joints(p),s=pt(...J.S),e=pt(...J.E),w=pt(...J.W),h=pt(...J.H);
+// 8 LEVERAGE on the two real poses: how far the load line sits from the shoulder joint
+S(tL,tP,()=>{const k=1.62,lng=T>tL+.36,p=lng?1:0,pt=bench('h',530,520,k,p),J=joints(p),s=pt(...J.S),e=pt(...J.E),w=pt(...J.W),h=pt(...J.H);
  c.fillStyle='rgba(0,0,0,.34)';c.fillRect(0,0,1080,1920);line(s,e,CY,14);line(e,w,CY,14);
- line(h,[h[0],e[1]+150],R,8,[18,16]);arrow(h[0],h[1]+30,h[1]+215,R,tL,null,{lw:26});
- const y=e[1],lng=p>.4;line([h[0],y],e,Y,18);for(const x of[h[0],e[0]])line([x,y-34],[x,y+34],Y,10);jt(s,CY,26);jt(e,CY,26);jt(w,CY,20);
- sfx('whoosh_swipe',tL,.3);if(lng)sfx('es_thud',tL+.36,.4);const lab=(t,col)=>{F(76,'A');const m=c.measureText(t).width;rr(540-m/2-34,1500,m+68,124,24);c.fillStyle='rgba(0,0,0,.9)';c.fill();c.strokeStyle=col;c.lineWidth=6;c.stroke();text(540,1566,76,'A',[[t,col]])};lng?lab('LONGER LEVER = HARDER',Y):lab('SHORT LEVER',W);
+ line(h,[h[0],s[1]+110],R,8,[18,16]);arrow(h[0],h[1]+30,h[1]+215,R,tL-.3,null,{lw:26});
+ const y=s[1]+4;line([h[0],y],[s[0],y],Y,18);for(const x of[h[0],s[0]])line([x,y-34],[x,y+34],Y,10);jt(s,CY,26);jt(e,CY,22);jt(w,CY,18);
+ sfx('whoosh_swipe',tL,.3);if(lng)sfx('es_thud',tL+.36,.4);const lab=(t,col)=>{F(76,'A');const m=c.measureText(t).width;rr(540-m/2-34,1600,m+68,124,24);c.fillStyle='rgba(0,0,0,.9)';c.fill();c.strokeStyle=col;c.lineWidth=6;c.stroke();text(540,1666,76,'A',[[t,col]])};lng?lab('LONGER LEVER = HARDER',Y):lab('SHORT LEVER',W);
  topdark(400,520);head(540,280,190,[['LEVER',W],['AGE',CY]],tL-.12,null,{s:'es_thud'})});
 
 // 9 PRACTICE: everybody at his own lift
-{const m=A(6,'practice')+.34;S(tP,m,()=>{const p=kv([[tP-.1,.8],[tP+.32,0],[m,0]]);bench('h',420,830,.98,p);tick(900,1010,64,tP+.28);sfx('whoosh_fast',tP,.25);topdark(300,420);head(540,300,180,[['PRACTICE',G]],A(6,'practice')-.14,null,{s:'es_thud'})});
-S(m,t7,()=>{const p=kv([[m-.05,.35],[m+.30,1],[t7,1]]);pull('b',540,830,1.2,p);sfx('whoosh_fast',m,.25);if(T>m+.3)tick(900,1190,64,m+.3);topdark(330,440);F(180,'A');text(540,300,180,'A',[['PRACTICE',G]],{stroke:18})})}
+{const m=A(6,'practice')+.34;S(tP,m,()=>{const p=st([[tP,1],[tP+.28,0]],'click_soft');bench('h',420,830,.98,p);tick(900,1010,64,tP+.28);sfx('whoosh_fast',tP,.25);topdark(300,420);head(540,300,180,[['PRACTICE',G]],A(6,'practice')-.14,null,{s:'es_thud'})});
+S(m,t7,()=>{const p=st([[m,0],[m+.28,1]],'click_soft');pull('b',540,830,1.2,p);sfx('whoosh_fast',m,.25);if(T>m+.3)tick(900,1190,64,m+.3);topdark(330,440);F(180,'A');text(540,300,180,'A',[['PRACTICE',G]],{stroke:18})})}
 
 // 10 LOOKING STRONG / VERSUS / PERFORMING WELL
 S(t7,tw,()=>{const k=lp(1.10,1.19,ss(t7,1.5)),i=IM.dbl,h=945*k,w=1680*k;c.drawImage(i,540-w*.5,1130-h*.5,w,h);topdark(470,540);sfx('whoosh_soft',t7,.3);head(540,240,122,[['LOOKING',W]],A(7,'looking')-.12,null);if(T>A(7,'strong')-.14)head(540,410,180,[['STRONG',Y]],A(7,'strong')-.12,null,{s:'es_thud'})});
-S(tw,tn,()=>{const mid=1190;c.save();c.beginPath();c.rect(0,470,1080,mid-470-5);c.clip();bench('h',400,690,.72,kv([[tw-.1,.9],[tw+.5,0],[tn,0]]));c.restore();c.save();c.beginPath();c.rect(0,mid+5,1080,800);c.clip();pull('b',540,1500,.98,kv([[tw,.2],[tw+.62,1],[tn+1,1]]));c.restore();c.fillStyle='#5a5d66';c.fillRect(0,mid-3,1080,6);
+S(tw,tn,()=>{const mid=1190;c.save();c.beginPath();c.rect(0,470,1080,mid-470-5);c.clip();bench('h',400,690,.72,st([[tw,1],[tw+.42,0]],'click_soft'));c.restore();c.save();c.beginPath();c.rect(0,mid+5,1080,800);c.clip();pull('b',540,1500,.98,st([[tw,0],[tw+.56,1]]));c.restore();c.fillStyle='#5a5d66';c.fillRect(0,mid-3,1080,6);
  tick(960,600,54,tw+.5);tick(960,mid+130,54,tw+.64);sfx('whoosh_fast',tw,.25);topdark(440,500);head(540,218,122,[['PERFORMING',W]],tw+.04,null);if(T>A(7,'well')-.14)head(540,372,156,[['WELL',G]],A(7,'well')-.12,null,{s:'es_thud'})});
 S(tn,t8,()=>{const q=eo(cl((T-tn)/.28));c.save();c.translate(-(1-q)*200,0);still('h_stand',282,1740,1.13);c.restore();c.save();c.translate((1-q)*200,0);still('b_stand',812,1740,.68,{ph:1});c.restore();sfx('whoosh_soft',tn,.25);
  al(pr(tn+.02,.2),()=>text(540,200,116,'A',[['LOOKING STRONG',W]]));if(T>tn+.16)head(540,336,92,[['VERSUS',Y]],tn+.18,null,{s:'pop_soft'});if(T>A(7,'always')-.05)head(540,472,116,[['PERFORMING WELL',W]],A(7,'always')-.02,null,{s:'es_thud'})});
 
 // 11 TAKEAWAY
-S(t8,99,()=>{const z=lp(1,1.03,ss(t8,3));cam(z,540,1100);const c1=1.15,a=t8,ph=kv([[a-.2,.7],[a+.4,0],[a+.75,0],[a+1.4,1],[a+1.6,1],[a+2.2,0],[99,0]]),pb=kv([[a-.15,.2],[a+.5,1],[a+.95,1],[a+1.55,.28],[a+2.15,1],[99,1]]);
- pull('b',775,680,.56,pb);bench('h',330,1310,.70,ph);cam(1/z,540,1100);sfx('whoosh_soft',t8,.3);sfx('hammer',a+.6,.14);
+S(t8,99,()=>{const z=1;cam(z,540,1100);const c1=1.15,a=t8,ph=st([[a,1],[a+.45,0],[a+.9,1],[a+1.35,0],[a+1.8,1],[a+2.25,0]]),pb=st([[a,0],[a+.45,1],[a+.9,0],[a+1.35,1],[a+1.8,0],[a+2.25,1]],'click_soft');
+ pull('b',775,660,.55,pb);bench('h',330,1330,.70,ph);cam(1/z,540,1100);sfx('whoosh_soft',t8,.3);sfx('hammer',a+.6,.14);
  topdark(420,480);head(540,236,140,[['TRAIN FOR',W]],A(8,'train')-.06,null);const g=A(8,'what')-.08;if(T>g-.02)head(540,404,172,[['YOUR GOAL.',G]],g,null,{s:'es_impact'});});
 
 function render(t){T=t;c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.shadowBlur=0;c.fillStyle='#000';c.fillRect(0,0,1080,1920);for(const s of SC)if(T>=s.a&&T<s.b){c.save();s.fn();c.restore()}}

@@ -1,2 +1,1 @@
-cache/*_pull_*
-cache/*_bench_*
+cache/dbg_*
