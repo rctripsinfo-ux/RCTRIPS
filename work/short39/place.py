@@ -23,5 +23,5 @@ for l in open('script.txt'):
     n=len(l[3:].split());g=W[k:k+n];k+=n;L.append([[z['text'],z['start']] for z in g]+[['$',g[-1]['end']]])
 
 import glob
-ART=sorted(glob.glob('cache/*.webp'))+['art/ankle.png']
+ART=sorted(glob.glob('cache/*.webp'))
 open('map.js','w').write('const LINES='+json.dumps(L)+';const SPK='+json.dumps([l[0] for l in open('script.txt') if l.strip()])+';const ART='+json.dumps(ART)+';const DUR='+str(dur));print(round(dur,1),'s');[print(' '.join(f'{t}@{s:.2f}' for t,s in l)) for l in L]

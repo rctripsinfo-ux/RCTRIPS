@@ -8,6 +8,8 @@ v=load('voice.wav',['-af','loudnorm=I=-15:TP=-1.5:LRA=11'])[:N];v=np.pad(v,(0,N-
 s=np.zeros(N+SR*4,np.float32);C={};last={}
 for n,t,vol in json.load(open('cues.json')):
     if t-last.get(n,-9)<.12: continue
+    t=max(t,0)
+    if t>=dur-.1: continue
     last[n]=t
     if n not in C:
         f=(glob.glob(f'{D}/{n}.*')+glob.glob(f'../sfx/es/{n}.*')+glob.glob(f'../sfx/{n}.*'))[0];a=load(f);a=a/max(1e-4,np.abs(a).max())
