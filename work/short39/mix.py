@@ -16,7 +16,7 @@ for n,t,vol in json.load(open('cues.json')):
         m=int({'typing':.9,'typing_04':.9,'fire':1.4,'riser':1.0,'counter':1.4,'magic':1.6,'shiver':1.6,'hammer':.45,'click_soft':.25,'pop':.5,'strain_grunt':1.2,'stretch':.8}.get(n,2.0)*SR);a=a[:m].copy();k=min(len(a),int(.12*SR));a[-k:]*=np.linspace(1,0,k);C[n]=a
     i=int(t*SR);a=C[n];e=min(len(s),i+len(a));s[i:e]+=a[:e-i]*vol*.3
 s=np.clip(s[:N],-.3,.3)
-m=load('../music/hyper_lillian_thorn.mp3',['-stream_loop','-1'] if 0 else ());m=np.tile(m,int(np.ceil(N/len(m))))[:N];m=m/np.sqrt((m**2).mean())*.0125
+m=load('../music/hyper_lillian_thorn.mp3',['-stream_loop','-1'] if 0 else ());m=np.tile(m,int(np.ceil(N/len(m))))[:N];m=m/np.sqrt((m**2).mean())*.017
 f=int(2*SR);m[:f]*=np.linspace(0,1,f);m[-f:]*=np.linspace(1,0,f)
 o=v+s+m
 w=wave.open('mix.wav','w');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((np.clip(o,-1,1)*32767).astype(np.int16).tobytes());w.close();print(dur,np.abs(v).max(),np.abs(s).max(),len(m)/SR)

@@ -9,7 +9,7 @@ while i<len(q):
     if q[i]:
         j=i
         while j<len(q) and q[j]: j+=1
-        d=(j-i)*.02;keep=.15 if i==0 else .52
+        d=(j-i)*.02;keep=.15 if i==0 else .34
         if d>keep: cuts.append((i*.02+keep/2,j*.02-keep/2))
         i=j
     else: i+=1
