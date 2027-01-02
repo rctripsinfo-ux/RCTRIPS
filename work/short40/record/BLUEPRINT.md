@@ -1,0 +1,60 @@
+# Creative direction, word by word (received 2027-01-02T11:20 UTC)
+
+EFFORTLESS EXERCISE — INCLINE VS. KNEE PUSH-UPS
+Create a professional, original fitness Short using the approved creative concept: THE PUSH-UP STAIRCASE.
+Production must begin only after the corrected script and visual originality review are approved.
+Branding
+Retain the exact original H character, forehead logo, black shorts, olive belt, comic illustration style, black background, condensed typography and existing deep male narrator.
+Use solo narration. No second voice.
+Resolution: 1080 × 1920. Frame rate: 30 FPS.
+Proposed script — pending approval
+If you can't do a full push-up yet, should you drop to your knees or put your hands on a bench?
+Knee push-ups are useful, but they shorten your body's lever.
+Incline push-ups keep your body in one straight line, just like a regular push-up.
+As you get stronger, switch to a lower, stable surface.
+Same movement, gradually more resistance.
+If your goal is a full push-up, try starting with your hands higher instead of your knees down.
+Creative execution
+
+1. Open with an extreme close-up of H's hands planted firmly on a bench. Pull back to reveal the incline push-up position.
+2. Present the knee-versus-bench question using two diagonally arranged character compositions. Avoid a conventional split-screen.
+3. Demonstrate a controlled knee push-up using three complete character drawings: starting, intermediate and bottom positions.
+4. Highlight the shorter lever with an animated cyan guide line from shoulders to knees. Do not suggest that the core is completely inactive or that knee push-ups are useless.
+5. Demonstrate incline push-ups using three anatomically accurate drawings. Draw a cyan shoulder-to-ankle alignment guide.
+6. Match cut from the incline position to the standard floor push-up starting position to demonstrate the shared straight-body pattern.
+7. Introduce the central visual concept: a descending staircase of stable exercise surfaces. Show H at a higher counter, medium bench and lower stable bench.
+8. Track the camera across the progression, revealing each position independently. Do not morph the character or move exercise surfaces beneath him.
+9. Reveal the standard floor push-up as the progression goal.
+10. Finish by pulling back to the full progression composition with the words START HIGHER in yellow.
+
+Motion and accuracy
+Never warp, bend, stretch, compress or morph character illustrations.
+Maintain consistent hands, feet, body proportions and camera alignment throughout each exercise sequence.
+Keep the knee and incline push-up movements controlled.
+All exercise surfaces must appear stable. Do not use unstable chairs or moving platforms.
+Use no more than five words on screen at once.
+Synchronise visual changes to actual spoken words.
+Use at least five different visual layouts.
+Asset budget
+Maximum nine new drawings:
+
+* Three knee push-up poses.
+* Three medium-incline push-up poses.
+* One high-incline starting pose.
+* One low-incline starting pose.
+* One floor push-up starting pose.
+
+Reuse these illustrations throughout the video.
+Create simple graphics, benches, arrows and guide lines programmatically.
+Avoid unnecessary Codex usage and repeated rendering.
+Audio
+Choose a curious, scientific or upbeat soundtrack from our documented audio library.
+Use only original or appropriately licensed sound effects.
+Preserve narration clarity.
+Do not use Hyper or Above Planets unless appropriate permissions are established.
+Demo and final delivery
+Create a representative 12–15-second preview demonstrating both exercise movements and the staircase concept. It may include excerpts from different scenes to prove that the key animation works.
+Submit it for creative approval.
+After approval, complete the entire video.
+Preserve the original script, research sources, creative direction, image prompts, illustrations, editable project, audio permissions, review corrections and final rendered video.
+Do not submit an incomplete or anatomically inaccurate exercise demonstration.
