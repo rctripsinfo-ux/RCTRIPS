@@ -23,4 +23,4 @@ Compared from our own scripts, finished files and the Short 40 review. Proven pu
 - Anatomy treatment, transitions, music mood and thumbnails of 20 to 25v3 are not fully recorded, so they are not compared here.
 - No competitor videos were searched. No promise about monetisation follows from this review.
 
-Result: no repeat of lesson, main concept or structure found. OWNER APPROVAL: PENDING.
+Result: no repeat of lesson, main concept or structure found. OWNER APPROVAL: given in chat on 2 Jan 2027 ("Approve and start demo").

@@ -1,0 +1,32 @@
+# Image prompts as sent to the image generator (GPT image tool through Codex, 2 Jan 2027)
+Six drawings, each accepted at the first try. Drawing 7 (H looking at the stopwatch) is not made yet.
+
+## curl_a.png
+References: ref_side.png,ref_front.png
+
+The man is the SAME character as in both pictures: bald, white letter H on his forehead, same stern face, tan skin, same muscles, black wristbands, olive belt with pouches, black shorts, dark olive shoes, same detailed ink comic drawing style, line weight and shading. Use the dumbbells of the FIRST picture (round black plates, steel ends), one in each hand, same size. NEW CAMERA: three-quarter view, his body is turned about 40 degrees so that he faces towards the RIGHT front, chest and both arms clearly visible, his face and the whole H on his forehead visible. Pose: START position of a strict standing dumbbell biceps curl: standing tall, feet hip-width and flat, arms hanging straight down beside the thighs, palms turned to the FRONT, dumbbells horizontal beside the hips, upper arms close to the ribs. Calm focused face. Whole body from head to shoes inside the picture, standing in the centre with free space on both sides. Anatomically correct: two arms, two hands, two legs, natural shoulders, elbows, wrists and knees, five clear fingers closed around each handle. BACKGROUND flat pure white #ffffff, no floor line, no shadow. No text.
+
+## curl_b.png
+References: curl_a.png
+
+Edit of the picture. Same man: bald, white letter H on his forehead, same face, tan skin, same muscles, black wristbands, olive belt with pouches, black shorts, dark olive shoes, same detailed ink comic drawing style, line weight and shading, same round black dumbbells with steel ends, same three-quarter camera, same scale, same limb lengths and body size, shoes, legs, hips and belt stay on EXACTLY the same spot. Change only both forearms: the TOP of a strict dumbbell biceps curl with both arms: elbows stay at the ribs at EXACTLY the same place, upper arms still hang straight down, forearms bent up strongly so both dumbbells are in front of the shoulders at upper chest height, palms facing the body, wrists straight, biceps tightly flexed. The face with the H is NOT covered by the dumbbells. Calm focused face. Anatomically correct: two arms, two hands, natural shoulders, elbows and wrists, five clear fingers closed around each handle. BACKGROUND flat pure white #ffffff, no floor line, no shadow. No text.
+
+## tired.png
+References: curl_a.png
+
+Edit of the picture. Same man: bald, white letter H on his forehead, same face, tan skin, same muscles, black wristbands, olive belt with pouches, black shorts, dark olive shoes, same detailed ink comic drawing style, line weight and shading, same round black dumbbells with steel ends, same three-quarter camera, same scale, same limb lengths and body size, shoes, legs, hips and belt stay on EXACTLY the same spot. He has just finished a hard set: arms hang straight down with the dumbbells at the same place, shoulders sunk a little forward, head slightly lowered, mouth slightly open breathing out, tired strained eyes but determined, several sweat drops on forehead, neck and chest. Anatomically correct: two arms, two hands, natural shoulders, elbows and wrists, five clear fingers closed around each handle. BACKGROUND flat pure white #ffffff, no floor line, no shadow. No text.
+
+## prep.png
+References: curl_a.png
+
+The man is the SAME character as in the picture. Same man: bald, white letter H on his forehead, same face, tan skin, same muscles, black wristbands, olive belt with pouches, black shorts, dark olive shoes, same detailed ink comic drawing style, line weight and shading, same round black dumbbells with steel ends. NEW DRAMATIC LOW CAMERA: seen from knee height looking UP at him, three-quarter view facing RIGHT front, picture cut at the middle of his thighs, he fills the picture. He grips both heavy dumbbells tightly beside his hips, the near dumbbell large in the foreground at the bottom of the picture, arms tense, elbows slightly bent, ready to start the next set too early. Slightly fatigued but determined face, jaw clenched, a few sweat drops, looking ahead, whole H on the forehead visible, whole head inside the picture with free space above. Anatomically correct: two arms, two hands, natural shoulders, elbows and wrists, five clear fingers closed around each handle. BACKGROUND flat pure white #ffffff, no floor line, no shadow. No text.
+
+## seat.png
+References: curl_a.png
+
+The man is the SAME character as in the picture. Same man: bald, white letter H on his forehead, same face, tan skin, same muscles, black wristbands, olive belt with pouches, black shorts, dark olive shoes, same detailed ink comic drawing style, line weight and shading, same round black dumbbells with steel ends. Three-quarter view facing RIGHT front, camera at chest height. He SITS on a simple flat gym bench (dark grey padding, steel legs), recovering between sets: feet flat on the ground, back slightly leaned forward, forearms resting on his thighs, both hands EMPTY and relaxed, head up, calm breathing face looking up to the RIGHT. Both dumbbells lie safely on the ground on the right side next to his feet. Whole body, whole bench and both dumbbells inside the picture with free space around. Anatomically correct: two arms, two hands with five fingers, two legs. BACKGROUND flat pure white #ffffff, no floor line, no shadow. No text.
+
+## curl_m.png
+References: curl_a.png,curl_b.png
+
+An animation in-between frame. FIRST picture = start of the curl, SECOND picture = top of the curl. Draw the SAME man HALFWAY between them: both elbows bent 90 degrees, both forearms horizontal and pointing forward to where he faces, dumbbells at belly height, elbows at the ribs at EXACTLY the same place, upper arms hanging straight down, palms up, wrists straight. Same man: bald, white letter H on his forehead, same face, tan skin, same muscles, black wristbands, olive belt with pouches, black shorts, dark olive shoes, same detailed ink comic drawing style, line weight and shading, same round black dumbbells with steel ends, same three-quarter camera, same scale, same limb lengths and body size, shoes, legs, hips and belt stay on EXACTLY the same spot. Calm focused face. Anatomically correct: two arms, two hands, natural shoulders, elbows and wrists, five clear fingers closed around each handle. BACKGROUND flat pure white #ffffff, no floor line, no shadow. No text.

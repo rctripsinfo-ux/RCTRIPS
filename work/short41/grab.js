@@ -1,0 +1,2 @@
+// node grab.js outdir t1 t2 ... : full-size frames with motion blur
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch({args:['--allow-file-access-from-files']}),p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file://'+__dirname+'/page.html');await p.evaluate(()=>init());let i=0;for(const t of process.argv.slice(3).map(Number))fs.writeFileSync(process.argv[2]+'/g'+String(i++).padStart(2,'0')+'.jpg',Buffer.from(await p.evaluate(t=>shot(t),t),'base64'));await b.close()})()
