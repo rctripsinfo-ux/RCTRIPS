@@ -4,7 +4,8 @@
 | Script (81 words, unchanged) and first originality review | approved by the owner, 2 Jan 2027 |
 | Demo 1, stopwatch concept | REJECTED, 5.5/10 (`FEEDBACK_1_REDIRECTION.md`); files kept in `../demo1_rejected/` |
 | Demo 2, story concept | `../../final/short41_demo2.mp4`, 12.3 s, 369 frames, -14.4 LUFS. REJECTED, 5.2/10 (`FEEDBACK_2_KEYFRAME_FIRST.md`); files kept in `../demo2_rejected/` |
-| Opening keyframe | `../../final/short41_opening_keyframe.png`, label order in `short41_opening_label_order.png`. OWNER APPROVAL: PENDING |
+| Opening keyframe | `../../final/short41_opening_keyframe.png`, label order in `short41_opening_label_order.png`. APPROVED by the owner, 2 Jan 2027 ("Approve keyframe") |
+| Animated opening | `../../final/short41_opening_animated.mp4`, 7.0 s, 210 frames. OWNER APPROVAL: PENDING |
 | Scenes after 12.3 s | not built, as ordered |
 | Voice | Gemini Fenrir, one take, not sped up, median 131 Hz. The pause after the first line is 0.5 s longer for the rewind |
 | Drawings | 7: curl_a, curl_m, curl_b, tired, prep, seat, strain. One of the two allowed extra drawings is still free (ending) |
@@ -30,3 +31,11 @@ Labels: FIRST SET, 30s REST and NEXT SET are six words, so they never stand toge
 Self-check without sound, by the maker, not by test viewers: topic, problem, relation and direction of the eye are readable in the still; movement cannot be judged in a still.
 Open points: the struggling face shows clenched teeth; the lower tip of the guide line lies near the 20 percent line; the top half has no label in the keyframe moment.
 Music and sound of demo 2 (rewind stop) do not fit any more and have to be changed for the animated opening.
+
+## Animated opening (7.0 s)
+0 to 3.5 s: the approved poster, camera fixed. On "30" the yellow line opens into the band; on "between sets" FIRST SET goes, the top half steps back, arrow and NEXT SET come, a marker runs up the guide line, stops, and the missing part lights up once.
+3.5 to 7.0 s: one still picture (curl_m), body dimmed, biceps traced and filled, BURN, not-equal sign, GROWTH on their words. One cut in total, no camera move, no motion blur, no glow, no shaking.
+No new drawing, no Codex use. Voice: same take; the longer pause made for the rewind is taken out again.
+Music: `../score.py`, second version (s41_next_set), not heard by the owner yet. Audio gate CLEARED. Four quiet sounds.
+Measured: 148 of 209 frame changes are practically still; the only large jump is the cut at 3.5 s. This says nothing about audience interest.
+Open points: NEXT SET leaves for about one second and comes back (five-word limit); both figures stay still, the failed movement is told by the guide line only.
