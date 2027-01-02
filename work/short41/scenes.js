@@ -44,48 +44,39 @@ const shade=(x0,y0,x1,y1,...C)=>{const g=c.createLinearGradient(x0,y0,x1,y1);C.f
 const quad=(P,f,lw=5)=>{c.beginPath();P.forEach((q,i)=>c[i?'lineTo':'moveTo'](...q));c.closePath();c.fillStyle=f;c.fill();if(lw){c.strokeStyle=INK;c.lineWidth=lw;c.lineJoin='round';c.stroke()}};
 const soft=(x0,x1,y,h)=>{c.save();c.translate((x0+x1)/2,y);c.scale((x1-x0)/2,h);const g=c.createRadialGradient(0,0,.1,0,0,1);g.addColorStop(0,'rgba(0,0,0,.9)');g.addColorStop(.7,'rgba(0,0,0,.6)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.beginPath();c.arc(0,0,1,0,7);c.fill();c.restore()};
 /** the not-equal sign, drawn so it exists in the same weight as the type */
-const neq=(x,y,s,t0,out)=>{if(T<t0||(out&&T>out))return;c.save();c.translate(x,y-s*.13);al(cl((T-t0)/.14),()=>{for(const[col,e]of[['#000',s*.10],[W,0]]){c.fillStyle=col;for(const d of[-.17,.17])c.fillRect(-s*.30-e/2,d*s-s*.065-e/2,s*.60+e,s*.13+e);c.save();c.rotate(.42);c.fillRect(-s*.06-e/2,-s*.44-e/2,s*.12+e,s*.88+e);c.restore()}});c.restore()};
 /** words of one line in fixed places; each one rises out of its mask when it is spoken: W=[[word,colour,t],...]; NEQ = drawn sign */
 function row(y,s,W_,o={}){F(s,'A');const gap=s*.24,w=W_.map(q=>q[0]=='NEQ'?s*.62:txtW([[q[0],q[1]]],s,'A')),tot=w.reduce((a,b)=>a+b)+gap*(w.length-1),mx=o.max||990;if(tot>mx)return row(y,s*mx/tot,W_,o);let x=o.x??(540-tot/2);W_.forEach((q,i)=>{if(q[0]=='NEQ')neq(x+w[i]/2,y,s,q[2],o.out);else kt(x,y,s,q[0],q[1],q[2],{a:'l',out:o.out});x+=w[i]+gap})}
 
-// ================= OPENING: one fixed poster. Same H, same scale, same place in both halves, so only the height of the weights differs
-const fig=n=>{const i=IM[n];c.drawImage(i,-10,-10,i.width/2,i.height/2)};
-const Z=1.05,X0=104,Y1=48,BAND=[700,862],Y2=852; // both drawings share X0 and Z
-/** way of the outer plate, from the forearm level up to the top of the curl; world = drawing pixels, next to the body */
-const WAY=[[884,640],[889,580],[882,505],[862,425],[828,352]];
-const spline=()=>{const o=[];for(let i=0;i<WAY.length-1;i++){const a=WAY[Math.max(0,i-1)],b=WAY[i],d=WAY[i+1],e=WAY[Math.min(WAY.length-1,i+2)];for(let j=0;j<20;j++){const t=j/20,f=u=>.5*(2*b[u]+(d[u]-a[u])*t+(2*a[u]-5*b[u]+4*d[u]-e[u])*t*t+(3*b[u]-a[u]-3*d[u]+e[u])*t*t*t);o.push([f(0),f(1)])}}o.push(WAY[WAY.length-1]);return o};
-/** reach = finished part. o.dim = strength of the open part, o.run = 0..1 position of the marker on the finished part, o.dots = 0..1 how far the open dots are lit, o.ring = size of the empty ring */
-function way(reach,col,o={}){const P=spline(),L=P.length-1,k=Math.round(reach*L),e=P[L],line_=(a,b,w,lw)=>{c.strokeStyle=w;c.lineWidth=lw;c.lineCap=c.lineJoin='round';c.beginPath();for(let i=a;i<=b;i++)c[i>a?'lineTo':'moveTo'](...P[i]);c.stroke()};
- line_(0,k,reach<1?W:col,15);if(reach>=1){c.fillStyle=col;c.beginPath();c.arc(...e,28,0,7);c.fill();return}
- const D=[],a=k+5,b=L-12,n=5;for(let i=0;i<n;i++)D.push(P[Math.round(a+(b-a)*i/(n-1))]);D.forEach((p,i)=>{const lit=cl((o.dots??1)*(n+1)-i);al(lp(o.dim??1,1,lit),()=>{c.fillStyle=col;c.beginPath();c.arc(...p,7.2,0,7);c.fill()})});
- al(lp(o.dim??1,1,cl((o.dots??1)*(n+1)-n)),()=>{c.strokeStyle=col;c.lineWidth=10;c.beginPath();c.arc(...e,23*(o.ring||1),0,7);c.stroke()});
- if(o.run!==undefined){const p=P[Math.round(k*o.run)];c.fillStyle='#000';c.beginPath();c.arc(...p,21,0,7);c.fill();c.fillStyle=W;c.beginPath();c.arc(...p,15,0,7);c.fill()}}
+const neq=(x,y,s,t0,out)=>{if(T<t0||(out&&T>out))return;c.save();c.translate(x,y-s*.13);al(cl((T-t0)/.14),()=>{for(const[col,e]of[['#000',s*.10],[W,0]]){c.fillStyle=col;for(const d of[-.17,.17])c.fillRect(-s*.30-e/2,d*s-s*.065-e/2,s*.60+e,s*.13+e);c.save();c.rotate(.42);c.fillRect(-s*.06-e/2,-s*.44-e/2,s*.12+e,s*.88+e);c.restore()}});c.restore()};
 const two=(x,y,s,a,b,col)=>{F(s,'A');text(x,y,s,'A',[[a,col]],{left:1});text(x,y+s*1.13,s,'A',[[b,col]],{left:1})};
-/** biceps of the near arm, traced along the ink lines of each single drawing. p outline, ax muscle direction */
-const BI={curl_a:{p:[[322,441],[340,427],[358,417],[375,408],[381,425],[383,452],[380,478],[373,505],[362,532],[350,553],[334,561],[319,556],[314,535],[318,500],[317,470]],ax:[362,414,328,558]},
- curl_m:{p:[[298,441],[312,429],[335,418],[364,407],[370,425],[370,450],[365,475],[354,499],[338,518],[325,513],[308,510],[293,511],[287,497],[288,475],[294,455]],ax:[345,414,312,512]},
- curl_b:{p:[[262,426],[282,427],[300,424],[312,418],[314,428],[309,444],[304,456],[297,468],[284,475],[268,479],[255,478],[249,468],[248,454],[252,438]],ax:[300,422,264,480]},
- strain:{p:[[280,425],[300,418],[325,412],[345,409],[362,406],[367,420],[369,440],[366,460],[361,477],[348,497],[334,486],[320,481],[304,481],[286,487],[275,490],[270,474],[272,455]],ax:[335,410,300,484]},
- prep:{p:[[245,627],[280,613],[334,607],[341,640],[345,680],[340,720],[327,764],[307,804],[284,832],[251,847],[240,839],[238,815],[226,768],[217,720],[222,670],[231,640]],ax:[310,611,258,845]}};
-const path=P=>{const n=P.length,g=(i,k)=>P[(i+n)%n][k];c.beginPath();c.moveTo(...P[0]);for(let i=0;i<n;i++){const f=k=>[g(i,k)+(g(i+1,k)-g(i-1,k))/7,g(i+1,k)-(g(i+2,k)-g(i,k))/7,g(i+1,k)],x=f(0),y=f(1);c.bezierCurveTo(x[0],y[0],x[1],y[1],x[2],y[2])}c.closePath()};
+// ================= OPENING, refined (owner, 2 Jan 2027): fixed camera, both halves share drawing scale, frame and way of the weights
+const fig=n=>{const i=IM[n];c.drawImage(i,-10,-10,i.width/2,i.height/2)};
+const Z=.80,X0=300,YA=32,YB=948,BM=886,BH=66; // band middle and half height
+const WAY=[[848,893],[888,760],[896,640],[891,560],[880,495],[860,420],[828,352]],STOP=.635;
+const SP=(()=>{const o=[],P=WAY;for(let i=0;i<P.length-1;i++){const a=P[Math.max(0,i-1)],b=P[i],d=P[i+1],e=P[Math.min(P.length-1,i+2)];for(let j=0;j<30;j++){const t=j/30,f=u=>.5*(2*b[u]+(d[u]-a[u])*t+(2*a[u]-5*b[u]+4*d[u]-e[u])*t*t+(3*b[u]-a[u]-3*d[u]+e[u])*t*t*t);o.push([f(0),f(1)])}}o.push(P[P.length-1]);return o})();
+/** the way: grey dots = intended range, solid line = done so far (u), ring = end of the repetition. miss 0..1 lights the part that was not reached */
+function way(u,col,miss=0){const L=SP.length-1,k=Math.round(u*L),e=SP[L],n=15;for(let i=0;i<n;i++){const q=i/(n-1)*.90,p=SP[Math.round(q*L)],r=q>STOP+.02?cl(miss*6-(q-STOP)/.265*5):0;if(q<u)continue;c.fillStyle=r>0?R:'#6b7280';c.beginPath();c.arc(...p,r>0?8.5:6.5,0,7);c.fill()}
+ if(k>0){c.strokeStyle=col;c.lineWidth=15;c.lineCap=c.lineJoin='round';c.beginPath();for(let i=0;i<=k;i++)c[i?'lineTo':'moveTo'](...SP[i]);c.stroke()}
+ const full=u>=.995,lit=cl(miss*6-5);c.lineWidth=10;c.strokeStyle=full?col:lit>0?R:'#6b7280';c.beginPath();c.arc(...e,24*(1+.22*Math.sin(Math.PI*cl((miss-.83)/.17))),0,7);if(full){c.fillStyle=col;c.fill()}c.stroke();
+ if(!full){const p=SP[k];c.fillStyle='#000';c.beginPath();c.arc(...p,20,0,7);c.fill();c.fillStyle=W;c.beginPath();c.arc(...p,14,0,7);c.fill()}}
+const half=(y0,y1,Y,fn)=>{c.save();c.beginPath();c.rect(0,y0,1080,y1-y0);c.clip();c.translate(X0,Y);c.scale(Z,Z);fn();c.restore()};
 
 // ---------------- times (spoken words)
-const t30=A(1,'30')-.06,tb=A(1,'between')-.02,ts=A(1,'sets')-.10,t2=A(2)-.10,mu=A(2,'muscle'),bu=A(2,'burn')-.08,no=A(2,"doesn't")-.06,gr=A(2,'building')-.08,t3=A(3)-.10;
-const fade=(a,b)=>ss(a,.18)*(b?1-ss(b,.18):1);
-// 1 FIRST SET, 30s REST, NEXT SET: the approved poster, nothing but the band, the labels and the guide line moves
-S(0,t2,()=>{const g=eio(cl((T-t30)/.30)),m=(BAND[0]+BAND[1])/2,y0=lp(m-5,BAND[0],g),y1=lp(m+5,BAND[1],g),on=ss(tb,.30),run=eio(cl((T-tb-.12)/.42)),dots=cl((T-ts-.18)/.35);
- c.save();c.beginPath();c.rect(0,0,1080,BAND[0]);c.clip();c.translate(X0,Y1);c.scale(Z,Z);fig('curl_b');way(1,G);c.restore();al(.45*on,()=>{c.fillStyle='#000';c.fillRect(0,0,1080,BAND[0])});
- c.save();c.beginPath();c.rect(0,BAND[1],1080,1920);c.clip();c.translate(X0,Y2);c.scale(Z,Z);fig('strain');way(.47,R,{dim:lp(1,.35,ss(tb,.15)),dots:T<tb?0:dots,run:T>tb+.1?run:undefined,ring:1+.28*Math.sin(Math.PI*cl((T-ts-.46)/.28))});c.restore();
- const q=c.createLinearGradient(0,1560,0,1840);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(1,'#000');c.fillStyle=q;c.fillRect(0,1560,1080,360);
- c.fillStyle=Y;c.fillRect(0,y0,1080,y1-y0);if(on>0){c.beginPath();c.moveTo(130,BAND[1]-1);c.lineTo(226,BAND[1]-1);c.lineTo(178,BAND[1]+46*on);c.fill()}
- if(g>.05){c.save();c.beginPath();c.rect(0,y0,1080,y1-y0);c.clip();text(540,m+16,132,'A',[['30s REST','#000']]);c.restore()}
- al(fade(-1,tb-.16),()=>two(56,136,138,'FIRST','SET',W));al(T<t30?fade(-1,t30-.20):ss(tb+.10,.2),()=>two(56,1010,138,'NEXT','SET',W));
- sfx('hit_low',t30+.05,.40);sfx('es_click',tb+.12,.35);sfx('iron',tb+.50,.22)});
-// 2 BURN is not GROWTH: one still picture, the biceps is traced, then filled; the rest of the body steps back
-S(t2,t3,()=>{const z=2.25,x=540-345*z,y=455-46*z,dim=ss(mu,.45),tr=eio(cl((T-mu)/.55)),fi=eio(cl((T-mu-.35)/.50));c.save();c.translate(x,y);c.scale(z,z);fig('curl_m');al(.58*dim,()=>{c.fillStyle='#000';c.fillRect(-300,-50,1500,1300)});
- const{p,ax}=BI.curl_m,L=Math.hypot(ax[2]-ax[0],ax[3]-ax[1]);c.save();path(p);c.clip();if(dim>0)c.drawImage(IM.curl_m,-10,-10,IM.curl_m.width/2,IM.curl_m.height/2);
- c.translate(ax[0],ax[1]);c.rotate(Math.atan2(ax[3]-ax[1],ax[2]-ax[0]));c.beginPath();c.rect(-L*.4,-L*2,L*.4+L*1.25*fi,L*4);c.clip();if(fi>0){c.globalCompositeOperation='color';c.fillStyle=CY;c.fillRect(-L,-L*2,L*3,L*4);c.globalCompositeOperation='source-over';c.strokeStyle='rgba(225,250,255,.62)';c.lineWidth=1.1;for(let i=-7;i<=7;i++){c.beginPath();c.moveTo(-L*.05,i*L*.035);c.quadraticCurveTo(L*.5,i*L*.085,L*1.05,i*L*.03);c.stroke()}}c.restore();
- if(tr>0){path(p);c.strokeStyle=CY;c.lineWidth=3.2;c.lineJoin='round';const N=330;c.setLineDash([N*tr,N*2]);c.stroke();c.setLineDash([])}c.restore();
- const g=c.createLinearGradient(0,1560,0,1900);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'#000');c.fillStyle=g;c.fillRect(0,1560,1080,360);
- row(232,205,[['BURN',R,bu],['NEQ',W,no],['GROWTH',Y,gr]]);sfx('es_click',no+.02,.5)});
+const t30=A(1,'30')-.06,tb=A(1,'between')-.20,ts=A(1,'sets'),t2=A(2)-.14,mu=A(2,'muscle')-.02,bu=A(2,'burn')-.08,no=A(2,"doesn't")-.06,gr=A(2,'building')-.08,t3=A(3)-.10;
+const fa=(a,b)=>ss(a,.16)*(b?1-ss(b,.16):1);
+const poster=()=>{ // upper set: one whole repetition, down and up again. lower set: same start, stops at the hard point
+ const u=kv([[.08,1],[.56,0],[.68,0],[1.34,1]]),nA=u<.22?'curl_a':u<.78?'curl_m':'curl_b',s0=tb+.18,w=STOP*(1-Math.pow(1-cl((T-s0)/.72),2.2)),nB=w<.16?'tired':w<.50?'curl_m':'strain',miss=cl((T-s0-.66)/.36);
+ half(0,BM,YA,()=>{fig(nA);way(u,G)});half(BM,1920,YB,()=>{fig(nB);way(w,W,miss)});
+ const g=c.createLinearGradient(0,1722,0,1850);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'#000');c.fillStyle=g;c.fillRect(0,1722,1080,200);
+ const em=eio(cl((T-t30)/.22))*(1-eio(cl((T-tb-.02)/.26))),h=BH+24*em,ar=eo(cl((T-tb-.02)/.22));
+ c.fillStyle=Y;c.fillRect(0,BM-h,1080,2*h);if(ar>0){c.beginPath();c.moveTo(112,BM+h-1);c.lineTo(216,BM+h-1);c.lineTo(164,BM+h+50*ar);c.fill()}
+ const s=118+36*em;text(56,BM+s*.115,s,'A',[['30s REST','#000']],{left:1});F(40,'M');c.fillStyle='#000';c.textBaseline='middle';const ew=c.measureText('EXAMPLE').width;c.fillText('EXAMPLE',1024-ew,BM+3);
+ al(fa(-1,tb-.10),()=>two(56,196,150,'FIRST','SET',W));al(fa(tb+.10),()=>two(56,1100,150,'NEXT','SET',W));
+ sfx('iron',1.18,.16);sfx('hit_low',t30+.04,.42);sfx('es_click',tb+.12,.30);sfx('iron',s0+.62,.26)};
+// 2 the same stuck repetition from near: the skin over the biceps opens and shows the fibres. Full colour, no glow
+const near=()=>{const z=3.05,x=455-318*z,y=1085-452*z,q=eio(cl((T-mu)/.62));c.save();c.translate(x,y);c.scale(z,z);fig('strain');if(q>0){const a=[330,396],b=[300,504],L=Math.hypot(b[0]-a[0],b[1]-a[1]);c.save();c.translate(...a);c.rotate(Math.atan2(b[1]-a[1],b[0]-a[0]));c.beginPath();c.rect(-20,-120,20+L*q,240);c.clip();c.rotate(-Math.atan2(b[1]-a[1],b[0]-a[0]));c.translate(-a[0],-a[1]);c.drawImage(IM.bic,255,395,125,115);c.restore()}c.restore();
+ const g=c.createLinearGradient(0,400,0,590);g.addColorStop(0,'#000');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,1080,590);
+ row(262,205,[['BURN',R,bu],['NEQ',W,no],['GROWTH',Y,gr]]);sfx('es_click',no+.02,.45)};
+S(0,t2,poster);
+S(t2,t3,()=>{const g=eio(cl((T-t2)/.40)),h=1090*g,b=BH*(1-.55*g);if(g<1)poster();c.save();c.beginPath();c.rect(0,BM-h,1080,2*h);c.clip();c.fillStyle='#000';c.fillRect(0,0,1080,1920);near();c.restore();if(g<1){c.fillStyle=Y;c.fillRect(0,BM-h-b,1080,b);c.fillRect(0,BM+h,1080,b)}sfx('es_swish',t2,.22)});
 function render(t){T=t;c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.shadowBlur=0;c.filter='none';c.fillStyle='#000';c.fillRect(0,0,1080,1920);for(const s of SC)if(T>=s.a&&T<s.b){c.save();s.fn();c.restore()}}

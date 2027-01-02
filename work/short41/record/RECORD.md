@@ -5,7 +5,8 @@
 | Demo 1, stopwatch concept | REJECTED, 5.5/10 (`FEEDBACK_1_REDIRECTION.md`); files kept in `../demo1_rejected/` |
 | Demo 2, story concept | `../../final/short41_demo2.mp4`, 12.3 s, 369 frames, -14.4 LUFS. REJECTED, 5.2/10 (`FEEDBACK_2_KEYFRAME_FIRST.md`); files kept in `../demo2_rejected/` |
 | Opening keyframe | `../../final/short41_opening_keyframe.png`, label order in `short41_opening_label_order.png`. APPROVED by the owner, 2 Jan 2027 ("Approve keyframe") |
-| Animated opening | `../../final/short41_opening_animated.mp4`, 7.0 s, 210 frames. OWNER APPROVAL: PENDING |
+| Animated opening | `../../final/short41_opening_animated.mp4`, 7.0 s, 210 frames. 6.8/10, refinement ordered (`FEEDBACK_3_OPENING_REFINEMENT.md`), old files in `../opening1/` |
+| Opening, refined | `../../final/short41_opening_v2.mp4`, 5.0 s, 150 frames, -14.5 LUFS. OWNER APPROVAL: PENDING |
 | Scenes after 12.3 s | not built, as ordered |
 | Voice | Gemini Fenrir, one take, not sped up, median 131 Hz. The pause after the first line is 0.5 s longer for the rewind |
 | Drawings | 7: curl_a, curl_m, curl_b, tired, prep, seat, strain. One of the two allowed extra drawings is still free (ending) |
@@ -39,3 +40,13 @@ No new drawing, no Codex use. Voice: same take; the longer pause made for the re
 Music: `../score.py`, second version (s41_next_set), not heard by the owner yet. Audio gate CLEARED. Four quiet sounds.
 Measured: 148 of 209 frame changes are practically still; the only large jump is the cut at 3.5 s. This says nothing about audience interest.
 Open points: NEXT SET leaves for about one second and comes back (five-word limit); both figures stay still, the failed movement is told by the guide line only.
+
+## Opening, refined (5.0 s)
+0 to 1.4 s: first set, one whole repetition down and up again with curl_b, curl_m, curl_a; a marker runs along the way and closes the ring. 30s REST and the word EXAMPLE stand in the band from the first frame.
+1.5 to 2.2 s: the band grows on "30 seconds". 2.2 to 3.4 s: arrow, NEXT SET, lower H goes tired, curl_m, strain and stops; the part of the way he misses turns red.
+3.5 to 5.0 s: the band opens up and down and shows the same stuck repetition from near; the skin over the biceps opens to the muscle.
+No camera move, no shaking, no warping, no new drawing, no Codex use. Most text at one time: five words.
+Drawings: the light outline is replaced by a 1 px dark edge, no dimming. Muscle: the light and shade of the skin drawing recoloured inside the traced shape, two heads and fibre lines drawn in code (`cut.py`); an illustration, not a medical plate.
+The arm drawings of short37 were tried for this and left out: the two pictures do not fit each other.
+Self-check without sound, by the maker, not by test viewers.
+Open points: three drawings per repetition, so the arm moves in steps while the marker glides; for about 0.3 s the lower H shows the calm face of curl_m between two strained faces; the figures are smaller than in the keyframe because the whole way of the weights must be visible.
