@@ -1,0 +1,6 @@
+# AI and synthetic content record
+YouTube rule read on 2 Jan 2027 (support.google.com/youtube/answer/14328491): realistic altered or AI content must be disclosed, clearly unrealistic or animated content does not need it, AI music needs it when music is the main focus of the video; disclosing alone does not limit reach or earnings. Check the page again before changing a decision. The owner decides and ticks the box in Studio.
+| Video | Pictures | Voice | Music | Sounds | Needs the box? |
+|---|---|---|---|---|---|
+| Short 39 | AI drawings of a cartoon character | AI: Gemini TTS, prebuilt voices, no real person cloned | review version: own library track, written as code by an AI assistant; background only | generated with earshot, own synthesis | Cartoon and background music: not required by the page. Prebuilt AI voice: the page does not mention it, owner decides |
+New row for every Short.

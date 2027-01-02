@@ -13,6 +13,9 @@ Method: `tools/audio_find.py` compares the sound of the track with the sound of 
 - File name only. Artist, source and licence are not documented. STATUS: NOT CLEARED.
 - Found in 43 finished files: abspain, abspain2, armsmall, backglutes, backglutes2, backglutes3, backglutes4, belly, belly1, belly1n, belly3, belly4, belly5, belly6, day09, day10, day11, day12, day13, day14, day18, day2, day20, day21, day23, day2b, day3, day3b, day3c, day3d, deadhang30, forearms, forearms2, forearms3, neckpain, posture, posture2, pushdemo, pushup3, pushup5, situpback, skinnyfat, smallarms. (`neckpain-music` contains both tracks; listed under the stronger one.)
 
+## Kinds of files
+The column `kind` separates upload versions, duplicate renders, demos or tests, and early versions. The column `published?` says YES only when Studio numbers are in our log; everything else is NOT CONFIRMED and waits for the owner.
+
 ## Not known from here (owner can see it in YouTube Studio)
 - Which of these files were published, and under which title. Studio > Content > column Restrictions shows copyright claims.
 - long15 is not in `final/`, so its sound could not be tested.

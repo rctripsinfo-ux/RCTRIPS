@@ -11,6 +11,7 @@
 | Editable project | `../cut.py` (alignment), `../scenes.js`, `../lib.js`, `../page.html`, `../render.js`, `../join.sh` |
 | Preview | `../../final/short39_demo.mp4` (1 Jan, owner: 7.5/10) |
 | Final export | `../../final/short39_upload.mp4` (1080x1920, 30 fps, 33.4 s) |
+| Review version, cleared audio | `../../final/short39_review_cleared_audio.mp4` (approval pending) |
 | Screen capture | `process_capture.mp4`: automated recording of the real project files and the live render engine (not a person editing by hand) |
 | All files with checksums | `MANIFEST.csv`; dates: `HISTORY.md` |
 

@@ -13,3 +13,9 @@
 AI disclosure on YouTube: the picture is clearly a cartoon, and the help page (read 2 Jan 2027, support.google.com/youtube/answer/14328491) says non-realistic AI content does not need it. AI voices from a prebuilt voice are not mentioned there, so the owner decides; the page says disclosing alone does not reduce reach or earnings.
 
 Audio gate 2 Jan 2027: NOT CLEARED (music, click_soft, pop, slap, swish, whoosh_fast, whoosh_soft, whoosh_swipe). Details: `../../audio_records/README.md`.
+
+## Review version with cleared audio (2 Jan 2027): `final/short39_review_cleared_audio.mp4`
+- Picture: identical stream to the delivered V2 (same MD5 2443450dbd67fafaf9e5c665aba899fd). Narration file unchanged.
+- Music: own library track 03_curious_test, OWNER APPROVAL PENDING. Sounds: only es_* (earshot) and car_door (own).
+- Check by sound: "Hyper" no longer found in the file. The old cue list and mix script are kept here (`cues_v1_undocumented.json`, `mix_v1_undocumented.py.txt`).
+- `final/short39_upload.mp4` still contains "Hyper": do not upload it.

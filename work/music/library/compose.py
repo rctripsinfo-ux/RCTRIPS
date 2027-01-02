@@ -16,13 +16,15 @@ T = {
  "08_night_calm": ("slow, recovery, sleep, honest story", 70, 56, MAJ, [0, 5, 3, 4], (0, 89, 0, 91), ("roll", "long"), 40, dict(k="................", s="................", h="................"), "4-----2- 3------- 5-----4- 2-------", "7-----5- 4------- 3-----2- 1-------"),
  "09_street_beat": ("modern hip-hop, cool facts", 90, 53, MIN, [0, 5, 0, 6], (108, 38, 108, 88), ("sparse", "sub"), 25, dict(k="x.....x...x.....", s="....x.......x...", h="x.xxx.x.x.xxx.xx"), "0...4... 3.2.0--. 0...4... 6.4.2--.", "7...6... 4.2.4--. 3...2... 0---...."),
  "10_challenge_clock": ("countdown, challenge, rising pressure", 120, 59, MIN, [0, 2, 5, 4], (80, 38, 9, 48), ("arp", "eight"), 24, dict(k="x...x...x...x...", s="............x...", h="x.x.x.x.x.x.x.x."), "0-0-0-2- 4---2--- 0-0-0-2- 5---4---", "7-7-6-4- 5---4--- 4-4-3-2- 1---0---"),
+ "11_science_lab": ("scientific explanation, how the body works", 98, 57, [0, 2, 3, 5, 7, 9, 10], [0, 3, 0, 6], (98, 38, 11, 89), ("arp", "two"), 24, dict(k="x.......x.......", s="............r...", h="x...x...x...x.x."), "0.4.2--. 3.5.3--. 4.2.0--. 6---4---", "7.4.6.4. 5---3--. 2.4.2.0. 1-------"),
+ "12_big_discovery": ("dramatic discovery, the reveal", 76, 50, MIN, [0, 5, 2, 6], (48, 43, 0, 52), ("pulse", "long"), 48, dict(k="x.......x.....x.", s="................", h="................"), "0---4--- 3-----2- 4---6--- 5-------", "7-----6- 5---4--- 6-----4- 7-------"),
 }
 def track(name):
     mood, bpm, key, sc, ch, (ic, ib, il, ix), (cs, bs), kit, dr, A, B = T[name]; rnd = random.Random(name); TK = 480; E = TK // 2; S = TK // 4; BAR = TK * 4; ev = []
     bars = max(16, int(round(56 / (240 / bpm) / 8)) * 8); deg = lambda d, o=0: key + 12 * (d // 7) + sc[d % 7] + 12 * o
     def n(c, p, t, d, v): v = int(max(1, min(120, v + rnd.uniform(-4, 4)))); t = int(max(0, t + rnd.uniform(-5, 5))); ev.extend([(t, 1, c, p, v), (t + int(d), 0, c, p, 0)])
     for b in range(bars):
-        t0 = b * BAR; c = ch[b % len(ch)]; sec = b * 8 // bars; full = sec not in (0, 4); tri = [deg(c), deg(c + 2), deg(c + 4)] + ([deg(c + 6)] if name[:2] in ("01", "05", "08") else []); tri = [p if p < key + 15 else p - 12 for p in tri]
+        t0 = b * BAR; c = ch[b % len(ch)]; sec = b * 8 // bars; full = sec not in (0, 4); tri = [deg(c), deg(c + 2), deg(c + 4)] + ([deg(c + 6)] if name[:2] in ("01", "05", "08", "11") else []); tri = [p if p < key + 15 else p - 12 for p in tri]
         up = 12 if key < 56 else 0; tri = [p + up for p in tri]; g = .8 if not full else 1
         if cs in ("roll", "strum"):
             for h in ([0, 2.5] if cs == "roll" else [0, 1, 1.5, 2.5, 3, 3.5]): [n(0, p, t0 + h * TK + i * (18 if cs == "roll" else 9), TK * (1.4 if cs == "roll" else .45), (58 if h else 66) * g) for i, p in enumerate(tri)]
