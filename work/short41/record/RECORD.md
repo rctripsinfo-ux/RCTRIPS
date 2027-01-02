@@ -57,5 +57,15 @@ Three new first frames as stills, `../hooks/A.png` (same weight, giant dumbbell,
 ## Complete restart: "The Interrupted Rest" (`FEEDBACK_4_OPENING_RECREATION.md`, 2 Jan 2027)
 All earlier openings and the three first-frame options are dropped. Two new complete scene illustrations, `../art/sit.png` and `../art/reach.png` (prompts `../art/i1.tsv`, `i2.tsv`), both accepted at the first try; Codex 54 % to 55 % of the 5-hour window. Bench, shoes and dumbbells stay in the same place in both.
 Keyframes: `../../final/short41_restart_keyframe_1.png` (RUSHING YOUR REST?) and `_2.png` (30 SECONDS?), built by `../opening3/make.js`. Changes in code: a little sharpening, the dim floor fades to pure black at the edges, scene placed higher so the hand and most of the dumbbells are less hidden by the app's own text.
-OWNER APPROVAL: PENDING. Nothing animated.
+CONDITIONALLY APPROVED by the owner, 8.6/10, static pictures only (`FEEDBACK_5_KEYFRAMES_APPROVED.md`).
 Open points: between the two pictures there is no in-between drawing, so the reach will be a clean change of pose; in picture 2 the belt buckle is drawn a little differently; hand and dumbbells lie near the lower 20 percent, all text is at the top.
+
+## Opening "The Interrupted Rest", animated (2 Jan 2027)
+`../../final/short41_opening_v3.mp4`, 5.0 s, 150 frames, -14.5 LUFS, audio gate CLEARED. OWNER APPROVAL: PENDING.
+0 to 1.5 s sit, RUSHING YOUR REST?; 1.48 s headline ONLY 30s REST?; 1.70 s lean; 2.23 s grip with its own sound, held to 3.5 s; straight cut to the curl; biceps opens on "muscle", BURN and the not-equal sign on their words.
+One new drawing, `../art/lean.png` (prompt `i3.tsv`), first try. Codex stayed at 55 % of the 5-hour window by the meter.
+Headline 15 % smaller (142 to 121 px). Scene 58 px higher. `../plates.py`: bench ends, shoes, second dumbbell and floor come from the first picture in all three frames. Measured after taking out the slow push: 0 px movement of the bench and the second dumbbell.
+Poses change by hard steps on whole frames; no blend, warp, blur or shake. Push 4 % over 3.5 s.
+Curl picture: old drawing curl_m, lit again in code to match the bench scene; fibres drawn in code as in the version before.
+Sound: same voice take, music s41_next_set with a new quiet start without drums, own sounds gym_room and grip.
+Open points: three drawings, so the reach has two visible steps, the middle one stands for about half a second; the curl drawing is older and a little simpler than the bench scene; sound not judged by ear here.

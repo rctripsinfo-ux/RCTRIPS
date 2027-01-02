@@ -17,3 +17,11 @@ t=T(.95); f=900+1500*np.abs(np.sin(2*np.pi*1.15*t))+120*np.sin(2*np.pi*23*t); e=
 save('rewind',e*(.5*np.sin(2*np.pi*np.cumsum(f)/SR)*ch+1.6*band(R.standard_normal(len(t)),900,4200)*ch+.5*band(R.standard_normal(len(t)),200,700)))
 # panel stop: short paper-like clap with a low body
 t=T(.35); save('panel',1.2*np.sin(2*np.pi*110*t)*np.exp(-t*34)+2*band(R.standard_normal(len(t)),500,2600)*np.exp(-t*55))
+# empty gym, far away: low room tone, slow air, two distant plates
+t=T(9.0);n=R.standard_normal(len(t));x=band(n,50,160)*2.2+band(R.standard_normal(len(t)),220,900)*.5*(1+.3*np.sin(2*np.pi*.19*t))
+for at,v in((2.9,.5),(6.6,.35)):
+    k=int(at*SR);q=T(1.6);h=modes(q,[(520,.9,5),(1110,.6,6),(1740,.35,8)])*v;h=sum(np.pad(h,(int(d*SR),0))[:len(q)]*g for d,g in((0,1),(.05,.6),(.11,.45),(.19,.3)));x[k:k+len(q)]+=h*.10*np.std(x)*6
+save('gym_room',x*np.minimum(1,t/.3)*np.minimum(1,(9-t)/.5))
+# hand closing around a steel handle: short skin and knurl friction, then a small plate touch
+t=T(.42);g=band(R.standard_normal(len(t)),1200,5200)*np.exp(-((t-.055)/.035)**2)*2.2+band(R.standard_normal(len(t)),250,900)*np.exp(-((t-.10)/.03)**2)*2
+g+=np.where(t>.12,modes(np.maximum(t-.12,0),[(640,.5,20),(1290,.35,24),(2380,.2,34)])*.55,0);save('grip',g)

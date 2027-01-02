@@ -49,34 +49,15 @@ function row(y,s,W_,o={}){F(s,'A');const gap=s*.24,w=W_.map(q=>q[0]=='NEQ'?s*.62
 
 const neq=(x,y,s,t0,out)=>{if(T<t0||(out&&T>out))return;c.save();c.translate(x,y-s*.13);al(cl((T-t0)/.14),()=>{for(const[col,e]of[['#000',s*.10],[W,0]]){c.fillStyle=col;for(const d of[-.17,.17])c.fillRect(-s*.30-e/2,d*s-s*.065-e/2,s*.60+e,s*.13+e);c.save();c.rotate(.42);c.fillRect(-s*.06-e/2,-s*.44-e/2,s*.12+e,s*.88+e);c.restore()}});c.restore()};
 const two=(x,y,s,a,b,col)=>{F(s,'A');text(x,y,s,'A',[[a,col]],{left:1});text(x,y+s*1.13,s,'A',[[b,col]],{left:1})};
-// ================= OPENING, refined (owner, 2 Jan 2027): fixed camera, both halves share drawing scale, frame and way of the weights
-const fig=n=>{const i=IM[n];c.drawImage(i,-10,-10,i.width/2,i.height/2)};
-const Z=.80,X0=300,YA=32,YB=948,BM=886,BH=66; // band middle and half height
-const WAY=[[848,893],[888,760],[896,640],[891,560],[880,495],[860,420],[828,352]],STOP=.635;
-const SP=(()=>{const o=[],P=WAY;for(let i=0;i<P.length-1;i++){const a=P[Math.max(0,i-1)],b=P[i],d=P[i+1],e=P[Math.min(P.length-1,i+2)];for(let j=0;j<30;j++){const t=j/30,f=u=>.5*(2*b[u]+(d[u]-a[u])*t+(2*a[u]-5*b[u]+4*d[u]-e[u])*t*t+(3*b[u]-a[u]-3*d[u]+e[u])*t*t*t);o.push([f(0),f(1)])}}o.push(P[P.length-1]);return o})();
-/** the way: grey dots = intended range, solid line = done so far (u), ring = end of the repetition. miss 0..1 lights the part that was not reached */
-function way(u,col,miss=0){const L=SP.length-1,k=Math.round(u*L),e=SP[L],n=15;for(let i=0;i<n;i++){const q=i/(n-1)*.90,p=SP[Math.round(q*L)],r=q>STOP+.02?cl(miss*6-(q-STOP)/.265*5):0;if(q<u)continue;c.fillStyle=r>0?R:'#6b7280';c.beginPath();c.arc(...p,r>0?8.5:6.5,0,7);c.fill()}
- if(k>0){c.strokeStyle=col;c.lineWidth=15;c.lineCap=c.lineJoin='round';c.beginPath();for(let i=0;i<=k;i++)c[i?'lineTo':'moveTo'](...SP[i]);c.stroke()}
- const full=u>=.995,lit=cl(miss*6-5);c.lineWidth=10;c.strokeStyle=full?col:lit>0?R:'#6b7280';c.beginPath();c.arc(...e,24*(1+.22*Math.sin(Math.PI*cl((miss-.83)/.17))),0,7);if(full){c.fillStyle=col;c.fill()}c.stroke();
- if(!full){const p=SP[k];c.fillStyle='#000';c.beginPath();c.arc(...p,20,0,7);c.fill();c.fillStyle=W;c.beginPath();c.arc(...p,14,0,7);c.fill()}}
-const half=(y0,y1,Y,fn)=>{c.save();c.beginPath();c.rect(0,y0,1080,y1-y0);c.clip();c.translate(X0,Y);c.scale(Z,Z);fn();c.restore()};
-
-// ---------------- times (spoken words)
-const t30=A(1,'30')-.06,tb=A(1,'between')-.20,ts=A(1,'sets'),t2=A(2)-.14,mu=A(2,'muscle')-.02,bu=A(2,'burn')-.08,no=A(2,"doesn't")-.06,gr=A(2,'building')-.08,t3=A(3)-.10;
-const fa=(a,b)=>ss(a,.16)*(b?1-ss(b,.16):1);
-const poster=()=>{ // upper set: one whole repetition, down and up again. lower set: same start, stops at the hard point
- const u=kv([[.08,1],[.56,0],[.68,0],[1.34,1]]),nA=u<.22?'curl_a':u<.78?'curl_m':'curl_b',s0=tb+.18,w=STOP*(1-Math.pow(1-cl((T-s0)/.72),2.2)),nB=w<.16?'tired':w<.50?'curl_m':'strain',miss=cl((T-s0-.66)/.36);
- half(0,BM,YA,()=>{fig(nA);way(u,G)});half(BM,1920,YB,()=>{fig(nB);way(w,W,miss)});
- const g=c.createLinearGradient(0,1722,0,1850);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'#000');c.fillStyle=g;c.fillRect(0,1722,1080,200);
- const em=eio(cl((T-t30)/.22))*(1-eio(cl((T-tb-.02)/.26))),h=BH+24*em,ar=eo(cl((T-tb-.02)/.22));
- c.fillStyle=Y;c.fillRect(0,BM-h,1080,2*h);if(ar>0){c.beginPath();c.moveTo(112,BM+h-1);c.lineTo(216,BM+h-1);c.lineTo(164,BM+h+50*ar);c.fill()}
- const s=118+36*em;text(56,BM+s*.115,s,'A',[['30s REST','#000']],{left:1});F(40,'M');c.fillStyle='#000';c.textBaseline='middle';const ew=c.measureText('EXAMPLE').width;c.fillText('EXAMPLE',1024-ew,BM+3);
- al(fa(-1,tb-.10),()=>two(56,196,150,'FIRST','SET',W));al(fa(tb+.10),()=>two(56,1100,150,'NEXT','SET',W));
- sfx('iron',1.18,.16);sfx('hit_low',t30+.04,.42);sfx('es_click',tb+.12,.30);sfx('iron',s0+.62,.26)};
-// 2 the same stuck repetition from near: the skin over the biceps opens and shows the fibres. Full colour, no glow
-const near=()=>{const z=3.05,x=455-318*z,y=1085-452*z,q=eio(cl((T-mu)/.62));c.save();c.translate(x,y);c.scale(z,z);fig('strain');if(q>0){const a=[330,396],b=[300,504],L=Math.hypot(b[0]-a[0],b[1]-a[1]);c.save();c.translate(...a);c.rotate(Math.atan2(b[1]-a[1],b[0]-a[0]));c.beginPath();c.rect(-20,-120,20+L*q,240);c.clip();c.rotate(-Math.atan2(b[1]-a[1],b[0]-a[0]));c.translate(-a[0],-a[1]);c.drawImage(IM.bic,255,395,125,115);c.restore()}c.restore();
- const g=c.createLinearGradient(0,400,0,590);g.addColorStop(0,'#000');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,1080,590);
- row(262,205,[['BURN',R,bu],['NEQ',W,no],['GROWTH',Y,gr]]);sfx('es_click',no+.02,.45)};
-S(0,t2,poster);
-S(t2,t3,()=>{const g=eio(cl((T-t2)/.40)),h=1090*g,b=BH*(1-.55*g);if(g<1)poster();c.save();c.beginPath();c.rect(0,BM-h,1080,2*h);c.clip();c.fillStyle='#000';c.fillRect(0,0,1080,1920);near();c.restore();if(g<1){c.fillStyle=Y;c.fillRect(0,BM-h-b,1080,b);c.fillRect(0,BM+h,1080,b)}sfx('es_swish',t2,.22)});
+// ================= OPENING 4 "THE INTERRUPTED REST": three complete drawings in one fixed scene, shown one after another, never mixed
+const t30=A(1,'30')-.04,tl=A(1,'seconds')-.10,tg=A(1,'between')-.14,t2=A(2)-.12,mu=A(2,'muscle'),bu=A(2,'burn')-.06,no=A(2,"doesn't")-.06,gr=A(2,'building')-.08,t3=A(3)-.10;
+/** headline, two lines in a fixed place; the first one stands from frame one, later ones come in with a short fade and 10 px rise */
+const HL=(a,ca,b,cb,t0)=>{const q=t0<0?1:eo(cl((T-t0)/.14));al(q,()=>{text(70,140+10*(1-q),121,'A',[[a,ca]],{left:1});text(70,270+10*(1-q),121,'A',[[b,cb]],{left:1})})};
+S(0,t2,()=>{const n=T<tl?'p_sit':T<tg?'p_lean':'p_reach',z=1+.04*sm(T/t2)*.5+.04*.5*T/t2;c.save();c.translate(540,760);c.scale(z,z);c.translate(-540,-760);c.drawImage(IM[n],65,-34,950,1689);c.restore();
+ if(T<t30)HL('RUSHING',W,'YOUR REST?',Y,-1);else HL('ONLY',W,'30s REST?',Y,t30);sfx('grip',tg+.02,.75)});
+// next sentence: straight cut to the curl, same light; the muscle opens only on the word
+S(t2,t3,()=>{const z=1.54+.02*cl((T-t2)/(t3-t2)),q=eio(cl((T-mu)/.55));c.save();c.translate(540,940);c.scale(z,z);c.translate(-527,-400);c.drawImage(IM.curl_lit,-10,-10,IM.curl_lit.width/2,IM.curl_lit.height/2);
+ if(q>0){const a=[348,398],b=[312,520],L=Math.hypot(b[0]-a[0],b[1]-a[1]),r=Math.atan2(b[1]-a[1],b[0]-a[0]);c.save();c.translate(...a);c.rotate(r);c.beginPath();c.rect(-20,-120,20+L*q,240);c.clip();c.rotate(-r);c.translate(-a[0],-a[1]);c.drawImage(IM.bic_m,270,395,120,135);c.restore()}c.restore();
+ const g=c.createLinearGradient(0,1480,0,1800);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'#000');c.fillStyle=g;c.fillRect(0,1480,1080,440);
+ if(T>=bu)al(eo(cl((T-bu)/.14)),()=>text(70,140,121,'A',[['BURN',R]],{left:1}));F(121,'A');neq(70+c.measureText('BURN').width+62,140,121,no);if(T>=gr)al(eo(cl((T-gr)/.14)),()=>text(70,270,121,'A',[['GROWTH',Y]],{left:1}));sfx('iron',t2+.03,.16)});
 function render(t){T=t;c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.shadowBlur=0;c.filter='none';c.fillStyle='#000';c.fillRect(0,0,1080,1920);for(const s of SC)if(T>=s.a&&T<s.b){c.save();s.fn();c.restore()}}

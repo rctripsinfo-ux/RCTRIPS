@@ -18,8 +18,8 @@ def drums(b0,bars,k,s,h,v=1):
             if s[i]=='x': n(9,38,b0+b*4+i*.25,.2,90*v)
             if h[i]=='x': n(9,42,b0+b*4+i*.25,.1,(58 if i%4==0 else 44)*v)
 Dm=(50,53,57);Bb=(46,50,53);Gm=(43,46,50);A_=(45,49,52);D_=(50,54,57);G_=(43,47,50);Bm=(47,50,54);A2=(45,49,52)
-# 1-2: quiet tension under the poster, one accent when the yellow band opens (about beat 3.4)
-n(5,45,0,1,84);n(1,38,0,3.2,84);n(1,37,4,3.6,84);[n(3,p,0,7.6,56+i*4) for i,p in enumerate((50,57,62))];ost(0,8,38,Dm,50);n(5,45,3.4,.8,92)
+# 1-2: low tension under the bench scene, strings and bass only, no drums and no hits
+n(1,38,0,3.8,78);n(1,37,4,3.8,80);[n(3,p,0,7.7,58+i*4) for i,p in enumerate((50,57,62))];ost(0,4,38,Dm,44);ost(4,4,38,Dm,52)
 # 3-4: explanation, groove in
 for b0,t,r in((8,Dm,38),(12,Bb,34)): ost(b0,4,r,t,64);bass(b0,4,r);[n(4,x-12 if x>50 else x,b0+i*.5,.3,70 if i%2 else 84) for i in range(8) for x in(t[0],t[0]+7)]
 drums(8,2,'x.....x...x.....','....x.......x...','x.x.x.x.x.x.x.x.');n(5,45,8,1,110);n(9,49,8,1,62)

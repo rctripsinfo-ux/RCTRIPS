@@ -21,5 +21,6 @@ m=load(M);m=np.tile(m,int(np.ceil(N/len(m))))[:N];m=m/np.sqrt((m**2).mean())
 # the music steps back while somebody speaks (about -21 dB under the voice) and comes up a little in the pauses
 w=int(.05*SR);e=np.sqrt(np.convolve(v**2,np.ones(w)/w,'same'));g=np.where(e>.02,.018,.030);k=int(.30*SR);g=np.convolve(np.pad(g,k,'edge'),np.hanning(2*k+1)/np.hanning(2*k+1).sum(),'valid')[:N];m=m*g
 f=int(.5*SR);m[:f]*=np.linspace(0,1,f);m[-f:]*=np.linspace(1,0,f)
-o=v+s+m
+r=load('../sfx/own/gym_room.wav');r=np.tile(r,int(np.ceil(N/len(r))))[:N];r=r/np.sqrt((r**2).mean())*.010;f=int(.25*SR);r[int(3.5*SR):]*=.35 # quiet gym air, own sound; lower after the bench scene
+o=v+s+m+r
 w=wave.open('mix.wav','w');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((np.clip(o,-1,1)*32767).astype(np.int16).tobytes());w.close();print(dur,np.abs(v).max(),np.abs(s).max(),len(m)/SR)
