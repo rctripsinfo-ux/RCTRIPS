@@ -10,7 +10,7 @@
 | Editable project | `../cut.py`, `../scenes.js`, `../lib.js`, `../page.html`, `../render.js` |
 | Demo | `../../final/short40_demo.mp4`, 2 Jan 2027, owner: 8.7/10, conditionally approved with corrections |
 | Final video | `../../final/short40_upload.mp4` (1080x1920, 30 fps, 32.3 s) |
-| Cover | `../cover.png`, also the last 3 frames |
+| Cover | `../cover_owner.png`, supplied by the owner on 2 Jan 2027, last 3 frames (our own `../cover.png` is kept, not used) |
 | Screen capture | `process_capture.mp4`, automated capture of the real files and engine |
 
 ## Report so far

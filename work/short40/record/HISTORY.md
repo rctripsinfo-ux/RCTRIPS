@@ -69,4 +69,25 @@ eb1c516  2027-01-02 11:33:40 +0000  short40 Push-Up Staircase: drawings, stairca
  work/short40/voice.wav                                    | Bin 0 -> 2786270 bytes
  work/short40/words.json                                   |   1 +
  57 files changed, 565 insertions(+), 14 deletions(-)
+
+a3cf126  2027-01-02 11:53:18 +0000  short40 Push-Up Staircase: full video after the demo corrections, cover, records
+
+ work/final/short40_upload.mp4             | Bin 0 -> 10547835 bytes
+ work/short40/cover.js                     |   2 +
+ work/short40/cover.png                    | Bin 0 -> 527647 bytes
+ work/short40/cues.json                    |   2 +-
+ work/short40/join.sh                      |   6 +-
+ work/short40/map.js                       |   2 +-
+ work/short40/mix.wav                      | Bin 3032670 -> 3138270 bytes
+ work/short40/page.html                    |   2 +-
+ work/short40/place.py                     |   2 +-
+ work/short40/record/BRIEF_AND_FEEDBACK.md | 119 ++++++++++++++++++++++++++++++++++++++++
+ work/short40/record/HISTORY.md            |  61 ++++++++++++++++++++
+ work/short40/record/MANIFEST.csv          | 118 ++++++++++++++++++++-------------------
+ work/short40/record/RECORD.md             |  21 ++++++-
+ work/short40/record/process_capture.mp4   | Bin 0 -> 4997976 bytes
+ work/short40/scenes.js                    | 117 +++++++++++++++++++++++----------------
+ work/short40/voice.wav                    | Bin 2786270 -> 2883290 bytes
+ work/short40/words.json                   |   2 +-
+ 17 files changed, 340 insertions(+), 114 deletions(-)
 ```

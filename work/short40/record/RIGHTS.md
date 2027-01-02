@@ -7,3 +7,4 @@
 | Sounds es_* | earshot | MIT |
 | Surfaces, staircase, animation | own code written with an AI assistant | own work |
 Disclosure: cartoon picture and background music do not require the YouTube box according to the page read on 2 Jan 2027; the prebuilt AI voice is not mentioned there, owner decides.
+Cover `cover_owner.png`: supplied by the owner, looks AI-made; owner to confirm which tool made it.
