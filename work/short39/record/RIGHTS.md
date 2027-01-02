@@ -1,0 +1,13 @@
+# Rights and AI use, Short 39
+| Asset | Made with | Rights known? |
+|---|---|---|
+| Drawings | AI: GPT image tool through Codex, from own prompts and own character H | Provider terms apply; check the current terms of the account |
+| Coach voice, second voice | AI: Gemini TTS, prebuilt voices Fenrir and Puck (not a clone of a real person) | Provider terms apply; check the current terms |
+| Music `music/hyper_lillian_thorn.mp3` | Existing track, source and licence NOT documented | **OPEN: no proof of a licence in the project** |
+| `es_*` sounds | Generated with earshot (MIT) | Yes |
+| `car_door`| Synthesized by our own code | Yes |
+| `click_soft, pop, pop_soft, slap, swish, whoosh_*` | Reel Engine library, source not documented | **OPEN** |
+| Cover | Supplied by the owner | Owner to confirm how it was made |
+| Animation, layout, mix | Own code, written with an AI assistant | Yes |
+
+AI disclosure on YouTube: the picture is clearly a cartoon, and the help page (read 2 Jan 2027, support.google.com/youtube/answer/14328491) says non-realistic AI content does not need it. AI voices from a prebuilt voice are not mentioned there, so the owner decides; the page says disclosing alone does not reduce reach or earnings.
