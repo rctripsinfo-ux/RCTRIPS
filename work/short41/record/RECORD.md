@@ -50,3 +50,6 @@ Drawings: the light outline is replaced by a 1 px dark edge, no dimming. Muscle:
 The arm drawings of short37 were tried for this and left out: the two pictures do not fit each other.
 Self-check without sound, by the maker, not by test viewers.
 Open points: three drawings per repetition, so the arm moves in steps while the marker glides; for about 0.3 s the lower H shows the calm face of curl_m between two strained faces; the figures are smaller than in the keyframe because the whole way of the weights must be visible.
+
+## Refined opening rejected by the owner (2 Jan 2027): "first frame ... very boring"
+Three new first frames as stills, `../hooks/A.png` (same weight, giant dumbbell, a visual exaggeration), `B.png` (low camera, fist and dumbbell in front), `C.png` (burning biceps). Three new drawings, prompts in `../art/h1.tsv`, Codex 52 % to 53 % of the 5-hour window. Drawings so far: 10. OWNER CHOICE: PENDING. Nothing animated yet.
