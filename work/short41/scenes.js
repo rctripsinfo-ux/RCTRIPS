@@ -1,4 +1,4 @@
-// SHORT 41 "The 30-Second Rest Myth". Own drawings, stopwatch and indicator drawn in code, one narrator. Kit from short40.
+// SHORT 41 "The 30-Second Rest Myth". "The Set That Failed" (redirection of 2 Jan 2027). Own drawings; panels, labels, muscle masks in code, one narrator. Kit from short40.
 const cln=s=>s.toLowerCase().replace(/[^a-z0-9'-]/g,'');
 function A(n,w,k=1){const l=LINES[n-1];if(!w)return l[0][1];for(const q of l)if(cln(q[0])==w&&--k==0)return q[1];throw Error('no word '+n+' '+w)}
 const E=n=>{const l=LINES[n-1];return l[l.length-1][1]},SC=[],S=(a,b,fn,tr)=>SC.push({a,b,fn,tr:tr||'cut'});
@@ -43,72 +43,67 @@ const INK='#07080b';
 const shade=(x0,y0,x1,y1,...C)=>{const g=c.createLinearGradient(x0,y0,x1,y1);C.forEach((q,i)=>g.addColorStop(i/(C.length-1),q));return g};
 const quad=(P,f,lw=5)=>{c.beginPath();P.forEach((q,i)=>c[i?'lineTo':'moveTo'](...q));c.closePath();c.fillStyle=f;c.fill();if(lw){c.strokeStyle=INK;c.lineWidth=lw;c.lineJoin='round';c.stroke()}};
 const soft=(x0,x1,y,h)=>{c.save();c.translate((x0+x1)/2,y);c.scale((x1-x0)/2,h);const g=c.createRadialGradient(0,0,.1,0,0,1);g.addColorStop(0,'rgba(0,0,0,.9)');g.addColorStop(.7,'rgba(0,0,0,.6)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.beginPath();c.arc(0,0,1,0,7);c.fill();c.restore()};
-// ================= OBJECTS of this Short, drawn in code
-const mmss=s=>{s=Math.floor(s+1e-6);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
-/** the stopwatch, main object. s = seconds shown, mark = second where a flag sits, col = colour of the run arc */
-function watch(x,y,r,s,o={}){const col=o.col||Y;c.save();c.translate(x,y);c.scale(r/100,r/100);if(o.rot)c.rotate(o.rot);
- // crown, side buttons, body
- for(const a of[-.72,.72]){c.save();c.rotate(a);c.fillStyle=shade(-9,0,9,0,'#5d636e','#dfe4ec','#555b66');c.strokeStyle=INK;c.lineWidth=2;rr(-9,-118,18,20,3);c.fill();c.stroke();c.restore()}
- c.fillStyle=shade(-9,0,9,0,'#6d737e','#eef1f6','#5b616c');c.strokeStyle=INK;c.lineWidth=2.2;c.fillRect(-7,-118,14,24);c.strokeRect(-7,-118,14,24);const pd=o.press||0;rr(-17,-134+pd*6,34,18,5);c.fill();c.stroke();c.lineWidth=1.4;for(let i=-11;i<=11;i+=5.5){c.beginPath();c.moveTo(i,-132+pd*6);c.lineTo(i,-119+pd*6);c.stroke()}
- c.fillStyle=shade(-90,-90,90,90,'#f4f6fa','#8a919d','#3f444e','#a9b0bb');c.beginPath();c.arc(0,0,103,0,7);c.fill();c.strokeStyle=INK;c.lineWidth=2.6;c.stroke();
- c.fillStyle='#14161b';c.beginPath();c.arc(0,0,91,0,7);c.fill();c.stroke();const g=c.createRadialGradient(0,-20,10,0,0,91);g.addColorStop(0,'#262a33');g.addColorStop(1,'#0c0d11');c.fillStyle=g;c.beginPath();c.arc(0,0,89,0,7);c.fill();
- // one turn = 60 s (or o.full)
- const turn=o.full||60,an=-1.5708+6.2832*(s/turn);
- c.lineCap='butt';c.strokeStyle='#2f343e';c.lineWidth=9;c.beginPath();c.arc(0,0,78,0,7);c.stroke();
- const q=s/turn;if(q>0){c.save();c.shadowColor=col;c.shadowBlur=14;c.strokeStyle=col;c.beginPath();c.arc(0,0,78,-1.5708,-1.5708+6.2832*Math.min(1,q));c.stroke();c.restore()}
- for(let i=0;i<60;i++){const b=i%5==0;c.save();c.rotate(i*Math.PI/30);c.fillStyle=b?'#fff':'#8f96a3';c.fillRect(b?-1:-.5,-70,b?2:1,b?8:5);c.restore()}
- if(o.mark){c.save();c.rotate(6.2832*o.mark/turn);c.fillStyle=o.mcol||R;c.strokeStyle=INK;c.lineWidth=1;c.beginPath();c.moveTo(0,-71);c.lineTo(-6,-60);c.lineTo(6,-60);c.closePath();c.fill();c.stroke();c.restore()}
- // hand runs outside the window
- c.save();c.rotate(an+1.5708);c.fillStyle=o.hcol||'#fff';c.strokeStyle=INK;c.lineWidth=.9;c.beginPath();c.moveTo(-1.8,-31);c.lineTo(1.8,-31);c.lineTo(.8,-84);c.lineTo(-.8,-84);c.closePath();c.fill();c.stroke();c.restore();
- // digital window
- rr(-52,-25,104,50,8);c.fillStyle='#050608';c.fill();c.strokeStyle='#4c525e';c.lineWidth=1.8;c.stroke();c.save();c.shadowColor=o.dcol||W;c.shadowBlur=3;F(42,'A');c.fillStyle=o.dcol||W;c.textBaseline='middle';const t=mmss(o.show??s),cw=20.5,ww=[cw,cw,11,cw,cw];let X=-ww.reduce((a,b)=>a+b)/2;[...t].forEach((ch,i)=>{c.fillText(ch,X+ww[i]/2-c.measureText(ch).width/2,ch==':'?2.5:5.5);X+=ww[i]});c.restore();
- // glass
- c.save();c.beginPath();c.arc(0,0,88,0,7);c.clip();c.globalAlpha*=.10;c.fillStyle='#fff';c.beginPath();c.arc(0,0,88,3.5,5.0);c.arc(-26,30,104,4.9,3.9,true);c.fill();c.restore();c.restore()}
-/** conceptual recovery indicator: no numbers, only "more" or "less". v 0..1, goal = right end */
-function recov(x,y,w,h,v,col,o={}){c.save();c.translate(x,y);rr(0,0,w,h,h/2);c.fillStyle='#15181e';c.fill();c.save();c.clip();const X=w*v;c.fillStyle=shade(0,0,0,h,'#fff',col,col);c.globalAlpha*=.96;c.fillRect(0,0,X,h);c.fillStyle='rgba(0,0,0,.22)';for(let i=-2;i<w/36+2;i++){const u=i*36+((o.run?T*46:0)%36);if(u<X){c.beginPath();c.moveTo(u,h);c.lineTo(u+20,0);c.lineTo(u+32,0);c.lineTo(u+12,h);c.fill()}}c.fillStyle='#000';c.fillRect(X,0,w-X,h);c.fillStyle='#15181e';c.fillRect(X,0,w-X,h);if(o.miss){const a=.45+.35*Math.sin(T*9);c.globalAlpha=a;c.fillStyle=R;for(let u=X+14;u<w;u+=40){c.beginPath();c.moveTo(u,h);c.lineTo(u+18,0);c.lineTo(u+28,0);c.lineTo(u+10,h);c.fill()}}c.restore();rr(0,0,w,h,h/2);c.strokeStyle=o.edge||'#e9edf3';c.lineWidth=7;c.stroke();if(v>0&&v<.995){c.strokeStyle='#fff';c.lineWidth=8;c.beginPath();c.moveTo(X,-10);c.lineTo(X,h+10);c.stroke()}c.restore()}
-/** dim floor under seated or standing H */
-const pad=(x,y,rx,ry)=>{c.save();c.translate(x,y);c.scale(rx,ry);const g=c.createRadialGradient(0,0,.05,0,0,1);g.addColorStop(0,'rgba(122,132,152,.60)');g.addColorStop(.55,'rgba(70,77,92,.35)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.beginPath();c.arc(0,0,1,0,7);c.fill();c.restore()};
-/** complete drawing placed with its frame origin at world 0,0 (all curl drawings share one frame) */
-const fig=n=>c.drawImage(IM[n],-10,-10);
-const CURL=['curl_a','curl_m','curl_b'];
-// biceps of the near arm, traced on each drawing
-const BI=[[[334,436],[376,408],[384,452],[378,505],[352,556],[326,548],[312,492]],[[322,438],[364,410],[371,455],[356,508],[330,512],[302,508],[302,470]],[[256,438],[287,425],[314,421],[309,449],[297,472],[257,483],[249,462]]];
-const blob=P=>{c.beginPath();const n=P.length,m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];c.moveTo(...m(P[n-1],P[0]));for(let i=0;i<n;i++)c.quadraticCurveTo(...P[i],...m(P[i],P[(i+1)%n]));c.closePath()};
-function biceps(k,a){const P=BI[k];al(a,()=>{c.save();blob(P);c.clip();c.globalCompositeOperation='color';c.fillStyle=CY;c.fillRect(100,300,400,400);c.globalCompositeOperation='screen';c.globalAlpha*=.14;c.fillRect(100,300,400,400);c.globalAlpha/=.14;c.globalCompositeOperation='source-over';const top=[(P[0][0]+P[1][0])/2,(P[0][1]+P[1][1])/2],bot=[(P[4][0]+P[5][0])/2,(P[4][1]+P[5][1])/2],d=[bot[0]-top[0],bot[1]-top[1]],N=Math.hypot(...d),u=[-d[1]/N,d[0]/N];c.strokeStyle='rgba(225,250,255,.55)';c.lineWidth=1.6;for(let i=-5;i<=5;i++){c.beginPath();c.moveTo(top[0]+u[0]*i*4,top[1]+u[1]*i*4);c.quadraticCurveTo((top[0]+bot[0])/2+u[0]*i*11,(top[1]+bot[1])/2+u[1]*i*11,bot[0]+u[0]*i*4,bot[1]+u[1]*i*4);c.stroke()}c.restore();c.save();blob(P);c.shadowColor=CY;c.shadowBlur=22;c.strokeStyle=CY;c.lineWidth=3.4;c.stroke();c.restore()})}
-/** heat: glow and rising wisps, a layer of its own, never touches the drawing */
-function heat(x,y,a){if(a<=0)return;al(a,()=>{c.globalCompositeOperation='screen';const r=150*(1+.05*Math.sin(T*7)),g=c.createRadialGradient(x,y,10,x,y,r);g.addColorStop(0,'rgba(255,52,52,.72)');g.addColorStop(.5,'rgba(255,60,30,.36)');g.addColorStop(1,'rgba(255,40,20,0)');c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);c.lineCap='round';for(let i=0;i<9;i++){const p=(T*.75+i*.37)%1,X=x-78+((i*67)%150),Y0=y+70-p*210;c.strokeStyle='rgba(255,96,52,'+(.95*Math.sin(p*3.1416))+')';c.lineWidth=5-3*p;c.beginPath();for(let j=0;j<=8;j++){const yy=Y0-j*8,xx=X+Math.sin(j*.7+T*6+i)*6;c[j?'lineTo':'moveTo'](xx,yy)}c.stroke()}})}
 /** the not-equal sign, drawn so it exists in the same weight as the type */
 const neq=(x,y,s,t0,out)=>{if(T<t0||(out&&T>out))return;const q=back(cl((T-t0)/.2));c.save();c.translate(x,y);c.scale(2.2-1.2*q,2.2-1.2*q);al(cl((T-t0)/.08),()=>{for(const[col,e]of[['#000',s*.10],[W,0]]){c.fillStyle=col;for(const d of[-.17,.17])c.fillRect(-s*.30-e/2,d*s-s*.065-e/2,s*.60+e,s*.13+e);c.save();c.rotate(.42);c.fillRect(-s*.06-e/2,-s*.44-e/2,s*.12+e,s*.88+e);c.restore()}});c.restore()};
-const shake=(t0,a=16)=>{const u=T-t0;if(u<0||u>.35)return;const k=a*(1-u/.35);c.translate(Math.sin(u*95)*k,Math.cos(u*80)*k)};
-
-// ---------------- times (spoken words)
-const c30=A(1,'30')+.02,tH=A(1,'seconds')+.16,t2=A(2)-.08,pu=E(2)-.06,t3=A(3)-.10,al30=A(3,'next')+.02,t3b=A(3,'set')+.12,t4=A(4)-.12,t5=A(5)-.10,t6=A(5,'take')-.14;
-
 /** words of one line in fixed places; each one rises out of its mask when it is spoken: W=[[word,colour,t],...]; NEQ = drawn sign */
 function row(y,s,W_,o={}){F(s,'A');const gap=s*.24,w=W_.map(q=>q[0]=='NEQ'?s*.62:txtW([[q[0],q[1]]],s,'A')),tot=w.reduce((a,b)=>a+b)+gap*(w.length-1),mx=o.max||990;if(tot>mx)return row(y,s*mx/tot,W_,o);let x=o.x??(540-tot/2);W_.forEach((q,i)=>{if(q[0]=='NEQ')neq(x+w[i]/2,y,s,q[2],o.out);else kt(x,y,s,q[0],q[1],q[2],{a:'l',out:o.out});x+=w[i]+gap})}
 
-// 1 STOPWATCH 27..30, then hard cut: low view of H gripping the dumbbells
-const line1=()=>row(180,170,[['ONLY',W,A(1,'just')-.10],['30 SECONDS?',Y,c30-.08]]);
-S(0,tH,()=>{const tk_=[0,.50,1.0,c30],k=tk_.filter(a=>T>=a-.001).length-1,s=27+k,hs=k?s-1+back(cl((T-tk_[k])/.12)):s;c.save();shake(c30,12);const z=kv([[0,2.0],[c30-.15,1.06],[tH,1.02]]);c.translate(540,1050);c.scale(z,z);watch(0,0,490,hs,{show:s,mark:30,col:s>=30?R:Y,dcol:s>=30?R:W});c.restore();for(const t of[.50,1.0,c30])sfx('es_tick',t,t==c30?.9:.65);line1()});
-const shot1b=()=>{c.save();shake(tH,18);cam3([[tH,2.5,330,1270,540,960],[tH+.45,1.20,470,836,540,1195],[t2+.3,1.17,470,836,540,1180]]);fig('prep');c.restore();topdark(215,262);line1()};
-// 2 BURN is not GROWTH: curl from complete drawings; anatomy and heat are their own layers
-const bu=A(2,'burn')-.08,no=A(2,"doesn't")-.06,gr=A(2,'building')-.08;
-const shot2=()=>{const t0=A(2,'muscle'),K=[[0,0],[t0,1],[t0+.15,2],[no+.55,1],[no+.85,0],[gr+.10,1],[gr+.25,2]],p=at(K,FR());c.save();const q=Math.pow(cl((T-pu)/.34),2.4),z=1.8*Math.pow(4.4,q);c.translate(lp(540,540,q),lp(960,960,q));c.scale(z,z);c.translate(-lp(462,288,q),-lp(400,450,q));
- fig(CURL[p]);const P=BI[p],cx=P.reduce((a,b)=>a+b[0],0)/P.length,cy=P.reduce((a,b)=>a+b[1],0)/P.length;heat(cx,cy,pr(bu,.35)*(.75+.25*Math.sin(T*8)));biceps(p,pr(t0-.05,.25)*(p==0?.75:1));c.restore();if(q<.02)topdark(240,320);
- if(T<pu+.16)row(180,190,[['BURN',R,bu],['NEQ',W,no],['GROWTH',Y,gr]],{out:pu});sfx('es_swish',t0,.18);sfx('es_rise',bu,.14);sfx('es_click',no,.6)};
-S(tH,t2,()=>{shot1b();sfx('es_impact',tH,.55);const q=Math.pow(cl((T-t2+.34)/.34),2);if(q>0){const r=q*1250;c.save();c.beginPath();c.arc(540,1050,r,0,7);c.clip();c.fillStyle='#000';c.fillRect(0,0,1080,1920);shot2();c.restore();const w=40+60*q;for(const[d,col,l]of[[0,INK,w+14],[0,'#c9ced8',w],[w*.28,'#767d89',w*.3],[-w*.42,Y,10]]){c.strokeStyle=col;c.lineWidth=l;c.beginPath();c.arc(540,1050,Math.max(.1,r+d),0,7);c.stroke()}sfx('es_swish',t2-.32,.35)}});
-S(t2,t3,()=>shot2());
-// 3 RECOVERY, cut short: H on the bench, the clock runs to 30, the alarm ends the break
-const bar0=.0,barS=.42;
-S(t3,t3b,()=>{const s=30*cl((T-t3-.12)/(al30-t3-.12)),on=T>=al30;c.save();if(on)c.translate(5*Math.sin(T*90),0);pad(430,1772,560,95);c.save();c.translate(0,452);c.scale(.92,.92);fig('seat');c.restore();c.restore();
- c.save();c.translate(745,425);if(on){const a=.06*Math.sin(T*75);c.rotate(a)}watch(0,0,272,s,{mark:30,col:on?R:CY,dcol:on?R:W});c.restore();if(on)for(let i=0;i<2;i++){const u=((T-al30)*2.6+i*.5)%1;al(1-u,()=>{c.strokeStyle=R;c.lineWidth=10;c.beginPath();c.arc(745,425,292+u*110,0,7);c.stroke()})}
- kt(580,775,112,'RECOVERY',on?R:CY,t3+.05,{a:'l'});recov(575,850,450,64,barS*Math.pow(s/30,.8),on?R:CY,{run:!on});for(let i=1;i<4;i++)sfx('es_tick',t3+.12+i*.27,.4);sfx('es_error',al30,.30)});
-S(t3b,t4,()=>{const nf=A(3,"haven't")-.10,re=A(3,'recover')-.10,en=A(3,'enough')-.05,k=sm((T-nf+.08)/.2);c.save();shake(t3b,12);cam3([[t3b,1.30,470,836,540,1000],[nf-.45,1.20,470,836,540,960],[nf-.05,1.24,500,420,540,1100],[en+.35,1.24,500,420,540,1100],[re,1.55,520,330,540,1085],[t4,1.60,520,330,540,1095]]);fig('prep');c.restore();
- if(k>0){al(k,()=>{topdark(600,640)});row(165,215,[['NOT',Y,nf],['FULLY',Y,nf+.10]]);row(395,215,[['RECOVERED',Y,re-.45]]);al(k,()=>recov(70,545,940,78,barS,R,{miss:T>en}))}sfx('es_impact',t3b,.32);sfx('es_thud',nf+.02,.22)});
-// 5 THE BETTER BREAK: the clock gets its time, the indicator gets full
-{const n9=A(5,'90')-.08,s9=A(5,'seconds')+.05,to=A(5,'two')-.06,m2=A(5,'minutes')+.05;
-S(t5,t6,()=>{const s=kv([[t5+.15,0],[s9-.1,90],[to,90],[m2+.15,120]]),v=kv([[t5+.15,.0],[s9-.1,.78],[to,.82],[m2+.3,1]]),q=eo(cl((T-t5)/.35)),z=1+.03*ss(t5,t6-t5);c.save();c.translate(540,900);c.scale(z,z);c.translate(-540,-900);
- pad(540,1862,470,62);c.save();c.translate(292,1160);c.scale(.5,.5);fig('seat');c.restore();
- c.save();c.translate(540,872-(1-q)*1000);watch(0,0,312,s,{full:120,mark:90,mcol:G,col:G,dcol:s>=89.9?G:W});c.restore();al(q,()=>recov(150,1222,780,54,v,G,{run:v<.995}));if(v>.995)tick(930,1249,46,m2+.3);c.restore();
- row(178,215,[['90–120',G,n9]],{max:900});row(355,140,[['SEC',W,s9-.25],['REST',W,s9-.10]]);for(let t=t5+.35;t<m2;t+=.5)sfx('es_tick',t,.28);sfx('es_chime',m2+.3,.30)})}
+// ================= OBJECTS of this Short
+/** complete drawing, world = pixels of the drawing (stored at 2x) */
+const fig=(n,g=0)=>{const i=IM[n];if(g>0)c.filter=`grayscale(${g}) brightness(${1-.12*g})`;c.drawImage(i,-10,-10,i.width/2,i.height/2);c.filter='none'};
+const pad=(x,y,rx,ry)=>{c.save();c.translate(x,y);c.scale(rx,ry);const g=c.createRadialGradient(0,0,.05,0,0,1);g.addColorStop(0,'rgba(122,132,152,.60)');g.addColorStop(.55,'rgba(70,77,92,.35)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.beginPath();c.arc(0,0,1,0,7);c.fill();c.restore()};
+const shake=(t0,a=16)=>{const u=T-t0;if(u<0||u>.35)return;const k=a*(1-u/.35);c.translate(Math.sin(u*95)*k,Math.cos(u*80)*k)};
+/** biceps of the near arm, traced along the ink lines of each single drawing. p outline, ax muscle direction */
+const BI={curl_a:{p:[[322,441],[340,427],[358,417],[375,408],[381,425],[383,452],[380,478],[373,505],[362,532],[350,553],[334,561],[319,556],[314,535],[318,500],[317,470]],ax:[362,414,328,558]},
+ curl_m:{p:[[298,441],[312,429],[335,418],[364,407],[370,425],[370,450],[365,475],[354,499],[338,518],[325,513],[308,510],[293,511],[287,497],[288,475],[294,455]],ax:[345,414,312,512]},
+ curl_b:{p:[[262,426],[282,427],[300,424],[312,418],[314,428],[309,444],[304,456],[297,468],[284,475],[268,479],[255,478],[249,468],[248,454],[252,438]],ax:[300,422,264,480]},
+ strain:{p:[[280,425],[300,418],[325,412],[345,409],[362,406],[367,420],[369,440],[366,460],[361,477],[348,497],[334,486],[320,481],[304,481],[286,487],[275,490],[270,474],[272,455]],ax:[335,410,300,484]},
+ prep:{p:[[245,627],[280,613],[334,607],[341,640],[345,680],[340,720],[327,764],[307,804],[284,832],[251,847],[240,839],[238,815],[226,768],[217,720],[222,670],[231,640]],ax:[310,611,258,845]}};
+const path=P=>{const n=P.length,g=(i,k)=>P[(i+n)%n][k];c.beginPath();c.moveTo(...P[0]);for(let i=0;i<n;i++){const f=k=>[g(i,k)+(g(i+1,k)-g(i-1,k))/7,g(i+1,k)-(g(i+2,k)-g(i,k))/7,g(i+1,k)],x=f(0),y=f(1);c.bezierCurveTo(x[0],y[0],x[1],y[1],x[2],y[2])}c.closePath()};
+/** q = how far the scan has run along the muscle, h = heat 0..1, lw = line width in drawing pixels */
+function muscle(n,q,h=0,lw=2){if(q<=0)return;const{p,ax}=BI[n],L=Math.hypot(ax[2]-ax[0],ax[3]-ax[1]),d=[(ax[2]-ax[0])/L,(ax[3]-ax[1])/L],R0=L*.85;
+ if(h>0){c.save();al(h,()=>{for(const[w,a]of[[L*.34,.10],[L*.20,.16],[L*.09,.28]]){path(p);c.lineJoin='round';c.strokeStyle=`rgba(255,52,52,${a})`;c.lineWidth=w;c.stroke()}});c.restore()}
+ c.save();path(p);c.clip();c.save();c.translate(ax[0],ax[1]);c.rotate(Math.atan2(d[1],d[0]));c.beginPath();c.rect(-L*.4,-R0*2,L*.4+L*1.3*q,R0*4);c.clip();
+ c.globalCompositeOperation='color';c.fillStyle=CY;c.fillRect(-L,-R0*2,L*3,R0*4);c.globalCompositeOperation='overlay';c.globalAlpha*=.45;c.fillRect(-L,-R0*2,L*3,R0*4);c.globalAlpha/=.45;c.globalCompositeOperation='source-over';
+ c.strokeStyle='rgba(215,248,255,.50)';c.lineWidth=lw*.45;for(let i=-7;i<=7;i++){c.beginPath();c.moveTo(-L*.05,i*L*.035);c.quadraticCurveTo(L*.5,i*L*.085,L*1.05,i*L*.03);c.stroke()}
+ if(h>0){const g=c.createLinearGradient(0,0,L,0);g.addColorStop(0,'rgba(255,52,52,0)');g.addColorStop(.5,`rgba(255,52,52,${.55*h})`);g.addColorStop(1,'rgba(255,52,52,0)');c.fillStyle=g;c.fillRect(-L,-R0*2,L*3,R0*4)}
+ if(q<1){c.fillStyle='#fff';c.fillRect(L*1.3*q-lw*1.4,-R0*2,lw*1.4,R0*4)}c.restore();c.restore();al(cl(q*1.5-.5),()=>{path(p);c.strokeStyle=CY;c.lineWidth=lw;c.lineJoin='round';c.stroke()})}
+/** compact label: 30 SEC (yellow) REST (white) on a tilted comic plate */
+function tag(x,y,s,t0,o={}){const q=t0<-5?1:back(cl((T-t0)/.18));if(T<t0)return;c.save();c.translate(x,y);c.rotate(o.rot??-.06);c.scale(q*(o.sx||1),q*(o.sy||1));F(s,'A');const a=[['30 SEC',Y]],w=Math.max(txtW(a,s,'A'),txtW([['REST',W]],s,'A'))+s*.5,h=s*2.35;if(o.one){const P=[['30 SEC ',Y],['REST',W]],w1=txtW(P,s,'A')+s*.6;c.fillStyle='#000';c.strokeStyle='#fff';c.lineWidth=s*.07;c.beginPath();c.rect(-w1/2,-s*.72,w1,s*1.44);c.fill();c.stroke();text(0,s*.03,s,'A',P)}else{c.fillStyle='#000';c.strokeStyle='#fff';c.lineWidth=s*.07;c.beginPath();c.rect(-w/2,-h/2,w,h);c.fill();c.stroke();text(0,-s*.52,s,'A',a);text(0,s*.58,s,'A',[['REST',W]])}c.restore()}
+/** comic panel: slanted frame, e = how far the frame is pushed outside the picture */
+function panel(P,fn,lw=12){c.save();const tr=()=>{c.beginPath();P.forEach((z,i)=>c[i?'lineTo':'moveTo'](...z));c.closePath()};tr();c.save();c.clip();c.fillStyle='#000';c.fillRect(-9000,-9000,20000,20000);fn();c.restore();tr();c.strokeStyle='#fff';c.lineWidth=lw;c.lineJoin='miter';c.stroke();c.restore()}
+
+// ---------------- times (spoken words)
+const c30=A(1,'30')-.02,r0=2.60,r1=2.84,rB=3.04,rB2=3.50,rA=3.70,t2=A(2)-.06,mu=A(2,'muscle')-.06,bu=A(2,'burn')-.08,no=A(2,"doesn't")-.08,gr=A(2,'building')-.08,t3=A(3)-.12,t4=A(4)-.14;
+
+// 1 THE SET THAT FAILS: dumbbells rise into the picture, H is stuck, punch-in, freeze on "30"
+const strainShot=()=>{const frz=T>c30&&T<c30+.42,am=T>r0?0:frz?0:cl((T-.18)/.3);c.save();cam3([[0,3.0,345,700,540,1120],[.14,3.0,345,560,540,1150],[.52,1.60,520,345,540,995],[1.14,1.63,520,345,540,1000],[c30,2.35,400,380,520,1075],[2.06,2.39,400,380,520,1075],[2.34,3.35,470,200,640,760],[r0,3.42,470,200,640,760]].map(k=>[...k,k[0]<.2?-.05:k[0]<1.2?-.035:-.05]));const n=T<.10?'curl_m':'strain';c.translate(am*1.5*Math.sin(T*61),am*1.1*Math.sin(T*47+1));fig(n);c.restore()};
+S(0,r0,()=>{c.save();shake(c30,16);strainShot();c.restore();if(T>c30&&T<c30+.07)al(.35,()=>{c.fillStyle='#fff';c.fillRect(0,0,1080,1920)});if(T<c30-.02)topdark(440,520);
+ if(T<c30-.02){kt(540,150,190,"WHY CAN'T HE",W,.02,{out:c30-.16});kt(540,372,235,'FINISH?',Y,.30,{out:c30-.16})}
+ tag(218,470,128,c30);sfx('hit_low',.02,.75);sfx('iron',.10,.40);sfx('hit_low',c30,.80);sfx('panel',c30+.02,.35)});
+// 2 REWIND: the frozen picture becomes the last panel of a strip, the camera runs backwards over the panels
+const STEP=1180,para=(i,e)=>{const x=i*STEP,s=70;return[[x+s-e,-e],[x+1080+s*.4+e,-e],[x+1080-s+e,1920+e],[x-s*.4-e,1920+e]]};
+const prepFull=g=>{c.save();c.translate(540,1010);c.scale(1.17,1.17);c.translate(-470,-836);fig('prep',g);c.restore()};
+const closeK=[[t2-.02,4.15,318,470,540,985],[no-.10,4.35,306,458,540,985]];
+S(r0,t2,()=>{const e0=eio(cl((T-r0)/(r1-r0))),e1=eio(cl((T-3.80)/(t2-3.80))),z=lp(1,.78,e0)*lp(1,1/.78,e1),cx=kv([[r0,2*STEP+540],[r1-.05,2*STEP+540],[rB,STEP+395],[rB2,STEP+380],[rA,540]]);c.save();c.translate(540,960);c.scale(z,z);c.translate(-cx,-960);
+ if(T<rB+.02)panel(para(2,150*(1-e0)),()=>{c.save();c.translate(2*STEP,0);strainShot();tag(218,470,128,-9);c.restore()});
+ panel(para(1,0),()=>{c.save();c.translate(STEP,0);prepFull(.9*sm((rB2+.1-T)/.2+1));c.restore()});
+ panel(para(0,220*e1),()=>{const n=T<3.70?'tired':T<3.82?'curl_a':'curl_m';c.save();cam3([[3.5,1.32,478,470,540,980],[3.78,1.32,478,470,540,980],[t2-.02,4.15,318,470,540,985]]);fig(n,.9*(1-sm((T-3.78)/.25)));c.restore()});
+ if(T<rA)tag(STEP-48,1000,112,-9,{rot:-.06});c.restore();
+ if(T<t2-.1&&(T*6%1)<.72){c.fillStyle=Y;for(const x of[70,150]){c.beginPath();c.moveTo(x+72,70);c.lineTo(x,118);c.lineTo(x+72,166);c.fill()}}
+ sfx('rewind',r0+.05,.75);sfx('panel',rB,.35);sfx('panel',rA,.35)});
+// 3 BURN is not GROWTH: working muscle close up, then the whole exercise
+S(t2,t3,()=>{const K=[[t2,1],[4.60,2],[5.52,1],[5.68,0],[6.10,1],[6.25,2],[6.92,1],[7.08,0]],n=['curl_a','curl_m','curl_b'][at(K,FR())],w=eio(cl((T-no+.06)/.34));c.save();cam3([...closeK,[no-.06,4.35,306,458,540,985],[no+.28,1.13,487,600,540,1222],[t3,1.16,487,600,540,1222]]);fig(n);const h=pr(bu,.25)*(1-.75*sm((T-no-.5)/.4))*(.82+.18*Math.sin(T*9));muscle(n,eo(cl((T-mu)/.34)),h,lp(1.5,3.6,w));c.restore();
+ if(T<no+.1)kt(540,265,420,'BURN',R,bu,{out:no-.20});row(190,250,[['BURN',R,no+.02],['NEQ',W,no+.10]]);kt(540,462,290,'GROWTH',Y,gr,{});sfx('es_rise',mu,.16);sfx('es_click',no+.10,.6);sfx('hit_low',gr,.35);sfx('iron',4.60,.14);sfx('iron',6.25,.14)});
+// 4 TOO SOON: previous set ends, 30 SEC REST, he sits for a moment and grips the weights again
+const e3=A(3,'enough')-.06,cl3=A(3,'recover'),g0=9.64;
+S(t3,g0,()=>{const Yc=kv([[8.34,0],[8.60,1170],[8.92,1190],[9.14,2340]]);c.save();c.translate(0,-Yc);
+ panel([[-40,-60],[1120,-60],[1120,1900],[-40,1980]],()=>{c.save();cam3([[t3,1.70,500,190,540,450],[8.02,1.74,500,200,540,450],[8.36,1.56,470,800,540,1060]]);fig('tired');c.restore()});
+ panel([[-40,2420],[1120,2340],[1120,4400],[-40,4400]],()=>{c.save();cam3([[8.3,1.15,470,820,540,2340+1040],[9.30,1.18,470,820,540,2340+1040],[g0,3.5,800,1332,540,2340+1010]]);pad(470,1440,520,70);fig('seat');c.restore()});
+ tag(540,2155,150,-9,{one:1,rot:-.07});c.restore();sfx('es_whoosh',8.36,.30);sfx('panel',8.62,.45);sfx('es_swish',8.95,.25)});
+const grip=()=>{c.save();shake(g0,10);cam3([[g0,2.15,300,1300,540,1115],[9.86,2.2,300,1300,540,1115],[10.34,2.55,283,725,540,960],[e3,2.62,283,725,540,960]]);fig('prep');muscle('prep',eo(cl((T-10.22)/.3)),.9*(.8+.2*Math.sin(T*9)),2.6);c.restore()};
+S(g0,e3,()=>{grip();sfx('iron',g0,.55);sfx('es_rise',10.1,.16)});
+S(e3,t4,()=>{const q=eo(cl((T-e3)/.18)),cz=eio(cl((T-e3-.24)/(cl3-e3-.24))),gap=lp(300,26,cz),m=945,up=-(1-q)*1000,dn=(1-q)*1000,zz=1+.035*ss(e3,t4-e3);if(q<.999)grip();c.save();shake(cl3,18);c.save();c.translate(0,up-gap/2);panel([[-40,-400],[1120,-400],[1120,m-45],[-40,m+45]],()=>{c.save();c.translate(540,560+gap/2);c.scale(3.0*zz,3.0*zz);c.translate(-448,-262);fig('tired');c.restore()});c.restore();
+ c.save();c.translate(0,dn+gap/2);panel([[-40,m+45],[1120,m-45],[1120,2500],[-40,2500]],()=>{c.save();c.translate(540,1440-gap/2);c.scale(2.0*zz,2.0*zz);c.translate(-318,-1275);fig('prep');c.restore()});c.restore();
+ const b=T>cl3?1+.16*Math.exp(-(T-cl3)*9)*Math.cos((T-cl3)*30):1;al(q,()=>tag(540,m,150*b,-9,{one:1,rot:-.075}));c.restore();sfx('panel',e3+.1,.45);sfx('hit_low',cl3,.75)});
 function render(t){T=t;c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.shadowBlur=0;c.filter='none';c.fillStyle='#000';c.fillRect(0,0,1080,1920);for(const s of SC)if(T>=s.a&&T<s.b){c.save();s.fn();c.restore()}}

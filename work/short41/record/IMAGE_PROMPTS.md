@@ -1,5 +1,5 @@
 # Image prompts as sent to the image generator (GPT image tool through Codex, 2 Jan 2027)
-Six drawings, each accepted at the first try. Drawing 7 (H looking at the stopwatch) is not made yet.
+Seven drawings, each accepted at the first try (strain was made after the redirection).
 
 ## curl_a.png
 References: ref_side.png,ref_front.png
@@ -30,3 +30,8 @@ The man is the SAME character as in the picture. Same man: bald, white letter H 
 References: curl_a.png,curl_b.png
 
 An animation in-between frame. FIRST picture = start of the curl, SECOND picture = top of the curl. Draw the SAME man HALFWAY between them: both elbows bent 90 degrees, both forearms horizontal and pointing forward to where he faces, dumbbells at belly height, elbows at the ribs at EXACTLY the same place, upper arms hanging straight down, palms up, wrists straight. Same man: bald, white letter H on his forehead, same face, tan skin, same muscles, black wristbands, olive belt with pouches, black shorts, dark olive shoes, same detailed ink comic drawing style, line weight and shading, same round black dumbbells with steel ends, same three-quarter camera, same scale, same limb lengths and body size, shoes, legs, hips and belt stay on EXACTLY the same spot. Calm focused face. Anatomically correct: two arms, two hands, natural shoulders, elbows and wrists, five clear fingers closed around each handle. BACKGROUND flat pure white #ffffff, no floor line, no shadow. No text.
+
+## strain.png
+References: curl_m.png,curl_b.png
+
+Edit of the FIRST picture (the second picture only shows where the curl should end). Same man: bald, white letter H on his forehead, same face identity, tan skin, same muscles, black wristbands, olive belt with pouches, black shorts, dark olive shoes, same detailed ink comic drawing style, line weight and shading, same round black dumbbells with steel ends. Same three-quarter camera, same scale, same limb lengths and body size; shoes, legs, hips, belt, upper arms and elbows stay on EXACTLY the same spot as in the FIRST picture. He is STUCK in a very hard biceps curl repetition that he cannot finish: both forearms only a little higher than horizontal, about 20 degrees above horizontal, dumbbells at stomach to lower chest height, palms up, wrists straight and strong. The near biceps between shoulder and dumbbell is clearly visible and strongly flexed. REALISTIC EXPRESSION OF GREAT EFFORT: teeth clenched and visible, eyes narrowed, brows pulled together, cheeks and neck muscles tense, veins on the forearms, sweat drops on forehead, temples and chest. Back straight, correct posture, no swinging. Both dumbbells completely inside the picture. Anatomically correct: two arms, two hands, natural shoulders, elbows and wrists, five clear fingers closed around each handle. BACKGROUND flat pure white #ffffff, no floor line, no shadow. No text.

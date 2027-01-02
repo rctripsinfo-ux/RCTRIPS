@@ -24,3 +24,6 @@ Compared from our own scripts, finished files and the Short 40 review. Proven pu
 - No competitor videos were searched. No promise about monetisation follows from this review.
 
 Result: no repeat of lesson, main concept or structure found. OWNER APPROVAL: given in chat on 2 Jan 2027 ("Approve and start demo").
+
+## After the redirection (2 Jan 2027)
+The stopwatch column above describes the rejected demo 1. New version: opening = failed repetition with a question, structure = effect first, rewind to the cause, concept = The Set That Failed. In the earlier Shorts compared above, no rewind and no failed-repetition opening is recorded; Short 20 also opens with a curl, but with a swing mistake on white. Comic cards appear in Short 40 too.

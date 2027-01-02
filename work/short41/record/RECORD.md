@@ -1,17 +1,24 @@
-# Short 41 "The 30-Second Rest Myth": production record
+# Short 41 "The 30-Second Rest Myth" / "The Set That Failed": production record
 | Step | Status |
 |---|---|
-| Script (81 words, unchanged) and originality review | approved by the owner, 2 Jan 2027 ("Approve and start demo") |
-| Voice | Gemini Fenrir, one take, not sped up, pitch median 131 Hz (target 108 to 130, so 1 Hz above); pauses over 0.34 s shortened |
-| Drawings | 6 of 7: curl_a, curl_m, curl_b, tired, prep, seat; no rejects. Shoes of the curl and tired drawings register to curl_a with 0 px shift |
-| Codex | 39 % to 46 % of the 5-hour window, 11 % to 12 % of the week |
-| Music, sounds | 12_big_discovery (own library), es_* sounds; audio gate CLEARED; owner has not approved this track by listening yet |
-| Demo | `../../final/short41_demo.mp4`, 16.4 s, 492 frames, -14.1 LUFS. Scenes 1, 2, 3 and 5; 4, 6, 7, 8 are not built |
+| Script (81 words, unchanged) and first originality review | approved by the owner, 2 Jan 2027 |
+| Demo 1, stopwatch concept | REJECTED, 5.5/10 (`FEEDBACK_1_REDIRECTION.md`); files kept in `../demo1_rejected/` |
+| Demo 2, story concept | `../../final/short41_demo2.mp4`, 12.3 s, 369 frames, -14.4 LUFS. OWNER APPROVAL: PENDING |
+| Scenes after 12.3 s | not built, as ordered |
+| Voice | Gemini Fenrir, one take, not sped up, median 131 Hz. The pause after the first line is 0.5 s longer for the rewind |
+| Drawings | 7: curl_a, curl_m, curl_b, tired, prep, seat, strain. One of the two allowed extra drawings is still free (ending) |
+| Codex | demo 2: 46 % to 48 % of the 5-hour window; whole Short so far 39 % to 48 %, week 11 % to 13 % |
+| Music, sounds | new score for this film, `../score.py`; new own sounds `../../sfx/own/`; audio gate CLEARED; nobody has judged the sound by ear yet |
 
-Demo is 16.4 s instead of 12 to 15 s, so no spoken sentence is cut.
-Checked: contact sheet at 5 frames per second and single enlarged frames. Not checked: sound by a human ear.
+## Demo 2, shot list
+1. 0.0 to 2.6 s: dumbbell rises, H cannot finish, punch-in, short freeze on "30", 30 SEC REST, push to the face.
+2. 2.6 to 4.0 s: the picture becomes a comic panel; the camera runs back to him gripping too early, then to the earlier set.
+3. 4.0 to 7.6 s: biceps close-up with traced mask and heat, then the wider curl, BURN is not GROWTH.
+4. 7.6 to 12.3 s: end of the set, 30 SEC REST, short sit, match cut from the dumbbells on the floor to the grip, heat still in the muscle, two panels close on the label.
 
-Deviations: the far dumbbell leaves the frame a little in scene 2 (close framing); in scene 3 the word RECOVERY names the indicator.
-Known weaknesses: three drawings per curl read as poses; about one second without type at 8.7 to 9.6 s; scene 5 stands still at 02:00 for the last second; the cyan area on the closed arm is small.
+Originality: no stopwatch, no progress bar, no ticking left. Comic panels were also used in Short 40 (two slanted cards); here they form a strip that the camera runs backwards, and a closing pair.
+Science: unchanged, see `RESEARCH.md`. Heat left in the muscle is a picture for "not recovered", not a measurement.
+Checked: contact sheet at 6 frames per second, 9 enlarged frames.
 
-OWNER DEMO APPROVAL: PENDING.
+Deviations: the low camera is made by framing and a slight tilt, because the later match cut needs the same drawing angle as the full curl; 12.3 s instead of 10 to 12 s, so the third sentence is not cut; the far dumbbell leaves the picture in the punch-in.
+Known weaknesses: in the struggle only the whole figure trembles (one drawing); three drawings per curl read as poses; the last panel picture holds for about 0.6 s; the contracted biceps is small in the wide view.

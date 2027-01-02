@@ -16,9 +16,9 @@ while i<len(q):
 def mp(t): return t-sum(min(t,e)-s for s,e in cuts if t>s)
 out=[];p=0
 for s,e in cuts: out.append(a[int(p*r):int(s*r)]);p=e
-out.append(a[int(p*r):]);x=np.concatenate(out);dur=len(x)/r+1.75;b=np.zeros(int(dur*r),np.int16);b[:len(x)]=x
+out.append(a[int(p*r):]);x=np.concatenate(out);PAUSE=.50;n1=len(open('script.txt').readline()[3:].split());t1=(mp(w[n1-1]['end'])+mp(w[n1]['start']))/2;x=np.concatenate([x[:int(t1*r)],np.zeros(int(PAUSE*r),x.dtype),x[int(t1*r):]]);dur=len(x)/r+1.75;b=np.zeros(int(dur*r),np.int16);b[:len(x)]=x
 o=wave.open('voice.wav','w');o.setnchannels(1);o.setsampwidth(2);o.setframerate(r);o.writeframes(b.tobytes());o.close()
-W=[dict(text=z['text'],start=round(mp(z['start']),3),end=round(mp(z['end']),3)) for z in w];json.dump(dict(words=W,dur=dur),open('words.json','w'));L=[];k=0
+W=[dict(text=z['text'],start=round(mp(z['start'])+PAUSE*(mp(z['start'])>t1),3),end=round(mp(z['end'])+PAUSE*(mp(z['start'])>t1),3)) for z in w];json.dump(dict(words=W,dur=dur),open('words.json','w'));L=[];k=0
 for l in open('script.txt'):
     n=len(l[3:].split());g=W[k:k+n];k+=n;L.append([[z['text'],z['start']] for z in g]+[['$',g[-1]['end']]])
 
