@@ -3,4 +3,5 @@ YouTube rule read on 2 Jan 2027 (support.google.com/youtube/answer/14328491): re
 | Video | Pictures | Voice | Music | Sounds | Needs the box? |
 |---|---|---|---|---|---|
 | Short 39 | AI drawings of a cartoon character | AI: Gemini TTS, prebuilt voices, no real person cloned | review version: own library track, written as code by an AI assistant; background only | generated with earshot, own synthesis | Cartoon and background music: not required by the page. Prebuilt AI voice: the page does not mention it, owner decides |
+| Short 40 | AI drawings of a cartoon character | AI: Gemini TTS, prebuilt voice | own library track 11, written as code by an AI assistant; background only | generated with earshot | same as Short 39 |
 New row for every Short.
