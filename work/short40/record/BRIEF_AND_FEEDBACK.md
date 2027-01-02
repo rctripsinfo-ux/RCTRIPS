@@ -82,3 +82,122 @@ Before beginning production, complete the following:
 
 After demo approval, complete the entire video and save all required production records.
 Our target is exceptional educational clarity, visual originality and professional animation. Do not sacrifice these qualities merely to remain below an asset limit.
+
+## 2027-01-02 11:43 UTC
+
+SHORT 40 — DEMO APPROVED WITH CORRECTIONS
+The Creative Director has independently inspected the rendered demo.
+Current overall rating: 8.7/10.
+Proceed directly with the complete video after implementing the following corrections. Another demo is not required unless a major technical problem occurs.
+1. Preserve the approved direction
+
+* Keep H's original character design.
+* Keep the black background, typography, colours and established narration.
+* Keep the approved script completely unchanged.
+* Retain the opening hand close-up.
+* Retain the diagonal comparison cards.
+* Retain the Push-Up Staircase concept.
+* Do not redesign the video.
+
+2. Improve composition
+Some exercise scenes contain excessive empty black space.
+
+* Make H more visually prominent.
+* Improve the balance between typography and illustrations.
+* Keep hands, feet and exercise equipment visible during important demonstrations.
+* Use controlled camera punch-ins to highlight specific technique details.
+* Eliminate unintended cropping.
+* Ensure all essential text remains above the bottom 20% of the screen.
+
+3. Improve exercise animation
+The three-pose movement currently feels slightly mechanical.
+
+* Retain the existing complete character drawings.
+* Improve pose timing and movement rhythm.
+* Keep camera framing consistent throughout each repetition.
+* Preserve hand placement, foot placement and body proportions.
+* Never bend, stretch, compress, warp or morph character illustrations.
+* Do not use artificial elbow or wrist movement.
+* Maintain a natural neck position.
+
+Accurate movement is more important than artificially smooth movement.
+4. Improve the educational demonstration
+When explaining knee push-ups:
+
+* Display a cyan alignment guide extending from the upper body through the hips to the knees.
+* Clearly demonstrate the shorter body alignment.
+* Keep the green USEFUL label.
+
+When explaining incline push-ups:
+
+* Display a longer cyan alignment guide from head to heels.
+* Clearly illustrate straight-body positioning.
+* Make the difference immediately understandable without requiring additional narration.
+
+Do not imply knee push-ups are useless.
+5. Enhance the staircase sequence
+This is the main creative concept and should be the most memorable part of the video.
+Show the progression:
+COUNTER → BENCH → BOX → FLOOR
+
+* Increase the visibility of each exercise surface.
+* Highlight each level as the narration progresses.
+* Improve the staircase lighting and contrast.
+* Use purposeful camera movements that follow the progression.
+* Keep individual illustrations large enough to understand.
+* Avoid distracting decorative effects.
+* Reveal the complete progression at the end.
+* Hold the final composition long enough for viewers to understand it.
+
+6. Improve motion graphics
+
+* Remove ghosting and unintended overlapping during card transitions.
+* Synchronise typography with important spoken words.
+* Introduce meaningful visual developments approximately every one to two seconds.
+* Avoid unnecessary movement that distracts from the exercise lesson.
+* Maintain a maximum of five words on screen at once.
+
+7. Audio
+
+* Retain the established narrator.
+* Use Science Lab 11 only after confirming its documented usage rights.
+* Keep background music below the narration.
+* Synchronise sound effects with meaningful visual actions.
+* Do not use sound effects excessively.
+* Eliminate abrupt audio jumps in the complete version.
+
+8. Codex and asset efficiency
+
+* Reuse all ten existing approved drawings.
+* Do not generate additional images unless technically necessary.
+* Implement corrections through existing assets, camera movements, masks, code and composition.
+* Avoid unnecessary renders and repeated generations.
+* Minimise Codex usage without compromising final quality.
+
+9. Originality documentation
+Maintain the complete production record, including:
+
+* Approved script.
+* Research sources.
+* Creative direction.
+* Character drawings and prompts.
+* Music and sound-effect usage records.
+* Originality comparison.
+* Review corrections.
+* Final approval status.
+
+Clearly distinguish verified published Shorts from unpublished or unconfirmed project files.
+10. Final delivery
+Render and deliver the complete video:
+
+* 1080 × 1920.
+* 30 FPS.
+* High-quality MP4.
+* Complete approved narration.
+* Finished sound design.
+* Thumbnail or cover frame.
+* Final production and quality-control report.
+
+Inspect the entire rendered video before delivery.
+Do not automatically claim that the result is 10/10. Report any remaining weaknesses honestly.
+Approval status: Demo conditionally approved. Proceed with corrections and complete the full video. Final upload approval remains pending.

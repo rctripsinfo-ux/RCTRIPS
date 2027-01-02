@@ -43,10 +43,11 @@ const PO={inc_a:[1,327,987],inc_m:[1,327,987],inc_b:[1,328,987],lo_a:[1,327,987]
 const INC=['inc_a','inc_m','inc_b'],KNE=['knee_a','knee_m','knee_b'];
 /** K=[[t,pose],...] hard steps between complete drawings, on whole frames */
 const at=(K,t)=>{let v=K[0][1];for(const[a,p]of K)if(t>=a-.001)v=p;return v};
-const rep=(t,o={})=>{const d=o.d||.16,h=o.h||.42;return[[0,0],[t,1],[t+d,2],[t+d+h,1],[t+2*d+h,0]]};
+/** one controlled repetition: slow down, short stop at the bottom, a little faster up */
+const rep=(t,o={})=>{const a=o.a||.25,h=o.h||.34,u=o.u||.15;return[[0,0],[t,1],[t+a,2],[t+a+h,1],[t+a+h+u,0]]};
 /** figure with its toe (or knee) point at world X,Y; c is already in world space */
 function fig(n,X,Y,a=1){const[s,u,v]=PO[n],i=IM[n];al(a,()=>c.drawImage(i,X-u*s,Y-v*s,i.width*s,i.height*s));return(x,y)=>[X+(x+10-u)*s,Y+(y+10-v)*s]}
-const act=(S,K,X,Y)=>{const n=S[at(K,FR())],q=S[at(K,FR()-1/30)];if(q!=n)fig(q,X,Y,.07);const p=fig(n,X,Y);p.n=n;return p};
+const act=(S,K,X,Y)=>{const n=S[at(K,FR())],p=fig(n,X,Y);p.n=n;return p}; // no trail, no blend
 /** world camera: keys [t, zoom, world x, world y, screen x, screen y, roll]; one eased path, zoom in log steps */
 const cam3=K=>{const g=i=>kv(K.map(q=>[q[0],q[i]||0])),z=Math.exp(kv(K.map(q=>[q[0],Math.log(q[1])])));c.translate(g(4),g(5));c.rotate(g(6));c.scale(z,z);c.translate(-g(2),-g(3));return{z,S:(x,y)=>{const r=g(6),dx=(x-g(2))*z,dy=(y-g(3))*z;return[g(4)+dx*Math.cos(r)-dy*Math.sin(r),g(5)+dx*Math.sin(r)+dy*Math.cos(r)]}}};
 // ---- ground and the three stable surfaces, drawn in code. x = left edge, y = ground, h = height; the hands rest on the front edge of the top
@@ -68,61 +69,83 @@ const G0=1640; // ground line on the screen for the exercise shots
 
 // 1 HANDS: extreme close-up on the bench, one pull back to the whole position. hands.png covers exactly the same spot of inc_a (x4.267) and only adds detail while we are close
 let HD=null;const handsLayer=()=>{if(HD)return HD;const i=IM.hands;HD=document.createElement('canvas');HD.width=i.width;HD.height=i.height;const x=HD.getContext('2d');x.drawImage(i,0,0);x.globalCompositeOperation='destination-in';const g=x.createLinearGradient(0,20,0,230);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'#000');x.fillStyle=g;x.fillRect(0,0,i.width,i.height);return HD};
-const cam1=()=>cam3([[0,3.7,1125,655,520,800],[.50,3.45,1125,655,520,800],[1.62,.78,745,560,545,860],[tS+.5,.82,745,560,545,860]]);
-const shot1=()=>{const Q=cam1();ground2(-2000,4000,977,{h:260});bench(1042,977,294);soft(120,345,982,18);fig('inc_a',317,977);const a=cl((Q.z-1.7)/.7);if(a>0)al(a,()=>{const s=1/4.2667;c.drawImage(handsLayer(),980-10*s,520-10*s,IM.hands.width*s,IM.hands.height*s)})};
-S(0,tS,()=>{c.save();shot1();c.restore();sfx('es_impact',.05,.34);sfx('whoosh_fast',.55,.4);
- kt(540,1385,168,"CAN'T DO A",W,-.3);kt(540,1572,176,'FULL PUSH-UP?',Y,A(1,'full')-.10,{snd:'pop_soft'})});
+const shot1=()=>{const Q=cam3([[0,3.9,1125,655,520,760],[.50,3.60,1125,655,520,760],[1.55,.835,745,560,542,770],[tS+.5,.855,745,560,542,770]]);ground2(-2000,4000,977,{h:330});bench(1042,977,294);soft(120,345,982,18);fig('inc_a',317,977);const a=cl((Q.z-1.7)/.7);if(a>0)al(a,()=>{const s=1/4.2667;c.drawImage(handsLayer(),980-10*s,520-10*s,IM.hands.width*s,IM.hands.height*s)})};
+S(0,tS+.34,()=>{const o=eio(cl((T-tS)/.34));c.save();c.translate(0,-1950*o);shot1();c.restore();sfx('es_impact',.05,.34);sfx('whoosh_fast',.55,.35);
+ if(T<tS){kt(540,1285,150,"CAN'T DO A",W,-.3,{out:tS-.14});kt(540,1437,162,'FULL PUSH-UP?',Y,A(1,'full')-.10,{out:tS-.14})}});
 
-// 2 THE CHOICE: two slanted cards slide over the first shot from both sides. The pictures inside stay level, so floor and bench are steady
+// 2 THE CHOICE: the first shot leaves upwards, the two slanted cards follow it from below, edge to edge. Inside, floor and bench stay level
 {const kn=A(1,'knees')-.20,be=A(1,'or')-.06,bw=A(1,'bench')-.12;
-S(tS,tK,()=>{const card=(P,q,dx,dy,col,fn)=>{if(q<=0)return;c.save();c.translate((1-q)*dx,(1-q)*dy);c.beginPath();P.forEach((z,i)=>c[i?'lineTo':'moveTo'](...z));c.closePath();c.save();c.clip();fn();c.restore();c.beginPath();P.forEach((z,i)=>c[i?'lineTo':'moveTo'](...z));c.closePath();c.strokeStyle=col;c.lineWidth=12;c.lineJoin='round';c.stroke();c.restore()};
- const q1=eo(cl((T-tS)/.40)),q2=eo(cl((T-be)/.40)),foc=sm((T-be)/.35);if(q1<1||q2<1){c.save();shot1();c.restore();al(.20+.38*q1,()=>{c.fillStyle='#000';c.fillRect(0,0,1080,1920)})}
- card([[-40,250],[1120,20],[1120,780],[-40,1010]],q1,-1200,240,CY,()=>{c.fillStyle=shade(0,40,1080,1020,'#0d3541','#061318');c.fillRect(-50,0,1200,1100);c.translate(590,772);c.scale(.80,.80);c.translate(-(745+22*(T-tS)),0);ground2(-900,2500,0,{h:400});soft(330,620,4,20);soft(950,1180,8,18);act(KNE,[[0,0],[kn+.15,1],[kn+.33,2],[be+.25,1],[be+.43,0]],560,0);if(foc>0)al(.45*foc,()=>{c.fillStyle='#000';c.fillRect(-900,-1500,3600,2400)})});
- card([[-40,1090],[1120,860],[1120,1650],[-40,1880]],q2,1200,-240,Y,()=>{c.fillStyle=shade(0,870,1080,1850,'#473609','#130e03');c.fillRect(-50,800,1200,1200);c.translate(560,1650);c.scale(.74,.74);c.translate(-(455-22*(T-tS)),0);ground2(-900,2600,0,{h:400});bench(725,0,294);soft(-200,30,4,20);act(INC,[[0,0],[bw-.10,1],[bw+.08,2]],0,0)});
- sfx('whoosh_swipe',tS,.4);sfx('whoosh_swipe',be,.4);
- c.save();c.translate(265,325);c.rotate(-.196);kt(0,0,165,'KNEES',CY,kn,{snd:'pop_soft'});c.restore();c.save();c.translate(345,1135);c.rotate(-.196);kt(0,0,150,'OR BENCH?',Y,bw,{snd:'pop_soft'});c.restore()})}
+S(tS,tK,()=>{const o=eio(cl((T-tS)/.34));c.save();c.translate(0,1950*(1-o));
+ const card=(P,col,lit,fn)=>{c.save();const tr=()=>{c.beginPath();P.forEach((z,i)=>c[i?'lineTo':'moveTo'](...z));c.closePath()};tr();c.save();c.clip();c.save();fn();c.restore();if(lit<1)al(1-lit,()=>{c.fillStyle='rgba(0,0,0,.72)';c.fillRect(-50,-50,1200,2000)});c.restore();tr();c.strokeStyle=col;c.globalAlpha*=.35+.65*lit;c.lineWidth=14;c.lineJoin='round';c.stroke();c.restore()};
+ const l2=sm((T-be)/.25),l1=1-.62*l2+.62*sm((T-be-.95)/.3);
+ card([[-40,140],[1120,-60],[1120,760],[-40,960]],CY,l1,()=>{c.fillStyle=shade(0,0,1080,960,'#11495a','#071a21');c.fillRect(-50,-100,1200,1200);c.translate(545,742);c.scale(.90,.90);c.translate(-748,0);ground2(-900,2500,0,{h:400});soft(330,620,4,20);soft(950,1180,8,18);act(KNE,[[0,0],[kn+.10,1],[kn+.35,2],[be+.05,1],[be+.20,0]],560,0)});
+ card([[-40,1010],[1120,810],[1120,1590],[-40,1790]],Y,.0+1*l2,()=>{c.fillStyle=shade(0,810,1080,1790,'#5a440a','#171104');c.fillRect(-50,760,1200,1200);c.translate(520,1592);c.scale(.80,.80);c.translate(-440,0);ground2(-900,2600,0,{h:400});bench(725,0,294);soft(-200,30,4,20);act(INC,[[0,0],[bw-.15,1],[bw+.10,2]],0,0)});
+ c.save();c.translate(262,262);c.rotate(-.171);kt(0,0,190,'KNEES',CY,kn);c.restore();c.save();c.translate(338,1080);c.rotate(-.171);kt(0,0,168,'OR BENCH?',Y,bw);c.restore();c.restore();
+ sfx('whoosh_swipe',tS,.38);sfx('es_thud',be,.22)})}
 
-// 3 + 4 KNEE PUSH-UP: one controlled rep, then the line from the shoulder to the knee
-{const us=A(2,'useful')-.10,sh=A(2,'shorten')-.08,li=A(2,'line')-.08;
-S(tK,tI,()=>{c.save();const Q=cam3([[tK,.84,745,-300,540,1130],[tB-.1,.87,745,-300,540,1130],[sh+.45,1.12,800,-360,520,1100],[tI,1.16,800,-360,520,1100]]);ground2(-2000,4000,0,{h:560});soft(330,620,4,20);soft(950,1180,8,18);const P=act(KNE,rep(tK+.18,{d:.19,h:.40}),560,0);c.restore();sfx('whoosh_soft',tK,.25);
- if(T>sh){const a=Q.S(...P(1112,345)),b=Q.S(...P(590,812));bline(a,b,eo(cl((T-sh)/.5)),CY,18);sfx('es_rise',sh,.18)}
- if(T<tB){kt(60,250,170,'KNEE PUSH-UPS',W,tK+.06,{a:'l',out:tB-.16});kt(60,450,200,'USEFUL',G,us,{a:'l',out:tB-.14});if(T<tB-.1)tick(700,455,70,us+.16)}
- kt(1020,250,190,'SHORTER',W,sh,{a:'r'});kt(1020,460,240,'LINE',CY,li,{a:'r',snd:'es_thud',v:.3})})}
+// 3 + 4 KNEE PUSH-UP: one controlled rep with a still camera, then the line from the head through the hips to the knees
+const KL={h:[1262,205],m:[775,655],k:[597,820]},IL={h:[1142,62],k:[505,660],f:[172,905]};
+{const us=A(2,'useful')-.10,sh=A(2,'shorten')-.08,li=A(2,'line')-.08,bo=A(2,'body')-.06,z=.90;
+S(tK,tI,()=>{c.save();const Q=cam3([[tK,z,745,-300,540,1085],[bo,z,745,-300,540,1085],[bo+.55,1.0,800,-300,540,1085],[tI,1.02,800,-300,540,1085]]);ground2(-2000,4000,0,{h:640});soft(330,620,4,20);soft(950,1180,8,18);const P=act(KNE,rep(tK+.16,{a:.25,h:.32,u:.15}),560,0);c.restore();
+ if(T>sh){const a=Q.S(...P(...KL.h)),m=Q.S(...P(...KL.m)),b=Q.S(...P(...KL.k)),q=cl((T-sh)/.75);bline(a,b,eo(q),CY,20);if(q>.55)jt(m,W,17);if(q>.98)ring2(b[0],b[1],74,CY,sh+.75,10);sfx('es_rise',sh,.16)}
+ if(T<tB){kt(60,225,255,'KNEE',W,tK+.04,{a:'l',out:tB-.16});kt(60,455,190,'PUSH-UPS',W,A(2,'push-ups')-.08,{a:'l',out:tB-.16});if(T>us&&T<tB-.02){kt(1020,225,178,'USEFUL',G,us,{a:'r',out:tB-.16});if(T<tB-.14)tick(945,420,62,us+.14)}}
+ kt(60,225,250,'SHORTER',W,sh,{a:'l'});kt(60,492,280,'LINE',CY,li,{a:'l'})})}
 
-// 5 + 6 INCLINE: rep; the line runs from the head past the knee to the heels; then a cut to the floor with the same line
-{const ke=A(3,'long')-.10,hd=A(3,'head')-.10,hl=A(3,'to')-.02,K0=[[tI,.66,420,-430,545,1120],[tI+.45,.80,420,-430,545,1120],[tJ,.845,420,-430,545,1120]];
-S(tI,tJ,()=>{c.save();const Q=cam3(K0);ground2(-2000,4000,0,{h:620});bench(725,0,294);soft(-200,30,4,20);const P=act(INC,rep(A(3,'push-ups')-.06,{d:.19,h:.40}),0,0);c.restore();sfx('whoosh_soft',tI,.3);
- const a=Q.S(...P(1142,62)),k=Q.S(...P(505,660)),b=Q.S(...P(172,905));if(T>hd){const q=eo(cl((T-hd)/.32)),q2=eo(cl((T-hl)/.40));c.save();bline(a,k,q,CY,18);if(q2>0)bline(k,b,q2,CY,18);c.restore();if(q>.98){jt(a,CY,23);jt(k,W,19);al(pr(hd+.30,.15),()=>{text(k[0]-112,k[1]-66,64,'A',[['KNEES',W]],{stroke:10})})}sfx('es_rise',hd,.2);if(T>hl+.35)sfx('es_ding',hl+.35,.2)}
- kt(60,240,190,'INCLINE',W,tI+.05,{a:'l',out:ke-.04});kt(60,230,190,'ONE LONG',W,ke,{a:'l'});kt(60,445,250,'LINE',CY,ke+.14,{a:'l',snd:'es_thud',v:.3})});
-S(tJ,tH,()=>{const q=eio(cl((T-tJ)/.30));c.save();const Q=cam3([[tJ,.845,420,-430,545,1120],[tJ+.35,.80,495,-400,545,1120],[tH,.825,495,-390,545,1120]]);ground2(-2000,4000,0,{h:620});soft(-170,30,4,20);soft(930,1120,6,16);const P=fig('flo_a',0,0);c.restore();sfx('es_thud',tJ,.35);
- const w=(x,y)=>Q.S(x-317+0,y-977),i0=w(1142,62),i1=w(172,905),f0=Q.S(...P(1285,262)),f1=Q.S(...P(140,735));bline([lp(i0[0],f0[0],q),lp(i0[1],f0[1],q)],[lp(i1[0],f1[0],q),lp(i1[1],f1[1],q)],1,CY,18);
- kt(540,240,150,'JUST LIKE A',W,tJ+.04);kt(540,440,190,'FULL PUSH-UP',CY,A(3,'full')-.08,{snd:'pop_soft'})})}
+// 5 INCLINE: rep with a still camera; then both bodies under each other in the same scale, short line against long line
+{const cp=A(3,'that')-.10,lg=A(3,'long')-.10,hd=A(3,'head')-.10,hl=A(3,'to')-.02,z=.845;
+S(tI,cp,()=>{c.save();cam3([[tI,z,420,-430,540,1010]]);ground2(-2000,4000,0,{h:600});bench(725,0,294);soft(-200,30,4,20);act(INC,rep(A(3,'push-ups')-.18,{a:.26,h:.34,u:.15}),0,0);c.restore();sfx('whoosh_soft',tI,.25);
+ kt(540,290,330,'INCLINE',W,tI+.03)});
+S(cp,tJ,()=>{const q=eo(cl((T-cp)/.35)),k=.742,g1=700,g2=1496,pt=(x0,y0,n,X,x,y)=>{const[s,u,v]=PO[n];return[x0+(X+(x+10-u)*s)*k,y0+(y+10-v)*s*k]};
+ // upper half: knees
+ c.save();c.beginPath();c.rect(0,0,1080,760);c.clip();c.translate(0,-760*(1-q));c.fillStyle=shade(0,0,0,760,'#0b2c37','#061216');c.fillRect(0,0,1080,760);c.save();c.translate(540-748*k,g1);c.scale(k,k);ground2(-900,2500,0,{h:90});soft(330,620,4,20);soft(950,1180,8,18);fig('knee_a',560,0);c.restore();
+ const dy=-760*(1-q);if(T>cp+.2){const a=pt(540-748*k,g1,'knee_a',560,...KL.h),b=pt(540-748*k,g1,'knee_a',560,...KL.k);bline(a,b,eo(cl((T-cp-.2)/.35)),CY,17)}c.restore();
+ // lower half: incline
+ c.save();c.translate(0,0);c.beginPath();c.rect(0,772,1080,1148);c.clip();c.save();c.translate(540-420*k,g2);c.scale(k,k);ground2(-900,2600,0,{h:420});bench(725,0,294);soft(-200,30,4,20);fig('inc_a',0,0);c.restore();
+ const X0=540-420*k,a=pt(X0,g2,'inc_a',0,...IL.h),m=pt(X0,g2,'inc_a',0,...IL.k),b=pt(X0,g2,'inc_a',0,...IL.f);if(T>hd){const u=eo(cl((T-hd)/.34)),w=eo(cl((T-hl)/.42));bline(a,m,u,CY,20);if(w>0)bline(m,b,w,CY,20);if(u>.98){jt(a,CY,25);jt(m,W,18)}if(w>.98)ring2(b[0],b[1],70,CY,hl+.42,10)}c.restore();
+ c.fillStyle='#fff';c.fillRect(0,760,1080*q,12);
+ kt(50,190,150,'SHORTER',W,cp+.25,{a:'l'});kt(50,920,210,'LONGER',CY,lg,{a:'l'});sfx('es_thud',cp,.25);sfx('es_rise',hd,.18)});
+// 6 the same line, now on the floor
+S(tJ,tH,()=>{const q=eio(cl((T-tJ)/.34));c.save();const Q=cam3([[tJ,.742,420,-430,540,1177],[tJ+.38,.825,495,-300,540,1060],[tH,.84,495,-300,540,1060]]);ground2(-2000,4000,0,{h:640});soft(-170,30,4,20);soft(930,1120,6,16);const P=fig('flo_a',0,0);c.restore();sfx('es_thud',tJ,.3);
+ const w=(x,y)=>Q.S(x-317,y-977),i0=w(...IL.h),i1=w(...IL.f),f0=Q.S(...P(1285,262)),f1=Q.S(...P(140,735));bline([lp(i0[0],f0[0],q),lp(i0[1],f0[1],q)],[lp(i1[0],f1[0],q),lp(i1[1],f1[1],q)],1,CY,20);
+ kt(540,215,190,'JUST LIKE A',W,tJ+.04);kt(540,430,188,'FULL PUSH-UP',CY,A(3,'full')-.08)})}
 
 // 7-10 THE PUSH-UP STAIRCASE: real stone steps that come down towards the viewer, one surface on each. Nothing moves except the camera and the light
-const ST=[{n:'hi_a',x:0,y:0,top:-1210},{n:'inc_a',x:470,y:1040,top:-1000},{n:'lo_a',x:900,y:1930,top:-860},{n:'flo_a',x:1290,y:2660,top:-700}],SL=i=>-760-i*130,SR=i=>2560+i*130,BOT=3000;
+const ST=[{n:'hi_a',w:'COUNTER',x:0,y:0,top:-1210},{n:'inc_a',w:'BENCH',x:575,y:905,top:-1000},{n:'lo_a',w:'BOX',x:975,y:1665,top:-860},{n:'flo_a',w:'FLOOR',x:1255,y:2290,top:-700}],SL=i=>-900-i*130,SR=i=>2760+i*130,BOT=3100;
 /** every step is painted once (art never changes), then only its light changes */
 const SC_=[];const stepArt=i=>{if(SC_[i])return SC_[i];const s=ST[i],q=document.createElement('canvas'),x0=SL(i)-20,y0=s.top,nx=ST[i+1],h=(nx?nx.y-s.y:BOT-s.y)+80;q.width=SR(i)-SL(i)+40;q.height=-y0+h+60;const old=c;c=q.getContext('2d');c.translate(-x0,-y0);const L=SL(i),R0=SR(i);
- // tread (top face) and riser (front face) in stone
- quad([[L+70,-88],[R0-70,-88],[R0,46],[L,46]],shade(0,-88,0,46,'#3c404a','#6b717e'),0);c.fillStyle=shade(0,46,0,h,'#3a3e48','#23262d','#15171b');c.fillRect(L,46,R0-L,h);c.fillStyle='#8d94a3';c.fillRect(L,40,R0-L,10);c.strokeStyle='rgba(0,0,0,.40)';c.lineWidth=6;
+ quad([[L+70,-92],[R0-70,-92],[R0,46],[L,46]],shade(0,-92,0,46,'#59606e','#98a0b0'),0);c.fillStyle=shade(0,46,0,h,'#565d6b','#363b46','#20232a');c.fillRect(L,46,R0-L,h);c.fillStyle='#c3cad8';c.fillRect(L,40,R0-L,10);c.strokeStyle='rgba(0,0,0,.34)';c.lineWidth=6;
  const rows=Math.max(1,Math.round((h-60)/250));for(let r=0;r<rows;r++){const ya=50+r*(h-50)/rows,yb=50+(r+1)*(h-50)/rows;c.beginPath();c.moveTo(L,yb);c.lineTo(R0,yb);c.stroke();for(let u=L+(r%2?190:380);u<R0;u+=380){c.beginPath();c.moveTo(u,ya);c.lineTo(u,yb);c.stroke()}}
- let sd=7+i;for(let k=0;k<420;k++){sd=(sd*16807)%2147483647;const u=L+(sd%10000)/10000*(R0-L);sd=(sd*16807)%2147483647;const v=50+(sd%10000)/10000*(h-60);c.fillStyle=k%2?'rgba(255,255,255,.035)':'rgba(0,0,0,.10)';c.fillRect(u,v,16+(sd%30),5)}
+ let sd=7+i;for(let k=0;k<420;k++){sd=(sd*16807)%2147483647;const u=L+(sd%10000)/10000*(R0-L);sd=(sd*16807)%2147483647;const v=50+(sd%10000)/10000*(h-60);c.fillStyle=k%2?'rgba(255,255,255,.04)':'rgba(0,0,0,.09)';c.fillRect(u,v,16+(sd%30),5)}
  soft(s.x-210,s.x+40,6,20);if(i==0)counter(s.x+(982+10-429)*1.21,0,518);if(i==1)bench(s.x+725,0,294);if(i==2)plinth(s.x+748,0,145);if(i==3)soft(s.x+930,s.x+1120,6,18);fig(s.n,s.x,0);c=old;return SC_[i]={q,x:x0,y:s.y+y0}};
-function stairs(lit){ST.forEach((s,i)=>{const on=lit(i),a=stepArt(i);c.save();c.filter=`brightness(${(.26+.74*on).toFixed(3)}) saturate(${(.55+.45*on).toFixed(3)})`;c.drawImage(a.q,a.x,a.y);c.restore();
-  const col=i==3?G:CY;if(on>.03)al(on,()=>{c.save();c.shadowColor=col;c.shadowBlur=40;c.fillStyle=col;c.fillRect(SL(i),s.y+38,SR(i)-SL(i),13);c.restore()});al(.3+.7*on,()=>text(s.x-330,s.y-190,230,'A',[[String(i+1),on>.5?(i==3?G:CY):'#8a90a0']],{stroke:20}))})}
-{const s1=A(4,'high')-.15,g1=A(4,'as')-.05,s2=A(4,'get')-.05,s3=A(4,'move')-.02,lo=A(4,'lower')-.10,m=A(5)-.10,mo=A(5,'more')-.08,re=A(5,'resistance')-.06,f=A(6,'full')-.20,hi=A(6,'higher')-.10;
- const sx=540,AX=1015,C=[[tH,.70,500,-470,sx,1120],[s1+.5,.74,500,-470,sx,1120],[g1,.76,500,-470,sx,1120],[s2+.42,.80,905,610,sx,1090],[s3,.81,905,610,sx,1090],[lo+.10,.81,1330,1545,sx,1090],[m,.82,1330,1545,sx,1090],[m+.70,.350,AX,820,sx,1110],[tG-.1,.356,AX,820,sx,1110],[f+.05,.80,1785,2290,sx,1110],[tT,.825,1785,2290,sx,1110],[tT+.85,.345,AX,820,sx,1110],[END+.6,.356,AX,820,sx,1110]];
- const lit=i=>{let v=i==0?sm((T-tH+.1)/.3)*(1-sm((T-s2)/.3)):i==1?sm((T-s2)/.3)*(1-sm((T-s3-.2)/.3)):i==2?sm((T-s3-.2)/.3)*(1-sm((T-m)/.3)):0;const k=[0,.28,.56,.84][i],w=sm((T-m-.35-k)/.25)*(1-sm((T-tG)/.3));v=Math.max(v,w);if(i==3)v=Math.max(v,sm((T-tG)/.3)*(1-.25*sm((T-hi)/.3)));if(T>tT&&i<3)v=Math.max(v,(i?.55:.8)*sm((T-tT)/.6));if(i==0)v=Math.max(v,sm((T-hi)/.25));return v};
- S(tH,99,()=>{c.save();cam3(C);stairs(lit);
-  if(T>m+.3){const q=sm((T-m-.35)/1.5)*(1-sm((T-tG)/.2));if(q>0){ // gradually more: the arrow starts thin and ends thick
-   const a=[1530,-850],b=[2380,1560],e=[lp(a[0],b[0],q),lp(a[1],b[1],q)],d=Math.atan2(b[1]-a[1],b[0]-a[0]),n=[-Math.sin(d),Math.cos(d)],w0=14,w1=lp(14,92,q);c.save();c.shadowColor=Y;c.shadowBlur=40;c.fillStyle=Y;c.beginPath();c.moveTo(a[0]+n[0]*w0,a[1]+n[1]*w0);c.lineTo(e[0]+n[0]*w1,e[1]+n[1]*w1);c.lineTo(e[0]+n[0]*w1*2.1,e[1]+n[1]*w1*2.1);c.lineTo(e[0]+Math.cos(d)*w1*2.6,e[1]+Math.sin(d)*w1*2.6);c.lineTo(e[0]-n[0]*w1*2.1,e[1]-n[1]*w1*2.1);c.lineTo(e[0]-n[0]*w1,e[1]-n[1]*w1);c.lineTo(a[0]-n[0]*w0,a[1]-n[1]*w0);c.closePath();c.fill();c.restore()}}
-  if(T>hi){const q=pr(hi,.35);c.save();c.shadowColor=Y;c.shadowBlur=70;c.fillStyle=Y;c.fillRect(AX-1600*q,30,3200*q,30);c.restore()}
+/** word on the wall next to its step: [x, y above the step, size, align] in world units */
+const WP=[[1400,-150,265,'l'],[-395,-165,265,'l'],[-395,-165,265,'l'],[-395,-165,265,'l']];
+function stairs(lit,word,gold=()=>0){ST.forEach((s,i)=>{const on=lit(i),a=stepArt(i);c.save();c.filter=`brightness(${(.24+.80*on).toFixed(3)}) saturate(${(.5+.5*on).toFixed(3)})`;c.drawImage(a.q,a.x,a.y);c.restore();
+  const col=i==3?G:CY;if(on>.03)al(on,()=>{c.save();c.shadowColor=col;c.shadowBlur=40;c.fillStyle=col;c.fillRect(SL(i),s.y+38,SR(i)-SL(i),15);c.restore()});
+  const gq=gold(i);if(gq>0){const m=1020,h=1950*gq;c.save();c.shadowColor=Y;c.shadowBlur=60;c.fillStyle=Y;c.fillRect(m-h,s.y+28,2*h,32);c.restore()} // behind the next figure, in front of its own step
+  const w=word(i);if(w>.01){const[x,y,z]=WP[i];al(w,()=>text(x,s.y+y,z,'A',[[s.w,i==3?G:W]],{left:1,stroke:26}))}})}
+{const g1=A(4,'as')-.05,s2=A(4,'get')-.05,s3=A(4,'move')-.02,lo=A(4,'lower')-.10,sb=A(4,'stable')-.12,m=A(5)-.10,gr=A(5,'gradually')-.10,re=A(5,'resistance')-.10,f=A(6,'full')-.20,hi=A(6,'higher')-.10,ab=.352,AY=.0;
+ const CX=i=>ST[i].x+[530,545,548,495][i],P0=(t,i,z,sy=1075,dy=-430)=>[t,z,CX(i),ST[i].y+dy,540,sy],ALL=t=>[t,ab,1020,560,540,938];
+ const C=[P0(tH,0,.755,985,-500),P0(sb-.05,0,.755,985,-500),[sb+.40,1.80,ST[0].x+835,-470,540,1010],[g1-.02,1.86,ST[0].x+835,-470,540,1010],P0(s2+.45,1,.765,1010),P0(s3,1,.775,1010),P0(lo+.12,2,.77,1055,-360),P0(m,2,.78,1055,-360),ALL(m+.62),ALL(tG-.1),P0(f+.05,3,.80,1060,-300),P0(tT,3,.815,1060,-300),ALL(tT+.80),ALL(99)];
+ const seq=[m+.45,gr-.02,gr+.30,gr+.62],all=i=>sm((T-seq[i])/.22)*(1-sm((T-tG+.05)/.2));
+ const lit=i=>{let v=i==0?sm((T-tH+.1)/.3)*(1-sm((T-s2)/.3)):i==1?sm((T-s2)/.3)*(1-sm((T-s3-.2)/.3)):i==2?sm((T-s3-.2)/.3)*(1-sm((T-m)/.3)):0;v=Math.max(v,all(i));if(i==3)v=Math.max(v,sm((T-tG)/.3));if(T>tT&&i<3)v=Math.max(v,(i?.72:.9)*sm((T-tT)/.6));if(i==0)v=Math.max(v,sm((T-hi)/.25));if(T>hi)v=Math.max(v,sm((T-A(6,'knees')-.05-i*.42)/.25));return v};
+ const word=i=>{const fin=T>tT+.35?(i==0||i==3?sm((T-tT-.35)/.25):0):0;return Math.max(all(i),fin)};
+ S(tH,99,()=>{c.save();cam3(C);stairs(lit,word,i=>{const t=i?A(6,'knees')+.05+i*.42:hi;return T>t?pr(t,.35):0});
+  if(T>gr){const q=sm((T-gr)/1.25)*(1-sm((T-tG+.1)/.2));if(q>0){ // gradually more: the arrow starts thin and ends thick
+   const a=[2225,-60],b=[2405,1230],e=[lp(a[0],b[0],q),lp(a[1],b[1],q)],d=Math.atan2(b[1]-a[1],b[0]-a[0]),n=[-Math.sin(d),Math.cos(d)],w0=12,w1=lp(12,72,q);c.save();c.shadowColor=Y;c.shadowBlur=30;c.fillStyle=Y;c.beginPath();c.moveTo(a[0]+n[0]*w0,a[1]+n[1]*w0);c.lineTo(e[0]+n[0]*w1,e[1]+n[1]*w1);c.lineTo(e[0]+n[0]*w1*2,e[1]+n[1]*w1*2);c.lineTo(e[0]+Math.cos(d)*w1*2.5,e[1]+Math.sin(d)*w1*2.5);c.lineTo(e[0]-n[0]*w1*2,e[1]-n[1]*w1*2);c.lineTo(e[0]-n[0]*w1,e[1]-n[1]*w1);c.lineTo(a[0]-n[0]*w0,a[1]-n[1]*w0);c.closePath();c.fill();c.restore()}}
   c.restore();
-  sfx('whoosh_soft',tH,.3);sfx('whoosh_fast',g1+.1,.3);sfx('es_thud',s2+.38,.3);sfx('whoosh_fast',s3,.3);sfx('es_thud',lo+.06,.3);sfx('whoosh_soft',m,.35);for(let i=0;i<4;i++)sfx('es_pop',m+.4+i*.28,.16+.05*i);sfx('whoosh_fast',tG,.3);sfx('es_chime',f+.1,.25);sfx('whoosh_swipe',tT,.35);sfx('es_impact',hi,.3);
-  topdark(300,420);
-  kt(60,190,190,'START HIGH',Y,A(4,'start')-.06,{a:'l',out:g1,snd:'pop_soft'});kt(60,375,130,'STABLE SURFACE',W,A(4,'stable')-.08,{a:'l',out:g1});
-  kt(1020,190,150,'GET STRONGER',W,s2,{a:'r',out:s3});kt(1020,200,176,'HANDS LOWER',Y,s3+.05,{a:'r',out:m-.02,snd:'pop_soft'});
-  kt(540,200,160,'SAME MOVEMENT',W,m+.02,{out:mo-.04});{const s0=156,w0=txtW([['MORE ',W]],s0,'A'),x0=540-txtW([['MORE RESISTANCE',W]],s0,'A')/2;kt(x0,210,s0,'MORE',W,mo,{a:'l',out:tG-.04});kt(x0+w0,210,s0,'RESISTANCE',Y,re,{a:'l',out:tG-.04,snd:'pop_soft'})};
-  kt(540,170,150,'THE GOAL',W,A(6,'goal')-.10,{out:tT});kt(540,350,180,'FULL PUSH-UP',G,f,{out:tT,snd:'pop_soft'});
-  {const s0=190,w0=txtW([['START ',W]],s0,'A'),x0=540-txtW([['START HIGHER',W]],s0,'A')/2;kt(x0,220,s0,'START',Y,A(6,'starting')-.08,{a:'l'});kt(x0+w0,220,s0,'HIGHER',Y,hi,{a:'l',snd:'es_thud',v:.3})}})}
+  sfx('whoosh_soft',tH,.25);sfx('es_thud',s2+.40,.28);sfx('es_thud',lo+.08,.28);sfx('whoosh_soft',m,.3);sfx('whoosh_soft',tG,.25);sfx('es_chime',f+.1,.22);sfx('whoosh_soft',tT,.3);sfx('es_impact',hi,.26);
+  {const near=T<m+.1||(T>tG+.3&&T<tT+.2);topdark(near?270:180,near?440:290)}
+  const lab=(w,t0,t1,col=W)=>kt(60,1455,150,w,col,t0,{a:'l',out:t1}); // the surface we look at
+  kt(540,205,250,'START HIGH',Y,A(4,'start')-.06,{out:g1});lab('COUNTER',A(4,'high')-.10,sb-.08);
+  kt(540,205,195,'GET STRONGER',W,s2,{out:s3});lab('BENCH',s2+.30,s3+.05);
+  kt(540,205,190,'HANDS LOWER',Y,s3+.05,{out:m-.02});lab('BOX',lo,m-.02);
+  kt(540,200,162,'SAME MOVEMENT',W,m+.02,{out:seq[0]+.10});kt(540,200,222,'RESISTANCE',Y,re,{out:tG-.04});
+  kt(540,175,160,'THE GOAL',W,A(6,'goal')-.10,{out:tT});kt(540,372,205,'FULL PUSH-UP',G,f,{out:tT});
+  {const s0=205,w0=txtW([['START ',W]],s0,'A'),x0=540-txtW([['START HIGHER',W]],s0,'A')/2;kt(x0,200,s0,'START',Y,A(6,'starting')-.08,{a:'l'});kt(x0+w0,200,s0,'HIGHER',Y,hi,{a:'l'})}})}
 
 function render(t){T=t;c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.shadowBlur=0;c.filter='none';c.fillStyle='#000';c.fillRect(0,0,1080,1920);for(const s of SC)if(T>=s.a&&T<s.b){c.save();s.fn();c.restore()}}
+
+/** cover frame in the channel's teal cover look, from the same drawings */
+function cover(){c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.shadowBlur=0;c.filter='none';c.fillStyle='#05908a';c.fillRect(0,0,1080,1920);c.textAlign='left';text(540,300,236,'A',[["CAN'T DO",W]]);text(540,548,236,'A',[['PUSH-UPS?',W]]);
+ c.save();c.translate(540,1560);c.scale(.80,.80);c.translate(-440,0);c.save();c.fillStyle='rgba(0,0,0,.22)';for(const[a,b]of[[-190,40],[720,1290]]){c.beginPath();c.ellipse((a+b)/2,8,(b-a)/2,20,0,0,7);c.fill()}c.restore();bench(725,0,294);fig('inc_a',0,0);c.restore();
+ c.save();c.strokeStyle='#0b0c10';c.fillStyle='#FFC629';c.lineJoin='round';c.lineWidth=12;c.beginPath();c.moveTo(705,1700);c.quadraticCurveTo(905,1660,915,1440);c.lineTo(975,1446);c.lineTo(893,1318);c.lineTo(806,1432);c.lineTo(862,1436);c.quadraticCurveTo(850,1600,690,1652);c.closePath();c.stroke();c.fill();c.restore()}

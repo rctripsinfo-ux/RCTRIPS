@@ -18,4 +18,6 @@
 | 29 Dec | Crunches Every Day but No Abs? (short36) | 0:56 | ? | ? | Owner's production brief, full character animation without ghosting, replaces short35; owner's teal cover (plate crunch, glowing abs, no text) on the last frame |
 | 30 Dec | Why Big Muscles Don't Always Mean More Strength (short37) | 0:35 | ? | ? | Owner's production brief: short31 black look + real bending arms (pull-up, bench), H vs new 60 kg athlete, 6 new images |
 | 31 Dec | Useless Squats? Your Heels Are Lifting (short38) | 0:34 | ? | ? | Owner's brief: two voices, two-pose method, knee-to-wall test, YES / NO question at the end |
+| 2 Jan | The Push-Up Staircase, incline or knee push-ups (short40) | 0:32 | ? | ? | ChatGPT direction, own library music 11; final approval pending, publication not confirmed |
+| 1 Jan | Lower Back Hurts on Deadlifts (short39) | 0:33 | ? | ? | V2, cleared audio version waits for approval; publication not confirmed |
 Scripts: shortNN/script.txt. Add a row + "what I improved" after every upload.

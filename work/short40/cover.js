@@ -1,0 +1,2 @@
+// node cover.js : writes cover.png (1080x1920)
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch({args:['--allow-file-access-from-files']}),p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file://'+__dirname+'/page.html');await p.evaluate(()=>init());fs.writeFileSync(__dirname+'/cover.png',Buffer.from((await p.evaluate(()=>{cover();return c.canvas.toDataURL('image/png')})).split(',')[1],'base64'));await b.close()})()
