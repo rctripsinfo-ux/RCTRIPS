@@ -1,4 +1,4 @@
-// node make.js : Instagram profile picture, highlight covers and story slides from existing drawings (no new images)
+// node make.js : Instagram profile picture and story slides from existing drawings. The highlight covers are own drawings, see art/
 const {chromium}=require('playwright'),fs=require('fs');
 const page=`<!doctype html><style>@font-face{font-family:Anton;src:url(../fonts/anton.woff2)}@font-face{font-family:M;src:url(../fonts/cap/Montserrat.ttf);font-weight:100 900}body{margin:0}</style><canvas id=k></canvas><script>
 const W='#fff',Y='#FFC629',R='#FF3434',G='#22C55E',CY='#32BCE3',TEAL='#05908A',RED='#C8171D';const IM={};const k=document.getElementById('k'),c=k.getContext('2d');
@@ -15,11 +15,6 @@ const floor=(y)=>{const g=c.createLinearGradient(0,y,0,y+170);g.addColorStop(0,'
 const box=(x,y,w,h,a)=>{c.fillStyle=a;c.fillRect(x,y,w,h);c.strokeStyle='#07080b';c.lineWidth=6;c.strokeRect(x,y,w,h)};
 const D={
  profile(){size(1080,1080,RED);const w=1980,x=540-w*.5035,y=-60;outline('hero_face_neutral',x,y,w,10);c.fillStyle=W;c.fillRect(x+w*.46,y+w*.10,w*.09,w*.09);put('hero_face_neutral',x,y,w);},
- cover_start_here(){size(1080,1920,TEAL);outline('curl_a',-325,545,1700,10);},
- cover_form_fixes(){size(1080,1920,TEAL);outline('sq_flat',205,325,660,9);tick(775,1260,105);},
- cover_abs(){size(1080,1920,TEAL);outline('curl_a',-1165,-690,3000,10);},
- cover_push_ups(){size(1080,1920,TEAL);outline('flo_a',-400,500,1500,10);},
- cover_your_wins(){size(1080,1920,TEAL);outline('hero_medal_v2',20,455,1040,9);},
  start_1(){size(1080,1920,'#000');outline('curl_a',190,620,790,3,'#cfd3da');const g=c.createLinearGradient(0,1480,0,1800);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'#000');c.fillStyle=g;c.fillRect(0,1480,1080,440);T(540,420,190,[['NEW HERE?',Y]]);T(540,560,104,[['MEET H, YOUR CARTOON COACH',W]]);},
  start_2(){size(1080,1920,'#000');T(540,440,190,[['ONE MISTAKE.',R]]);T(540,660,210,[['ONE FIX.',G]]);floor(1520);put('sq_up',60,780,440);put('sq_flat',570,780,440);M(540,1640,44,'Short form tips you can use today.');},
  start_3(){size(1080,1920,'#000');T(540,420,170,[['PICK YOUR START',W]]);[['FORM FIXES','Squats, ankles',Y],['ABS','Two moves, 3 days a week',CY],['PUSH-UPS','From zero to the floor',G]].forEach(([a,b,col],i)=>{const y=560+i*300;c.fillStyle='#14161c';c.beginPath();c.roundRect(70,y,940,250,26);c.fill();c.fillStyle=col;c.fillRect(70,y+30,14,190);T(130,y+138,112,[[a,col]],1);M(132,y+205,42,b,W,1)});M(540,1540,40,'Open the highlight with that name.');},
