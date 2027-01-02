@@ -53,3 +53,9 @@ Open points: three drawings per repetition, so the arm moves in steps while the 
 
 ## Refined opening rejected by the owner (2 Jan 2027): "first frame ... very boring"
 Three new first frames as stills, `../hooks/A.png` (same weight, giant dumbbell, a visual exaggeration), `B.png` (low camera, fist and dumbbell in front), `C.png` (burning biceps). Three new drawings, prompts in `../art/h1.tsv`, Codex 52 % to 53 % of the 5-hour window. Drawings so far: 10. OWNER CHOICE: PENDING. Nothing animated yet.
+
+## Complete restart: "The Interrupted Rest" (`FEEDBACK_4_OPENING_RECREATION.md`, 2 Jan 2027)
+All earlier openings and the three first-frame options are dropped. Two new complete scene illustrations, `../art/sit.png` and `../art/reach.png` (prompts `../art/i1.tsv`, `i2.tsv`), both accepted at the first try; Codex 54 % to 55 % of the 5-hour window. Bench, shoes and dumbbells stay in the same place in both.
+Keyframes: `../../final/short41_restart_keyframe_1.png` (RUSHING YOUR REST?) and `_2.png` (30 SECONDS?), built by `../opening3/make.js`. Changes in code: a little sharpening, the dim floor fades to pure black at the edges, scene placed higher so the hand and most of the dumbbells are less hidden by the app's own text.
+OWNER APPROVAL: PENDING. Nothing animated.
+Open points: between the two pictures there is no in-between drawing, so the reach will be a clean change of pose; in picture 2 the belt buckle is drawn a little differently; hand and dumbbells lie near the lower 20 percent, all text is at the top.
