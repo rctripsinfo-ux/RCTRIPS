@@ -62,38 +62,54 @@ const fadeB=(y0,y1)=>{const g=c.createLinearGradient(0,y0,0,y1);g.addColorStop(0
 const marks=(B,a,col=W)=>al(a,()=>{const[x0,y0,x1,y1]=B,l=54;c.strokeStyle=col;c.lineWidth=7;c.lineCap=c.lineJoin='round';for(const[x,y,i,j]of[[x0,y0,1,1],[x1,y0,-1,1],[x1,y1,-1,-1],[x0,y1,1,-1]]){c.beginPath();c.moveTo(x+i*l,y);c.lineTo(x,y);c.lineTo(x,y+j*l);c.stroke()}});
 const pose=K=>{let v=K[0][1];for(const[t,p]of K)if(FR()>=t-.001)v=p;return v};
 const shapeP=P=>{const n=P.length,g=(i,k)=>P[(i+n)%n][k];c.beginPath();c.moveTo(...P[0]);for(let i=0;i<n;i++){const f=k=>[g(i,k)+(g(i+1,k)-g(i-1,k))/7,g(i+1,k)-(g(i+2,k)-g(i,k))/7,g(i+1,k)],x=f(0),y=f(1);c.bezierCurveTo(x[0],y[0],x[1],y[1],x[2],y[2])}c.closePath()};
-// both deltoids, traced on light_a
-const DEL=[[[238,915],[241,895],[253,873],[273,855],[297,844],[325,839],[352,839],[376,843],[394,852],[407,867],[404,885],[394,903],[379,920],[363,934],[347,937],[330,927],[305,916],[275,911],[255,913]],[[570,858],[591,852],[612,854],[633,864],[651,881],[662,900],[669,923],[660,926],[651,928],[647,914],[633,896],[611,879],[588,866]]];
+// visible part of both deltoids, traced on the ink lines of every pose: [outline, origin edge (from, to), insertion]
+const DL={
+light_a:[[[[238,915],[241,895],[253,873],[273,855],[297,844],[325,839],[352,839],[376,843],[394,852],[407,867],[404,885],[394,903],[379,920],[363,934],[347,937],[330,927],[305,916],[275,911],[255,913]],[352,836],[372,930],[236,916]],[[[570,858],[591,852],[612,854],[633,864],[651,881],[662,900],[669,923],[660,926],[651,928],[647,914],[633,896],[611,879],[588,866]],[590,850],[572,860],[664,930]]],
+light_m:[[[[280,807],[300,798],[325,795],[352,799],[380,819],[402,844],[378,845],[352,850],[334,858],[326,862],[316,842],[300,822]],[362,800],[398,848],[270,818]],[[[555,841],[574,822],[600,809],[622,807],[645,812],[660,820],[646,835],[638,850],[636,863],[624,853],[600,848],[572,849]],[556,845],[598,806],[664,826]]],
+light_b:[[[[349,779],[371,784],[392,796],[407,813],[420,835],[402,845],[388,861],[379,884],[372,894],[362,862],[352,830],[347,804]],[418,832],[376,890],[344,776]],[[[534,824],[548,805],[570,790],[599,779],[604,800],[609,820],[611,851],[600,845],[580,839],[560,838],[545,838]],[536,826],[600,848],[604,776]]],
+light_am:[[[[243,893],[253,874],[272,856],[298,843],[325,837],[355,838],[380,845],[396,855],[404,866],[399,884],[384,904],[366,920],[346,927],[328,917],[306,901],[286,893],[264,890]],[366,838],[366,922],[240,896]],[[[562,857],[585,850],[607,849],[630,855],[650,868],[664,882],[673,893],[661,899],[648,912],[637,898],[618,880],[594,868]],[566,856],[612,878],[670,896]]],
+light_mb:[[[[340,781],[362,787],[386,800],[402,820],[413,840],[394,848],[378,862],[368,884],[360,893],[352,866],[344,838],[339,808]],[411,837],[364,888],[334,778]],[[[544,836],[556,817],[574,801],[597,790],[617,783],[620,805],[625,825],[624,860],[612,851],[594,844],[570,842],[552,843]],[546,838],[612,856],[622,778]]],
+heavy_b:[[[[326,785],[350,790],[373,799],[393,815],[412,840],[391,848],[375,862],[363,882],[352,870],[342,845],[330,825],[325,808]],[410,837],[364,878],[320,782]],[[[540,838],[552,820],[571,805],[595,793],[618,785],[622,805],[624,830],[622,867],[610,857],[590,849],[565,848],[550,846]],[541,840],[610,860],[622,782]]]};
+/** translucent deltoid: the ink shading stays visible, the edge is soft, fine fibres run from the collar bone to the upper arm */
+function deltoid(n,a){const D=DL[n];if(!D||a<=.01)return;for(const[P,o0,o1,ins]of D){c.save();shapeP(P);c.clip();
+ al(a*.80,()=>{c.globalCompositeOperation='color';const g=c.createLinearGradient((o0[0]+o1[0])/2,(o0[1]+o1[1])/2,...ins);g.addColorStop(0,'rgba(50,188,227,.72)');g.addColorStop(.45,CY);g.addColorStop(1,'rgba(50,188,227,.55)');c.fillStyle=g;c.fillRect(200,740,520,220)});
+ al(a*.34,()=>{c.globalCompositeOperation='multiply';c.fillStyle='#4f9fb8';c.fillRect(200,740,520,220)});
+ const mx=(o0[0]+o1[0])/2,my=(o0[1]+o1[1])/2;for(let i=0;i<9;i++){const q=i/8,x=lp(o0[0],o1[0],q),y=lp(o0[1],o1[1],q),bx=lp(x,ins[0],.45)+(x-mx)*.35,by=lp(y,ins[1],.45)+(y-my)*.35;al(a*(i%2?.30:.17),()=>{c.strokeStyle=i%2?'#0d4a5e':'#d9f6ff';c.lineWidth=i%2?1.5:1.1;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(bx,by,...ins);c.stroke()})}c.restore()}}
 
 // ---------------- times (spoken words)
-const he=A(1,'heaviest')-.06,gy=A(1,'build')-.10,wh=A(1,'and')-.10,t2=A(2)-.16,mc=A(2,'muscles'),dn=A(2,"don't")-.04,co=A(2,'count')-.06,t3=A(3)-.10,hd=A(3,'hard')-.05,ne=A(3,'near')-.05,t4=A(4)-.14,li=A(4,'lighter')-.06,CUTD=15.36;
+const he=A(1,'heaviest'),bu=A(1,'build')-.06,mu=A(1,'muscle')-.04,an=A(1,'and')-.06,ms=A(2,'muscles')-.04,ct=A(2,'count'),nu=A(2,'number')-.05,wt=A(2,'weight')-.04,t3=A(3)-.10,pu=A(3,'pushed')-.06,ne=A(3,'near'),en=A(3,'end')-.05,t4=A(4)-.14,li=A(4,'lighter')-.06;
 
-// 1 the choice at the rack: whole scene, the heavy pair, whole scene again with the eye led to the small pair
-const gm=A(1,'in')-.06,HEADQ=()=>head1([['LIGHT WEIGHTS ',W,-1],['WORK?',Y,-1]]);
-const wide=()=>{const q=cl(T/wh);c.save();c.translate(540,1100);c.scale(1+.025*q,1+.025*q);c.translate(-540,-1100);c.drawImage(IM.rack,0,34,1080,1920);if(T>gm){const m=eio(cl((T-gy)/.42)),B=[14,1056,556,1652],C=[516,1136,934,1322];marks(B.map((v,i)=>lp(v,C[i],m)),1,W)}c.restore();fadeB(1770,1900);HEADQ()};
-S(0,he,()=>{wide();sfx('iron',.06,.34)});
-S(he,gm,()=>{const q=cl((T-he)/(gm-he));c.save();put('rack',1.66+.03*q,300,1316,540,1010);marks([20,1030,556,1615],eo(cl((T-he-.08)/.16)),W);c.restore();topdark(215,470);fadeB(1700,1900);HEADQ();sfx('plates',he+.02,.34)});
-S(gm,wh,()=>{wide();sfx('es_click',gy+.34,.28)});
-S(wh,t2,()=>{const q=cl((T-wh)/(t2-wh));c.save();put('rack',1.86+.05*q,640,1196,520,1000);c.restore();fadeB(1640,1900);sfx('grip',wh+.02,.5)});
+// 1-3 one unbroken press: the camera only moves where the explanation moves on
+const press=[[0,'heavy_m'],[.34,'heavy_b'],[he-.18,'heavy_m'],[he+.14,'heavy_a'],[he+.80,'heavy_m'],[he+1.28,'heavy_b'],
+ [bu,'light_mb'],[an+.04,'light_m'],[an+.26,'light_am'],[an+.44,'light_a'],
+ [ms+.22,'light_am'],[ms+.38,'light_m'],[ms+.56,'light_mb'],[ct+.18,'light_m'],[ct+.34,'light_am'],[ct+.50,'light_a'],
+ // earlier reps: even, easy
+ ...[0,1].flatMap(i=>{const t=t3+.02+i*.98;return[[t,'light_am'],[t+.09,'light_m'],[t+.19,'light_mb'],[t+.56,'light_m'],[t+.68,'light_am'],[t+.80,'light_a']]}),
+ // a later rep: the same way up takes three times as long and slows down in the middle
+ [pu+.14,'light_am'],[pu+.54,'light_m'],[pu+1.42,'light_mb']];
+// camera: zoom, world point, screen point
+const CAM=[[0,1.37,406,760,540,835],[an-.02,1.42,406,760,540,843],[an+1.00,1.22,478,760,540,842],[t3-.30,1.22,478,760,540,842],[t3+.35,1.02,500,960,560,980],[pu,1.02,500,960,560,980],[t4,1.24,478,800,540,900]];
+const LOOK={light_a:[590,862],light_am:[600,850],light_m:[606,824],light_mb:[600,815],light_b:[574,800]};
+const lead=(x0,y0,y1,x2,y2,col,q)=>{if(q<=0)return;const L1=Math.abs(y1-y0),L2=Math.hypot(x2-x0,y2-y1),d=q*(L1+L2),u=Math.min(1,d/L1),v=cl((d-L1)/Math.max(1,L2));c.strokeStyle='#000';c.lineJoin='round';for(const[w,k]of[[11,'#000'],[5,col]]){c.strokeStyle=k;c.lineWidth=w;c.beginPath();c.moveTo(x0,y0);c.lineTo(x0,lp(y0,y1,u));if(v>0)c.lineTo(lp(x0,x2,v),lp(y1,y2,v));c.stroke()}if(q>=1){c.fillStyle='#000';c.beginPath();c.arc(x2,y2,13,0,7);c.fill();c.fillStyle=col;c.beginPath();c.arc(x2,y2,9,0,7);c.fill()}};
+const cap=(P,t0,t1)=>head1(P.map(([w,k])=>[w,k,t0]),t1);
+S(0,t4,()=>{const n=pose(press);c.save();const V=cam3(CAM.map(k=>[...k,0]));c.drawImage(IM[n],0,0,1080,1920);
+ // the same shoulder muscle on both sides of the match cut; later: the muscle that is being pushed
+ const a1=sm((T-bu+.62)/.30)*(1-sm((T-an+.16)/.16)),a2=sm((T-ms)/.25)*(1-sm((T-nu+.10)/.25)),a3=sm((T-pu-.54)/.30);deltoid(n,Math.max(a1,a2,a3*.95));
+ c.restore();
+ // what is written on the weight against what the muscle has to do
+ const ld=sm((T-nu)/.22)*(1-sm((T-t3+.24)/.18)),ef=eo(cl((T-ms-.04)/.17))*(1-sm((T-t3+.24)/.18));
+ if(ld>0){const D=V.S(205,745);al(.60*ld,()=>{const g=c.createRadialGradient(D[0],D[1],150,D[0],D[1],430);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'#000');c.fillStyle=g;c.fillRect(0,300,1080,1620)})}
+ if(T>ms&&ef>0){const p=V.S(...(LOOK[n]||LOOK.light_a)),x=V.S(590,0)[0];al(ef*(1-.5*ld*(1-sm((T-wt)/.2))),()=>{F(124,'A');c.textBaseline='alphabetic';c.fillStyle=Y;c.fillText('EFFORT',600,204);lead(x,236,p[1]-60,p[0],p[1],Y,eio(cl((T-ms-.08)/.30)))})}
+ if(ld>0){const p=V.S(138,738);al(ld,()=>{F(124,'A');c.textBaseline='alphabetic';c.fillStyle=W;c.fillText('LOAD',90,204);lead(p[0],236,p[1]-40,p[0],p[1],W,eio(cl((T-nu-.04)/.26)))});neq(460,172,124,wt,t3-.10)}
+ fadeB(1680,1880);
+ head1([['NEED ',W,-1],['HEAVY ',Y,-1],['WEIGHTS?',W,-1]],bu-.14);
+ cap([['SAME ',W],['MUSCLE',CY]],mu,an+.55);
+ cap([['EARLIER ',W],['REPS',W]],t3+.10,pu-.12);cap([['LATER ',Y],['REPS',W]],pu+.02,en-.14);cap([['MORE ',W],['CHALLENGING',Y]],en,t4-.10);
+ sfx('plates',.02,.34);sfx('iron',.36,.26);sfx('grip',he+.16,.30);sfx('plates',he+1.28,.28);sfx('iron',bu,.34);sfx('es_click',mu,.20);sfx('es_click',ms+.02,.20);sfx('es_click',nu+.02,.26);sfx('es_click',wt,.22);
+ sfx('iron',t3+.29,.14);sfx('iron',t3+1.27,.14);sfx('grip',pu+.46,.36);sfx('iron',pu+1.44,.24);sfx('es_click',en,.20)});
 
-// 2 more than weight: the same dumbbell, now in his hand; one controlled move back to the press position
-const near2=()=>{const q=eio(cl((T-t2)/.85));put(T<t3-.12?'light_a':'light_m',Math.exp(lp(Math.log(1.7),Math.log(1.34),q)),lp(262,460,q),lp(772,600,q),lp(470,540,q),lp(1000,440,q))};
-S(t2,t3,()=>{c.save();near2();const a=eio(cl((T-co)/.55)),o=1-cl((T-t3+.34)/.18);
- if(a>0&&o>0)for(const P of DEL){c.save();c.beginPath();c.rect(0,830,1080,112*a);c.clip();al(.55*o,()=>{c.save();shapeP(P);c.clip();c.globalCompositeOperation='color';c.fillStyle=CY;c.fillRect(200,800,520,200);c.restore()});al(.95*o,()=>{shapeP(P);c.strokeStyle=CY;c.lineWidth=2.6;c.stroke()});c.restore()}c.restore();fadeB(1500,1860);
- // the weight tag on the dumbbell: shown, then it loses its importance
- const g=eo(cl((T-t2-.75)/.18)),f=sm((T-dn)/.35);if(g>0)al(g*lp(1,.0,sm((T-co)/.25)),()=>{const x=212,y=488;c.strokeStyle='#d7dbe2';c.lineWidth=4;c.beginPath();c.moveTo(x,y+48);c.lineTo(x,y+118);c.stroke();c.fillStyle='#0b0c0f';c.strokeStyle='#fff';c.lineWidth=6;c.beginPath();c.moveTo(x-82,y-26);c.lineTo(x-60,y-50);c.lineTo(x+60,y-50);c.lineTo(x+82,y-26);c.lineTo(x+82,y+50);c.lineTo(x-82,y+50);c.closePath();c.fill();c.stroke();c.fillStyle='#fff';c.beginPath();c.arc(x,y-32,7,0,7);c.fill();al(lp(1,.35,f),()=>text(x,y+14,64,'A',[['KG',W]]));if(f>0){c.strokeStyle=W;c.lineWidth=9;c.lineCap='round';c.beginPath();c.moveTo(x-64,y+34);c.lineTo(x-64+128*f,y+34-50*f);c.stroke()}});
- head1([['MORE THAN ',W,A(2,'actually')-.06],['WEIGHT',Y,co+.04]],t3-.16);sfx('iron',t2+.02,.12);sfx('es_click',t2+.76,.20);sfx('es_click',co+.05,.30)});
-
-// 3 a challenging set: fixed camera, one normal repetition, then a slower one
-S(t3,t4,()=>{const a=t3,K=[[0,'light_b'],[a+.42,'light_m'],[a+.60,'light_a'],[a+1.02,'light_m'],[a+1.20,'light_b'],[a+1.62,'light_m'],[a+1.80,'light_a'],[ne-.28,'light_m'],[ne+.42,'light_b'],[ne+1.04,'light_m'],[t4-.14,'light_a']];c.save();put(pose(K),1,540,960,612,930);c.restore();fadeB(1770,1880);
- const n=6,b0=a+.25,b1=A(3,'end')+.20;for(let i=0;i<n;i++){const t=lp(b0,b1,i/(n-1)),q=eo(cl((T-t)/.20)),h=70+i*i*9+i*14,x=84+i*33,last=i>n-3;c.fillStyle='#23262d';c.fillRect(x,1450-h,22,h);if(q>0){c.fillStyle=last?Y:W;c.fillRect(x,1450-h*q,22,h*q)}}
- al(eo(cl((T-a-.25)/.2)),()=>text(84,1500,46,'A',[['EFFORT',W]],{left:1}));
- head1([['A ',W,hd],['CHALLENGING ',Y,hd],['SET',W,hd+.18]],t4-.12);sfx('iron',a+1.20,.12);sfx('iron',ne+.44,.16);sfx('es_click',b1,.25)});
-
-// 4 two loads, one camera: first the heavy pair, then the light one
-const card=(t0,t1)=>{const q=eo(cl((T-t0)/.17))*(t1?1-cl((T-t1)/.14):1);if(q<=0)return;al(q,()=>{F(34,'M');const s='RESEARCH REVIEW — 2017',w=c.measureText(s).width+48;c.fillStyle='#15171c';c.strokeStyle='#8d94a1';c.lineWidth=3;rr(90,236,w,62,10);c.fill();c.stroke();F(34,'M');c.textBaseline='middle';c.fillStyle=W;c.fillText(s,114,268)})};
-S(t4,99,()=>{const a=t4,K=[[0,'heavy_a'],[a+.30,'heavy_m'],[a+.52,'heavy_b'],[li,'light_b'],[li+.48,'light_m'],[li+.68,'light_a'],[li+1.12,'light_m'],[li+1.32,'light_b']],L=T>=li;c.save();put(pose(K),1.12,500,900,532,1024);c.restore();fadeB(1560,1860);card(a+.06);
- if(!L)head1([['HEAVIER',W,a+.04]],0,204,880,124);else head1([['LIGHTER',W,li]],0,204,880,124);
- const q=eio(cl((T-(L?li:a)-.10)/.35)),x0=(F(124,'A'),90+c.measureText(L?'LIGHTER':'HEAVIER').width+34);if(q>0){c.strokeStyle=Y;c.fillStyle=Y;c.lineWidth=12;c.lineCap='butt';const x1=lp(x0,900,q);c.beginPath();c.moveTo(x0,154);c.lineTo(x1-20,154);c.stroke();c.beginPath();c.moveTo(x1-26,126);c.lineTo(x1+18,154);c.lineTo(x1-26,182);c.fill()}
- sfx('plates',a+.02,.34);sfx('plates',a+.54,.20);sfx('iron',li,.20);sfx('es_click',li+.02,.22)});
+// 4 what studies found: both loads on the rack, one slow move towards the light pair. He chooses a weight, he is not in an experiment.
+const source=(t0)=>{const q=eo(cl((T-t0)/.17));if(q<=0)return;al(q,()=>{const s='SCHOENFELD ET AL. 2017';F(36,'M');const w=c.measureText(s).width;c.fillStyle='#0b0c0f';c.fillRect(90,1452,w+50,66);c.fillStyle=CY;c.fillRect(90,1452,7,66);c.textBaseline='middle';c.fillStyle=W;F(36,'M');c.fillText(s,118,1486)})};
+S(t4,99,()=>{const q=eio(cl((T-t4-.15)/1.75));c.save();put('rack',Math.exp(lp(0,Math.log(1.50),q)),lp(540,690,q),lp(1090,1100,q),540,lp(1124,980,q));c.restore();al(q,()=>topdark(215,420));fadeB(1560,1860);source(A(4)+.02);
+ head1([['LIGHTER ',Y,li],['WEIGHTS',W,A(4,'weights')-.05]]);sfx('grip',t4+.04,.4);sfx('es_click',li,.22)});
 function render(t){T=t;c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.shadowBlur=0;c.filter='none';c.fillStyle='#000';c.fillRect(0,0,1080,1920);for(const s of SC)if(T>=s.a&&T<s.b){c.save();s.fn();c.restore()}}

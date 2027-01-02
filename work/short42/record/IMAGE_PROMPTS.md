@@ -19,3 +19,13 @@ The first picture shows the exact drawing style, skin colour, light and small du
 References: rack_v1.png
 
 Edit of the picture. EVERYTHING stays exactly the same: man, face, pose, hands, small dumbbells, big dumbbell on the top tier, rack, camera, light, colours, floor, black background, drawing style. ADD ONLY ONE THING: the second dumbbell of the heavy pair, identical in size and design to the big one on the top tier, lying safely on the LOWER tier of the rack directly below the big one, in the same direction and perspective, partly in front of his left-side leg, with natural contact shadow. No text.
+
+## light_am.png
+References: light_a.png,light_m.png
+
+Edit of the FIRST picture. EVERYTHING stays exactly the same and on exactly the same place and size: man's head, face, torso, belt, shorts, legs, shoes, bench, floor, shadows, neutral white light, natural matte peach skin colour, camera, black background, ink comic drawing style. CHANGE ONLY both arms with the same two small dumbbells: an in-between position of the same seated shoulder press, exactly HALFWAY between the arms of the FIRST picture and the arms of the SECOND picture: the fists are at the height of the forehead, elbows a little below the shoulders and pointing outwards, forearms vertical. Both small dumbbells horizontal, same size and design, completely visible. Palms facing forward, wrists straight and stacked over the elbows. Anatomically correct: two arms, natural shoulders, elbows and wrists, each hand exactly five fingers closed around the handle. No text, no numbers.
+
+## light_mb.png
+References: light_m.png,light_b.png
+
+Edit of the FIRST picture. EVERYTHING stays exactly the same and on exactly the same place and size: man's head, face, torso, belt, shorts, legs, shoes, bench, floor, shadows, neutral white light, natural matte peach skin colour, camera, black background, ink comic drawing style. CHANGE ONLY both arms with the same two small dumbbells: an in-between position of the same seated shoulder press, exactly HALFWAY between the arms of the FIRST picture and the arms of the SECOND picture: the fists are clearly above the top of the head, elbows above the shoulders and bent about 130 degrees, upper arms rising steeply, dumbbells a little closer together. Both small dumbbells horizontal, same size and design, completely visible. Palms facing forward, wrists straight and stacked over the elbows. Anatomically correct: two arms, natural shoulders, elbows and wrists, each hand exactly five fingers closed around the handle. No text, no numbers.
