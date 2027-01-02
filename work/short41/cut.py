@@ -11,4 +11,5 @@ for n in [x for x in('curl_a','curl_m','curl_b','strain','tired','prep','seat','
         if a<150 or (x==0 or y==0): continue
         ys,xs=np.where(lab==i);j=np.argmax(cv2.distanceTransform((lab==i).astype(np.uint8),2,3)[ys,xs]);print(n,'gap',(int(xs[j]),int(ys[j])),a);seeds.append((int(xs[j]),int(ys[j])))
     seeds=[s for s in seeds if not(s[1]<H*.30 and raw[max(0,s[1]-45):s[1]+45,max(0,s[0]-45):s[0]+45].reshape(-1,3).mean(0)[2]>150 and n!='x')]
+    if n=='curl_b': seeds.append((646,413)) # small gap beside the far wrist
     b=matte(n,seeds);b[...,:3]*=b[...,3:]/255;o=np.clip(cv2.resize(rim(cv2.copyMakeBorder(b,10,10,10,10,cv2.BORDER_CONSTANT),px=3),None,fx=2,fy=2,interpolation=cv2.INTER_CUBIC),0,255);o[...,:3]=np.clip(o[...,:3]+.7*(o[...,:3]-cv2.GaussianBlur(o[...,:3],(0,0),2)),0,o[...,3:]);save(n,o) # stored at 2x for close-ups

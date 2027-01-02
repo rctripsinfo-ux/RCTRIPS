@@ -26,7 +26,7 @@ const bubble=(x,y,w,h,parts,s,to,t0,out=99)=>{const q=pr(t0,.22,back);if(T<t0)re
 function curve(pts,q,col,lw,o={}){if(q<=0)return;const S=[];for(let i=0;i<pts.length-1;i++){const a=pts[Math.max(0,i-1)],b=pts[i],d=pts[i+1],e=pts[Math.min(pts.length-1,i+2)];for(let j=0;j<14;j++){const t=j/14,f=u=>.5*(2*b[u]+(d[u]-a[u])*t+(2*a[u]-5*b[u]+4*d[u]-e[u])*t*t+(3*b[u]-a[u]-3*d[u]+e[u])*t*t*t);S.push([f(0),f(1)])}}S.push(pts[pts.length-1]);const n=Math.max(1,Math.floor(q*(S.length-1)));c.save();c.shadowColor=col;c.shadowBlur=o.blur??20;c.strokeStyle=col;c.lineWidth=lw;c.lineCap=c.lineJoin='round';if(o.dash)c.setLineDash(o.dash);c.beginPath();c.moveTo(...S[0]);for(let i=1;i<=n;i++)c.lineTo(...S[i]);c.stroke();c.setLineDash([]);if(o.dots)for(let i=0;i<=n;i+=14)jt(S[i],col,lw*.85);if(o.head){const a=S[Math.max(0,n-3)],b=S[n],d=Math.atan2(b[1]-a[1],b[0]-a[0]);c.translate(...b);c.rotate(d);c.fillStyle=col;c.beginPath();c.moveTo(-lw*.6,-lw*2);c.lineTo(lw*3,0);c.lineTo(-lw*.6,lw*2);c.fill()}c.restore()}
 /** arrow pointing left, with a tail that grows */
 const larrow=(x0,x1,y,col,t0,lw=34)=>{const q=pr(t0,.30,back);if(T<t0)return;sfx('swish',t0,.35);const e=x0+(x1-x0)*q+10*Math.sin(T*9);c.save();c.shadowColor=col;c.shadowBlur=18;c.fillStyle=col;c.fillRect(e+lw*1.6,y-lw/2,Math.max(0,x0-e-lw*1.6),lw);c.beginPath();c.moveTo(e+lw*1.8,y-lw*1.5);c.lineTo(e,y);c.lineTo(e+lw*1.8,y+lw*1.5);c.fill();c.restore()};
-const label=(x,y,s,parts,col,t0)=>{if(T<t0)return;sfx('click_soft',t0,.4);al(pr(t0,.16),()=>{const w=txtW(parts,s,'A')+s*.8;rr(x-w/2,y-s*.82,w,s*1.6,s*.35);c.fillStyle='rgba(0,0,0,.92)';c.fill();c.strokeStyle=col;c.lineWidth=6;c.stroke();text(x,y+s*.03,s,'A',parts)})};
+const label=(x,y,s,parts,col,t0)=>{if(T<t0)return;sfx('click_soft',t0,.4);al(pr(t0,.16),()=>{const w=txtW(parts,s,'A')+s*.8;rr(x-w/2,y-s*.82,w,s*1.6,s*.35);c.fillStyle='#000';c.fill();c.strokeStyle=col;c.lineWidth=6;c.stroke();text(x,y+s*.03,s,'A',parts)})};
 
 
 /** one word slides up out of a mask exactly when it is spoken. a: l c r */
@@ -48,62 +48,22 @@ const neq=(x,y,s,t0,out)=>{if(T<t0||(out&&T>out))return;const q=back(cl((T-t0)/.
 /** words of one line in fixed places; each one rises out of its mask when it is spoken: W=[[word,colour,t],...]; NEQ = drawn sign */
 function row(y,s,W_,o={}){F(s,'A');const gap=s*.24,w=W_.map(q=>q[0]=='NEQ'?s*.62:txtW([[q[0],q[1]]],s,'A')),tot=w.reduce((a,b)=>a+b)+gap*(w.length-1),mx=o.max||990;if(tot>mx)return row(y,s*mx/tot,W_,o);let x=o.x??(540-tot/2);W_.forEach((q,i)=>{if(q[0]=='NEQ')neq(x+w[i]/2,y,s,q[2],o.out);else kt(x,y,s,q[0],q[1],q[2],{a:'l',out:o.out});x+=w[i]+gap})}
 
-// ================= OBJECTS of this Short
-/** complete drawing, world = pixels of the drawing (stored at 2x) */
-const fig=(n,g=0)=>{const i=IM[n];if(g>0)c.filter=`grayscale(${g}) brightness(${1-.12*g})`;c.drawImage(i,-10,-10,i.width/2,i.height/2);c.filter='none'};
-const pad=(x,y,rx,ry)=>{c.save();c.translate(x,y);c.scale(rx,ry);const g=c.createRadialGradient(0,0,.05,0,0,1);g.addColorStop(0,'rgba(122,132,152,.60)');g.addColorStop(.55,'rgba(70,77,92,.35)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.beginPath();c.arc(0,0,1,0,7);c.fill();c.restore()};
-const shake=(t0,a=16)=>{const u=T-t0;if(u<0||u>.35)return;const k=a*(1-u/.35);c.translate(Math.sin(u*95)*k,Math.cos(u*80)*k)};
-/** biceps of the near arm, traced along the ink lines of each single drawing. p outline, ax muscle direction */
-const BI={curl_a:{p:[[322,441],[340,427],[358,417],[375,408],[381,425],[383,452],[380,478],[373,505],[362,532],[350,553],[334,561],[319,556],[314,535],[318,500],[317,470]],ax:[362,414,328,558]},
- curl_m:{p:[[298,441],[312,429],[335,418],[364,407],[370,425],[370,450],[365,475],[354,499],[338,518],[325,513],[308,510],[293,511],[287,497],[288,475],[294,455]],ax:[345,414,312,512]},
- curl_b:{p:[[262,426],[282,427],[300,424],[312,418],[314,428],[309,444],[304,456],[297,468],[284,475],[268,479],[255,478],[249,468],[248,454],[252,438]],ax:[300,422,264,480]},
- strain:{p:[[280,425],[300,418],[325,412],[345,409],[362,406],[367,420],[369,440],[366,460],[361,477],[348,497],[334,486],[320,481],[304,481],[286,487],[275,490],[270,474],[272,455]],ax:[335,410,300,484]},
- prep:{p:[[245,627],[280,613],[334,607],[341,640],[345,680],[340,720],[327,764],[307,804],[284,832],[251,847],[240,839],[238,815],[226,768],[217,720],[222,670],[231,640]],ax:[310,611,258,845]}};
-const path=P=>{const n=P.length,g=(i,k)=>P[(i+n)%n][k];c.beginPath();c.moveTo(...P[0]);for(let i=0;i<n;i++){const f=k=>[g(i,k)+(g(i+1,k)-g(i-1,k))/7,g(i+1,k)-(g(i+2,k)-g(i,k))/7,g(i+1,k)],x=f(0),y=f(1);c.bezierCurveTo(x[0],y[0],x[1],y[1],x[2],y[2])}c.closePath()};
-/** q = how far the scan has run along the muscle, h = heat 0..1, lw = line width in drawing pixels */
-function muscle(n,q,h=0,lw=2){if(q<=0)return;const{p,ax}=BI[n],L=Math.hypot(ax[2]-ax[0],ax[3]-ax[1]),d=[(ax[2]-ax[0])/L,(ax[3]-ax[1])/L],R0=L*.85;
- if(h>0){c.save();al(h,()=>{for(const[w,a]of[[L*.34,.10],[L*.20,.16],[L*.09,.28]]){path(p);c.lineJoin='round';c.strokeStyle=`rgba(255,52,52,${a})`;c.lineWidth=w;c.stroke()}});c.restore()}
- c.save();path(p);c.clip();c.save();c.translate(ax[0],ax[1]);c.rotate(Math.atan2(d[1],d[0]));c.beginPath();c.rect(-L*.4,-R0*2,L*.4+L*1.3*q,R0*4);c.clip();
- c.globalCompositeOperation='color';c.fillStyle=CY;c.fillRect(-L,-R0*2,L*3,R0*4);c.globalCompositeOperation='overlay';c.globalAlpha*=.45;c.fillRect(-L,-R0*2,L*3,R0*4);c.globalAlpha/=.45;c.globalCompositeOperation='source-over';
- c.strokeStyle='rgba(215,248,255,.50)';c.lineWidth=lw*.45;for(let i=-7;i<=7;i++){c.beginPath();c.moveTo(-L*.05,i*L*.035);c.quadraticCurveTo(L*.5,i*L*.085,L*1.05,i*L*.03);c.stroke()}
- if(h>0){const g=c.createLinearGradient(0,0,L,0);g.addColorStop(0,'rgba(255,52,52,0)');g.addColorStop(.5,`rgba(255,52,52,${.55*h})`);g.addColorStop(1,'rgba(255,52,52,0)');c.fillStyle=g;c.fillRect(-L,-R0*2,L*3,R0*4)}
- if(q<1){c.fillStyle='#fff';c.fillRect(L*1.3*q-lw*1.4,-R0*2,lw*1.4,R0*4)}c.restore();c.restore();al(cl(q*1.5-.5),()=>{path(p);c.strokeStyle=CY;c.lineWidth=lw;c.lineJoin='round';c.stroke()})}
-/** compact label: 30 SEC (yellow) REST (white) on a tilted comic plate */
-function tag(x,y,s,t0,o={}){const q=t0<-5?1:back(cl((T-t0)/.18));if(T<t0)return;c.save();c.translate(x,y);c.rotate(o.rot??-.06);c.scale(q*(o.sx||1),q*(o.sy||1));F(s,'A');const a=[['30 SEC',Y]],w=Math.max(txtW(a,s,'A'),txtW([['REST',W]],s,'A'))+s*.5,h=s*2.35;if(o.one){const P=[['30 SEC ',Y],['REST',W]],w1=txtW(P,s,'A')+s*.6;c.fillStyle='#000';c.strokeStyle='#fff';c.lineWidth=s*.07;c.beginPath();c.rect(-w1/2,-s*.72,w1,s*1.44);c.fill();c.stroke();text(0,s*.03,s,'A',P)}else{c.fillStyle='#000';c.strokeStyle='#fff';c.lineWidth=s*.07;c.beginPath();c.rect(-w/2,-h/2,w,h);c.fill();c.stroke();text(0,-s*.52,s,'A',a);text(0,s*.58,s,'A',[['REST',W]])}c.restore()}
-/** comic panel: slanted frame, e = how far the frame is pushed outside the picture */
-function panel(P,fn,lw=12){c.save();const tr=()=>{c.beginPath();P.forEach((z,i)=>c[i?'lineTo':'moveTo'](...z));c.closePath()};tr();c.save();c.clip();c.fillStyle='#000';c.fillRect(-9000,-9000,20000,20000);fn();c.restore();tr();c.strokeStyle='#fff';c.lineWidth=lw;c.lineJoin='miter';c.stroke();c.restore()}
-
-// ---------------- times (spoken words)
-const c30=A(1,'30')-.02,r0=2.60,r1=2.84,rB=3.04,rB2=3.50,rA=3.70,t2=A(2)-.06,mu=A(2,'muscle')-.06,bu=A(2,'burn')-.08,no=A(2,"doesn't")-.08,gr=A(2,'building')-.08,t3=A(3)-.12,t4=A(4)-.14;
-
-// 1 THE SET THAT FAILS: dumbbells rise into the picture, H is stuck, punch-in, freeze on "30"
-const strainShot=()=>{const frz=T>c30&&T<c30+.42,am=T>r0?0:frz?0:cl((T-.18)/.3);c.save();cam3([[0,3.0,345,700,540,1120],[.14,3.0,345,560,540,1150],[.52,1.60,520,345,540,995],[1.14,1.63,520,345,540,1000],[c30,2.35,400,380,520,1075],[2.06,2.39,400,380,520,1075],[2.34,3.35,470,200,640,760],[r0,3.42,470,200,640,760]].map(k=>[...k,k[0]<.2?-.05:k[0]<1.2?-.035:-.05]));const n=T<.10?'curl_m':'strain';c.translate(am*1.5*Math.sin(T*61),am*1.1*Math.sin(T*47+1));fig(n);c.restore()};
-S(0,r0,()=>{c.save();shake(c30,16);strainShot();c.restore();if(T>c30&&T<c30+.07)al(.35,()=>{c.fillStyle='#fff';c.fillRect(0,0,1080,1920)});if(T<c30-.02)topdark(440,520);
- if(T<c30-.02){kt(540,150,190,"WHY CAN'T HE",W,.02,{out:c30-.16});kt(540,372,235,'FINISH?',Y,.30,{out:c30-.16})}
- tag(218,470,128,c30);sfx('hit_low',.02,.75);sfx('iron',.10,.40);sfx('hit_low',c30,.80);sfx('panel',c30+.02,.35)});
-// 2 REWIND: the frozen picture becomes the last panel of a strip, the camera runs backwards over the panels
-const STEP=1180,para=(i,e)=>{const x=i*STEP,s=70;return[[x+s-e,-e],[x+1080+s*.4+e,-e],[x+1080-s+e,1920+e],[x-s*.4-e,1920+e]]};
-const prepFull=g=>{c.save();c.translate(540,1010);c.scale(1.17,1.17);c.translate(-470,-836);fig('prep',g);c.restore()};
-const closeK=[[t2-.02,4.15,318,470,540,985],[no-.10,4.35,306,458,540,985]];
-S(r0,t2,()=>{const e0=eio(cl((T-r0)/(r1-r0))),e1=eio(cl((T-3.80)/(t2-3.80))),z=lp(1,.78,e0)*lp(1,1/.78,e1),cx=kv([[r0,2*STEP+540],[r1-.05,2*STEP+540],[rB,STEP+395],[rB2,STEP+380],[rA,540]]);c.save();c.translate(540,960);c.scale(z,z);c.translate(-cx,-960);
- if(T<rB+.02)panel(para(2,150*(1-e0)),()=>{c.save();c.translate(2*STEP,0);strainShot();tag(218,470,128,-9);c.restore()});
- panel(para(1,0),()=>{c.save();c.translate(STEP,0);prepFull(.9*sm((rB2+.1-T)/.2+1));c.restore()});
- panel(para(0,220*e1),()=>{const n=T<3.70?'tired':T<3.82?'curl_a':'curl_m';c.save();cam3([[3.5,1.32,478,470,540,980],[3.78,1.32,478,470,540,980],[t2-.02,4.15,318,470,540,985]]);fig(n,.9*(1-sm((T-3.78)/.25)));c.restore()});
- if(T<rA)tag(STEP-48,1000,112,-9,{rot:-.06});c.restore();
- if(T<t2-.1&&(T*6%1)<.72){c.fillStyle=Y;for(const x of[70,150]){c.beginPath();c.moveTo(x+72,70);c.lineTo(x,118);c.lineTo(x+72,166);c.fill()}}
- sfx('rewind',r0+.05,.75);sfx('panel',rB,.35);sfx('panel',rA,.35)});
-// 3 BURN is not GROWTH: working muscle close up, then the whole exercise
-S(t2,t3,()=>{const K=[[t2,1],[4.60,2],[5.52,1],[5.68,0],[6.10,1],[6.25,2],[6.92,1],[7.08,0]],n=['curl_a','curl_m','curl_b'][at(K,FR())],w=eio(cl((T-no+.06)/.34));c.save();cam3([...closeK,[no-.06,4.35,306,458,540,985],[no+.28,1.13,487,600,540,1222],[t3,1.16,487,600,540,1222]]);fig(n);const h=pr(bu,.25)*(1-.75*sm((T-no-.5)/.4))*(.82+.18*Math.sin(T*9));muscle(n,eo(cl((T-mu)/.34)),h,lp(1.5,3.6,w));c.restore();
- if(T<no+.1)kt(540,265,420,'BURN',R,bu,{out:no-.20});row(190,250,[['BURN',R,no+.02],['NEQ',W,no+.10]]);kt(540,462,290,'GROWTH',Y,gr,{});sfx('es_rise',mu,.16);sfx('es_click',no+.10,.6);sfx('hit_low',gr,.35);sfx('iron',4.60,.14);sfx('iron',6.25,.14)});
-// 4 TOO SOON: previous set ends, 30 SEC REST, he sits for a moment and grips the weights again
-const e3=A(3,'enough')-.06,cl3=A(3,'recover'),g0=9.64;
-S(t3,g0,()=>{const Yc=kv([[8.34,0],[8.60,1170],[8.92,1190],[9.14,2340]]);c.save();c.translate(0,-Yc);
- panel([[-40,-60],[1120,-60],[1120,1900],[-40,1980]],()=>{c.save();cam3([[t3,1.70,500,190,540,450],[8.02,1.74,500,200,540,450],[8.36,1.56,470,800,540,1060]]);fig('tired');c.restore()});
- panel([[-40,2420],[1120,2340],[1120,4400],[-40,4400]],()=>{c.save();cam3([[8.3,1.15,470,820,540,2340+1040],[9.30,1.18,470,820,540,2340+1040],[g0,3.5,800,1332,540,2340+1010]]);pad(470,1440,520,70);fig('seat');c.restore()});
- tag(540,2155,150,-9,{one:1,rot:-.07});c.restore();sfx('es_whoosh',8.36,.30);sfx('panel',8.62,.45);sfx('es_swish',8.95,.25)});
-const grip=()=>{c.save();shake(g0,10);cam3([[g0,2.15,300,1300,540,1115],[9.86,2.2,300,1300,540,1115],[10.34,2.55,283,725,540,960],[e3,2.62,283,725,540,960]]);fig('prep');muscle('prep',eo(cl((T-10.22)/.3)),.9*(.8+.2*Math.sin(T*9)),2.6);c.restore()};
-S(g0,e3,()=>{grip();sfx('iron',g0,.55);sfx('es_rise',10.1,.16)});
-S(e3,t4,()=>{const q=eo(cl((T-e3)/.18)),cz=eio(cl((T-e3-.24)/(cl3-e3-.24))),gap=lp(300,26,cz),m=945,up=-(1-q)*1000,dn=(1-q)*1000,zz=1+.035*ss(e3,t4-e3);if(q<.999)grip();c.save();shake(cl3,18);c.save();c.translate(0,up-gap/2);panel([[-40,-400],[1120,-400],[1120,m-45],[-40,m+45]],()=>{c.save();c.translate(540,560+gap/2);c.scale(3.0*zz,3.0*zz);c.translate(-448,-262);fig('tired');c.restore()});c.restore();
- c.save();c.translate(0,dn+gap/2);panel([[-40,m+45],[1120,m-45],[1120,2500],[-40,2500]],()=>{c.save();c.translate(540,1440-gap/2);c.scale(2.0*zz,2.0*zz);c.translate(-318,-1275);fig('prep');c.restore()});c.restore();
- const b=T>cl3?1+.16*Math.exp(-(T-cl3)*9)*Math.cos((T-cl3)*30):1;al(q,()=>tag(540,m,150*b,-9,{one:1,rot:-.075}));c.restore();sfx('panel',e3+.1,.45);sfx('hit_low',cl3,.75)});
+// ================= OPENING: one fixed poster. Same H, same scale, same place in both halves, so only the height of the weights differs
+const fig=n=>{const i=IM[n];c.drawImage(i,-10,-10,i.width/2,i.height/2)};
+const Z=1.05,X0=104,Y1=48,BAND=[700,862],Y2=852; // both drawings share X0 and Z
+/** way of the outer plate, from the forearm level up to the top of the curl; world = drawing pixels, next to the body */
+const WAY=[[884,640],[889,580],[882,505],[862,425],[828,352]];
+const spline=()=>{const o=[];for(let i=0;i<WAY.length-1;i++){const a=WAY[Math.max(0,i-1)],b=WAY[i],d=WAY[i+1],e=WAY[Math.min(WAY.length-1,i+2)];for(let j=0;j<20;j++){const t=j/20,f=u=>.5*(2*b[u]+(d[u]-a[u])*t+(2*a[u]-5*b[u]+4*d[u]-e[u])*t*t+(3*b[u]-a[u]-3*d[u]+e[u])*t*t*t);o.push([f(0),f(1)])}}o.push(WAY[WAY.length-1]);return o};
+/** reach 0..1 = finished part; the rest stays an open dashed line up to an empty ring */
+function way(reach,col){const P=spline(),k=Math.round(reach*(P.length-1)),st=(a,b,cl_,w,d)=>{c.strokeStyle=cl_;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';c.setLineDash(d||[]);c.beginPath();for(let i=a;i<=b;i++)c[i>a?'lineTo':'moveTo'](...P[i]);c.stroke();c.setLineDash([])};
+ if(k<P.length-1)st(k+5,P.length-13,col,13,[1,25]);st(0,k,reach<1?W:col,15);const e=P[P.length-1];c.lineWidth=10;c.strokeStyle=col;c.beginPath();c.arc(...e,23,0,7);if(reach>=1){c.fillStyle=col;c.fill()}c.stroke();}
+const two=(x,y,s,a,b,col)=>{F(s,'A');text(x,y,s,'A',[[a,col]],{left:1});text(x,y+s*1.13,s,'A',[[b,col]],{left:1})};
+/** st: {first,rest,next} = which labels are on */
+function opening(st){c.save();c.beginPath();c.rect(0,0,1080,BAND[0]);c.clip();c.translate(X0,Y1);c.scale(Z,Z);fig('curl_b');way(1,G);c.restore();
+ c.save();c.beginPath();c.rect(0,BAND[1],1080,1920);c.clip();c.translate(X0,Y2);c.scale(Z,Z);fig('strain');way(.47,R);c.restore();
+ const g=c.createLinearGradient(0,1560,0,1840);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'#000');c.fillStyle=g;c.fillRect(0,1560,1080,360);
+ if(!st.rest){c.fillStyle=Y;c.fillRect(0,(BAND[0]+BAND[1])/2-5,1080,10)}else{c.fillStyle=Y;c.beginPath();c.moveTo(0,BAND[0]);c.lineTo(1080,BAND[0]);c.lineTo(1080,BAND[1]);c.lineTo(226,BAND[1]);c.lineTo(178,BAND[1]+46);c.lineTo(130,BAND[1]);c.lineTo(0,BAND[1]);c.closePath();c.fill();}
+ if(st.rest)text(540,(BAND[0]+BAND[1])/2+16,132,'A',[['30s REST','#000']]);
+ if(st.first)two(56,136,138,'FIRST','SET',W);if(st.next)two(56,1010,138,'NEXT','SET',W)}
+S(0,1,()=>opening({first:1,next:1}));S(1,2,()=>opening({first:1,rest:1}));S(2,3,()=>opening({rest:1,next:1}));
 function render(t){T=t;c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.shadowBlur=0;c.filter='none';c.fillStyle='#000';c.fillRect(0,0,1080,1920);for(const s of SC)if(T>=s.a&&T<s.b){c.save();s.fn();c.restore()}}

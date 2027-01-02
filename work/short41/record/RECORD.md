@@ -3,7 +3,8 @@
 |---|---|
 | Script (81 words, unchanged) and first originality review | approved by the owner, 2 Jan 2027 |
 | Demo 1, stopwatch concept | REJECTED, 5.5/10 (`FEEDBACK_1_REDIRECTION.md`); files kept in `../demo1_rejected/` |
-| Demo 2, story concept | `../../final/short41_demo2.mp4`, 12.3 s, 369 frames, -14.4 LUFS. OWNER APPROVAL: PENDING |
+| Demo 2, story concept | `../../final/short41_demo2.mp4`, 12.3 s, 369 frames, -14.4 LUFS. REJECTED, 5.2/10 (`FEEDBACK_2_KEYFRAME_FIRST.md`); files kept in `../demo2_rejected/` |
+| Opening keyframe | `../../final/short41_opening_keyframe.png`, label order in `short41_opening_label_order.png`. OWNER APPROVAL: PENDING |
 | Scenes after 12.3 s | not built, as ordered |
 | Voice | Gemini Fenrir, one take, not sped up, median 131 Hz. The pause after the first line is 0.5 s longer for the rewind |
 | Drawings | 7: curl_a, curl_m, curl_b, tired, prep, seat, strain. One of the two allowed extra drawings is still free (ending) |
@@ -22,3 +23,10 @@ Checked: contact sheet at 6 frames per second, 9 enlarged frames.
 
 Deviations: the low camera is made by framing and a slight tilt, because the later match cut needs the same drawing angle as the full curl; 12.3 s instead of 10 to 12 s, so the third sentence is not cut; the far dumbbell leaves the picture in the punch-in.
 Known weaknesses: in the struggle only the whole figure trembles (one drawing); three drawings per curl read as poses; the last panel picture holds for about 0.6 s; the contracted biceps is small in the wide view.
+
+## Opening keyframe (after the second rejection)
+Two existing drawings (curl_b, strain) in one scale and one position, yellow band between them, way of the weights drawn beside the body. No new drawing, no Codex use, no voice or music work.
+Labels: FIRST SET, 30s REST and NEXT SET are six words, so they never stand together. Order: FIRST SET + NEXT SET, FIRST SET + 30s REST, 30s REST + NEXT SET (= keyframe).
+Self-check without sound, by the maker, not by test viewers: topic, problem, relation and direction of the eye are readable in the still; movement cannot be judged in a still.
+Open points: the struggling face shows clenched teeth; the lower tip of the guide line lies near the 20 percent line; the top half has no label in the keyframe moment.
+Music and sound of demo 2 (rewind stop) do not fit any more and have to be changed for the animated opening.
