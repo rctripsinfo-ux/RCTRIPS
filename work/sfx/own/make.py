@@ -25,3 +25,11 @@ save('gym_room',x*np.minimum(1,t/.3)*np.minimum(1,(9-t)/.5))
 # hand closing around a steel handle: short skin and knurl friction, then a small plate touch
 t=T(.42);g=band(R.standard_normal(len(t)),1200,5200)*np.exp(-((t-.055)/.035)**2)*2.2+band(R.standard_normal(len(t)),250,900)*np.exp(-((t-.10)/.03)**2)*2
 g+=np.where(t>.12,modes(np.maximum(t-.12,0),[(640,.5,20),(1290,.35,24),(2380,.2,34)])*.55,0);save('grip',g)
+# ---- Short 41 "The Missing Reps": cable, plates, pencil, journal
+def env(t,a,d): return np.clip(t/a,0,1)*np.exp(-np.maximum(t-a,0)/d)
+t=T(.62);sp=np.clip(t/.12,0,1)*np.clip((.62-t)/.2,0,1);ph=2*np.pi*np.cumsum(38+46*sp)/SR;wh=band(R.standard_normal(len(t)),900,3600)*(.55+.45*np.sin(ph))+.6*band(R.standard_normal(len(t)),180,520)
+save('cable',wh*sp);save('cable_back',wh[::-1]*sp*(.75+.25*np.cos(2*np.pi*5*t)))
+t=T(.5);save('plates',modes(t,[(298,1,17),(611,.6,19),(1043,.45,24),(1795,.22,34),(2710,.12,42)])+1.5*np.sin(2*np.pi*88*t)*np.exp(-t*26)+.35*band(R.standard_normal(len(t)),300,1800)*np.exp(-t*60))
+t=T(.20);save('pencil',band(R.standard_normal(len(t)),2200,6800)*np.sin(np.pi*np.clip(t/.16,0,1))**.7*(.75+.25*np.sin(2*np.pi*61*t))+.25*band(R.standard_normal(len(t)),400,900)*env(t,.01,.03))
+t=T(.60);a=np.sin(np.pi*np.clip(t/.5,0,1))**1.6;save('page',band(R.standard_normal(len(t)),900,5200)*a*(.6+.4*np.abs(np.sin(2*np.pi*(9*t+10*t*t))))+.8*band(R.standard_normal(len(t)),300,900)*np.exp(-((t-.46)/.03)**2))
+t=T(.45);save('journal',1.3*np.sin(2*np.pi*(118*t-30*t*t))*env(t,.004,.055)+1.5*band(R.standard_normal(len(t)),200,1300)*env(t,.004,.035)+.25*band(R.standard_normal(len(t)),1500,4500)*np.exp(-((t-.01)/.02)**2))

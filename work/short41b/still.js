@@ -1,0 +1,2 @@
+// node still.js t out.png : one exact frame as PNG, no motion blur
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch({args:['--allow-file-access-from-files']}),p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file://'+__dirname+'/page.html');await p.evaluate(()=>init());for(let i=2;i<process.argv.length;i+=2)fs.writeFileSync(process.argv[i+1],Buffer.from((await p.evaluate(t=>{render(t);return c.canvas.toDataURL('image/png')},+process.argv[i])).split(',')[1],'base64'));await b.close()})()

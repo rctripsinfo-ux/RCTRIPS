@@ -1,0 +1,4 @@
+#!/bin/bash
+# join.sh <folder with f0..f3.mp4>: film, then the cover on the last 3 frames (so it can be picked as Shorts cover), loudness -> ../final/short41_missing_reps.mp4
+cd "$(dirname "$0")"; for i in 0 1 2 3; do echo "file '$1/f$i.mp4'"; done > $1/l.txt; E=$(ffprobe -v error -show_entries format=duration -of csv=p=0 mix.wav | python3 -c "print(round(int(float(input())*30)/30,4))")
+ffmpeg -loglevel error -y -f concat -safe 0 -i $1/l.txt -loop 1 -framerate 30 -t 0.1 -i cover.png -i mix.wav -filter_complex "[0:v]trim=0:$E,setpts=PTS-STARTPTS,fps=30[a];[1:v]setsar=1,fps=30,format=yuv420p[b];[a][b]concat=n=2[v];[2:a]apad,atrim=0:$(python3 -c "print($E+.1)"),afade=t=out:st=$(python3 -c "print($E-.35)"):d=0.4,loudnorm=I=-14:TP=-1.5:LRA=11[s]" -map "[v]" -map "[s]" -c:v libx264 -preset medium -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -ar 48000 -movflags +faststart ../final/short41_missing_reps.mp4
