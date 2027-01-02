@@ -99,4 +99,17 @@ a526db0  2027-01-01 05:08:38 +0000  short39 V2: in-between poses, skeleton views
  work/short39/voice.wav           | Bin 3169216 -> 2982240 bytes
  work/short39/words.json          |   2 +-
  44 files changed, 162 insertions(+), 100 deletions(-)
+
+23cd1ff  2027-01-02 10:56:11 +0000  Production engineer rules and original production record, first one for short39
+
+ work/short39/record/BRIEF_AND_FEEDBACK.md | 334 ++++++++++++++++++++++++++++++++++++++++
+ work/short39/record/HISTORY.md            | 102 ++++++++++++
+ work/short39/record/IMAGE_PROMPTS.md      |  76 +++++++++
+ work/short39/record/MANIFEST.csv          |  79 ++++++++++
+ work/short39/record/RECORD.md             |  22 +++
+ work/short39/record/RIGHTS.md             |  13 ++
+ work/short39/record/audio/short39_h.flac  | Bin 0 -> 861483 bytes
+ work/short39/record/audio/short39_m.flac  | Bin 0 -> 159899 bytes
+ work/short39/record/process_capture.mp4   | Bin 0 -> 5931765 bytes
+ 9 files changed, 626 insertions(+)
 ```

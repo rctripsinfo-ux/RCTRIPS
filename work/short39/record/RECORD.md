@@ -19,4 +19,4 @@
 - Reused: hinge, hinge_or, car_open, car_closed (short29; the two old car pictures only in the demo), ref_stand (short38, reference).
 - Deviations from the brief: SLAM effect removed on request; some on-screen words shortened.
 - Limits: movement is made of 4 to 6 drawings per repetition, so it is not as fluid as filmed motion.
-- Approval: demo 7.5/10 with corrections on 1 Jan 2027; final version delivered 1 Jan 2027, FINAL APPROVAL NOT YET RECORDED.
+- Approval: demo 7.5/10 with corrections on 1 Jan 2027; final version delivered 1 Jan 2027, FINAL APPROVAL: PENDING (owner, 2 Jan 2027: stays pending until the complete rendered Short has been independently reviewed and explicitly approved). The documentation system itself was approved on 2 Jan 2027.
