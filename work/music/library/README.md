@@ -1,4 +1,4 @@
-# Own music library (12 tracks, 2 Jan 2027) - OWNER APPROVAL PENDING
+# Own music library (12 tracks, 2 Jan 2027) - USE ALLOWED for future videos (owner, 2 Jan 2027); listening approval per track not given yet
 Composed for the channel in `compose.py` (notes, chords, rhythms written as code by an AI assistant; no AI music service, no samples of existing songs). Scores: `*.mid`. Instruments: MuseScore General soundfont, MIT licence, parts CC0 / public domain. Loopable, about -18 LUFS, a small dip at 1-4 kHz for the voice. Listen: `SAMPLER.mp4` (10 s each).
 | Track | Mood | BPM | Good for |
 |---|---|---|---|
